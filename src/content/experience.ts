@@ -22,7 +22,7 @@ export const experience: ExperienceEntry[] = [
     role: { en: 'Legal Quality Analyst I', 'pt-BR': 'Analista de Qualidade Jurídica I' },
     organization: 'Jusbrasil',
     location: { en: 'Salvador, Brazil', 'pt-BR': 'Salvador, BA' },
-    period: { en: 'Jul 2026 – Present', 'pt-BR': 'jul. 2026 – presente' },
+    period: { en: 'Jul 2026 – Dec 2026', 'pt-BR': 'jul. 2026 – dez. 2026' },
     summary: {
       en: 'Quality assurance of legal content datasets: completeness, correctness and recall, validation of automated collection, and evaluation of AI and search outputs in the legal domain.',
       'pt-BR': 'Garantia de qualidade de acervos de conteúdo jurídico: completude, corretude e revocação, validação da coleta automatizada e avaliação de saídas de IA e de busca no domínio jurídico.',
