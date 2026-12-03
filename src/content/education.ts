@@ -19,7 +19,7 @@ export interface Certification {
 export const degrees: Degree[] = [
   {
     id: 'ufba-law',
-    title: { en: 'Bachelor of Laws (LL.B.)', 'pt-BR': 'Bacharelado em Direito' },
+    title: { en: 'Law degree (in progress)', 'pt-BR': 'Graduação em Direito (em andamento)' },
     institution: 'UFBA – Universidade Federal da Bahia',
     period: { en: '2022 – expected 2028', 'pt-BR': '2022 – previsão 2028' },
     status: 'inProgress',

@@ -87,7 +87,7 @@ npm run check      # typecheck + test + build
 Every user-facing text in `src/content/*.ts` is a `Localized` object:
 
 ```ts
-{ en: 'Legal Quality Analyst', 'pt-BR': 'Analista de Qualidade Jurídica' }
+{ en: 'Legal Data Quality', 'pt-BR': 'Qualidade de Dados Jurídicos' }
 ```
 
 Names of organizations, technologies, and URLs are plain strings. Keep content aligned with verifiable sources (CV, repositories); do not add metrics, titles, or results that are not documented. Employer-related text stays generic: role, employer and period only where already public, activities described as transferable skills, no internal team or system names, metrics, volumes or process details.

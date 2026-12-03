@@ -4,7 +4,7 @@
  */
 export const en = {
   meta: {
-    title: 'Gabriel Almeida Resende — Legal Quality Analyst | AI Evaluation | Law & Technology',
+    title: 'Gabriel Almeida Resende — Legal Data Quality | AI Evaluation | Law & Technology',
     description:
       'Portfolio of Gabriel Almeida Resende: quality of legal data, evaluation of AI systems and legal search, information security, and academic research at the intersection of law and technology.',
   },

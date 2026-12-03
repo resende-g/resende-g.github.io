@@ -2,7 +2,7 @@ import type { Dictionary } from './en';
 
 export const ptBR: Dictionary = {
   meta: {
-    title: 'Gabriel Almeida Resende — Analista de Qualidade Jurídica | Avaliação de IA | Direito e Tecnologia',
+    title: 'Gabriel Almeida Resende — Qualidade de Dados Jurídicos | Avaliação de IA | Direito e Tecnologia',
     description:
       'Portfólio de Gabriel Almeida Resende: qualidade de dados jurídicos, avaliação de sistemas de IA e busca jurídica, segurança da informação e pesquisa acadêmica na interseção entre Direito e tecnologia.',
   },

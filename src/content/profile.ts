@@ -19,13 +19,13 @@ export interface Profile {
 export const profile: Profile = {
   name: 'Gabriel Almeida Resende',
   tagline: [
-    { en: 'Legal Quality Analyst', 'pt-BR': 'Analista de Qualidade Jurídica' },
+    { en: 'Legal Data Quality', 'pt-BR': 'Qualidade de Dados Jurídicos' },
     { en: 'AI Evaluation', 'pt-BR': 'Avaliação de IA' },
     { en: 'Law & Technology', 'pt-BR': 'Direito e Tecnologia' },
   ],
   summary: {
-    en: 'I work on legal data quality at Jusbrasil, a Brazilian legal technology company: completeness, correctness and recall of legal content collections, validation of automated collection, and evaluation of AI and legal search outputs. Undergraduate technology degree in Information Security; Bachelor of Laws in progress at the Federal University of Bahia (UFBA).',
-    'pt-BR': 'Atuo na qualidade de dados jurídicos no Jusbrasil: completude, corretude e revocação de acervos de conteúdo jurídico, validação da coleta automatizada e avaliação de respostas de IA e de busca jurídica. Tecnólogo em Segurança da Informação; graduação em Direito em andamento na UFBA.',
+    en: 'I worked on legal data quality at Jusbrasil, a Brazilian legal technology company: completeness, correctness and recall of legal content collections, validation of automated collection, and evaluation of AI and legal search outputs. Undergraduate technology degree in Information Security; Bachelor of Laws in progress at the Federal University of Bahia (UFBA).',
+    'pt-BR': 'Atuei na qualidade de dados jurídicos no Jusbrasil: completude, corretude e revocação de acervos de conteúdo jurídico, validação da coleta automatizada e avaliação de respostas de IA e de busca jurídica. Tecnólogo em Segurança da Informação; graduação em Direito em andamento na UFBA.',
   },
   location: { en: 'Salvador, Bahia, Brazil', 'pt-BR': 'Salvador, Bahia, Brasil' },
   links: [
