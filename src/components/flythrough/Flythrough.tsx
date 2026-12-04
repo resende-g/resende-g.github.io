@@ -7,7 +7,7 @@ import { activeSection, buildRunway, runwayTransform, scrollForOffset, tiltAt, t
 /** Desktop-sized screens without a reduced-motion preference get the 3D runway; everything else the plain page. */
 const FLY_QUERY = '(min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)';
 const STORAGE_KEY = 'portfolio.view';
-const MAX_TILT = 40;
+const MAX_TILT = 26;
 /** A depth figure on the runway's edges every this many pixels of page. */
 const RULER_STEP = 500;
 
@@ -133,6 +133,7 @@ export function Flythrough({ children }: FlythroughProps) {
       const scroll = Math.min(Math.max(window.scrollY - wrapTop(), 0), current.geometry.maxScroll);
       const tilt = tiltAt(current.geometry, scroll);
       runway.style.transform = runwayTransform(current.geometry, scroll);
+      runway.parentElement?.style.setProperty('--fog', (tilt / MAX_TILT).toFixed(3));
       // Titles and floating squares turn against the tilt, so they stand facing the viewer.
       for (const standee of standeeRefs.current) if (standee) standee.style.setProperty('--counter-tilt', `${-tilt}deg`);
       for (const node of nodeRefs.current) if (node) node.style.setProperty('--counter-tilt', `${-tilt}deg`);

@@ -24,12 +24,27 @@
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  perspective: 1000px;
-  perspective-origin: 50% 18%;
+  perspective: 1400px;
+  perspective-origin: 50% 12%;
   background: #000000;
 }
 
 /* Dark space */
+/*
+ * Fog over the far end of the plane: what has already been read fades into the black, so the eye stays on the reading
+ * line instead of the small text near the horizon.
+ */
+.fly__stage::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 34%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, #000000 0%, rgba(0, 0, 0, 0.85) 30%, rgba(0, 0, 0, 0) 100%);
+  opacity: var(--fog, 0);
+}
+
 .fly-backdrop {
   position: absolute;
   inset: 0;
@@ -237,7 +252,7 @@
   padding: 0.2rem 0;
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.72);
   font: inherit;
   font-family: var(--font-mono);
   font-size: 0.75rem;

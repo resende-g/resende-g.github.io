@@ -99,7 +99,21 @@
 .item__label {
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+}
+
+/* Space Mono reads smaller than Poppins at the same size: keep labels and captions at 13px or more. */
+.subheading,
+.status,
+.meta,
+.panel__lead {
+  font-size: 0.8125rem;
+}
+
+.meta,
+.panel__lead,
+.hero__location {
+  line-height: 1.55;
 }
 
 .chip {

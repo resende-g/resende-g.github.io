@@ -134,6 +134,10 @@ On screens at least 1024×600 px without `prefers-reduced-motion`, the page beco
 - The DOM keeps the reading order. In-page links (header, hero buttons, deep links such as `#projects`) and keyboard focus are translated into the matching scroll offset.
 - Visitors can switch to the plain column with "Simple view" (remembered in `localStorage` under `portfolio.view`). Narrow screens and reduced motion always get the plain column.
 
+### Search and link previews
+
+`index.html` carries the canonical URL, Open Graph and Twitter tags with `public/og-image.jpg` (1200×630, black cover with the photo over the mesh), a schema.org `Person` block (JSON-LD) with the profile links, and a `<noscript>` summary. `public/robots.txt` points to `public/sitemap.xml`. Update the sitemap's `lastmod` and regenerate the preview image when the photo or the headline changes.
+
 ### CV downloads
 
 1. Place PDFs approved for public release under `public/cv/`.
