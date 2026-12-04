@@ -19,7 +19,7 @@ const LINK_ICONS: Record<ProfileLink['id'], (props: { className?: string }) => R
 };
 
 /**
- * Opening screen, after the dark portfolio reference: a giant outlined word behind everything, the name on a red
+ * Opening screen, after the dark portfolio reference: a giant outlined word behind everything, the name on a silver
  * block, the photo in the middle, and numbered service cards on the right. Wide screens
  * show three columns; narrow screens stack them in reading order (identity, photo, cards).
  */

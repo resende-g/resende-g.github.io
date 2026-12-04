@@ -36,8 +36,9 @@
 
   /*
    * Dark, flat page after the portfolio reference: white text on black, silver #B4BAC5 for secondary text (11:1).
-   * Red #DF0202 fills buttons, marks and big numbers; it is not used for small text on black (4.2:1), where links stay
-   * white with a red underline.
+   * Red #DF0202 appears only in type: the outlined "Portfolio", big numbers, separators and link underlines (never small
+   * text on black: 4.2:1). Every filled shape (name block, buttons, tags, markers, cursors) is silver #B4BAC5 with black
+   * text (10.9:1).
    */
   --text: #ffffff;
   --text-muted: #b4bac5;
@@ -45,7 +46,11 @@
 
   --accent: #df0202;
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(223, 2, 2, 0.16);
+  --accent-soft: rgba(255, 255, 255, 0.08);
+
+  /* Fills: silver, with black text on top */
+  --fill: #b4bac5;
+  --fill-contrast: #000000;
   --accent-dark: #8f0f1c;
 
   /* Panels are flat black blocks with a thin white rule; no blur, no shadow. */

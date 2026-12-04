@@ -91,7 +91,7 @@
   font-family: var(--font-mono);
 }
 
-/* Section headings: white Space Mono after a red square (red small text on black would be too faint). */
+/* Section headings: white Space Mono after a silver square. */
 .subheading {
   display: flex;
   align-items: center;
@@ -105,7 +105,7 @@
   flex: none;
   width: 0.55em;
   height: 0.55em;
-  background: var(--accent);
+  background: var(--fill);
 }
 
 .item__label {
@@ -189,11 +189,11 @@
   line-height: 1.12;
 }
 
-/* The red block follows each line of the name when it wraps. */
+/* The silver block follows each line of the name when it wraps. */
 .hero__name-mark {
   padding: 0.02em 0.22em;
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--fill);
+  color: var(--fill-contrast);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -216,7 +216,7 @@
   width: 0.6rem;
   height: 0.6rem;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--fill);
   animation: pulse 2.4s ease-in-out infinite;
 }
 
@@ -281,6 +281,11 @@
   filter: none;
   background: #ffffff;
   color: #000000;
+}
+
+.button--secondary:hover {
+  background: var(--accent-soft);
+  border-color: var(--text);
 }
 
 .hero__stats {
@@ -381,7 +386,7 @@
 }
 
 .hero-card:hover {
-  border-color: var(--accent);
+  border-color: var(--fill);
 }
 
 .hero-card__head {
@@ -396,8 +401,8 @@
 
 .hero-card__tag {
   padding: 0.1rem 0.5rem;
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--fill);
+  color: var(--fill-contrast);
   text-transform: uppercase;
 }
 

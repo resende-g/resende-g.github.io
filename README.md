@@ -130,13 +130,13 @@ Append to `publications` in `src/content/research.ts` (title, venue, year, optio
 
 After the reference the owner chose (a flat dark portfolio shown as if on a design canvas):
 
-- `Hero.tsx`: the outlined word "Portfolio" behind everything, greeting and the name on a red block, availability, roles, summary with **bold** highlights (`RichText.tsx` reads `**…**` in content strings), actions, a stats row (`profile.stats`, all factual), profile links; the photo in the middle; on the right the first three services as numbered cards with a tag (`services[].tag`) and the stack chips (`profile.stack`). Three columns from 1100px, stacked below in reading order.
+- `Hero.tsx`: the outlined word "Portfolio" behind everything, greeting and the name on a silver block, availability, roles, summary with **bold** highlights (`RichText.tsx` reads `**…**` in content strings), actions, a stats row (`profile.stats`, all factual), profile links; the photo in the middle; on the right the first three services as numbered cards with a tag (`services[].tag`) and the stack chips (`profile.stack`). Three columns from 1100px, stacked below in reading order.
 - `SectionMeta.tsx`: the decorative "// 02.00 SEC_SERVICES … INDEX [02 / 06]" line on every section (`aria-hidden`).
 - `Cursors.tsx`: the page is assembled by a crowd of labelled cursors ("Recruiter", "Client", "Designer"… in `cursors.names`, red, white or silver). As each block scrolls into view, a cursor drags it into place inside a selection box showing its size in pixels, then lets go and leaves. Blocks are hidden only once the script runs, so without JavaScript, when printing or with `prefers-reduced-motion` the page is simply there. Decorative layer (`aria-hidden`, no pointer events), Web Animations API and `IntersectionObserver`.
 
 ### Search and link previews
 
-`index.html` carries the canonical URL, Open Graph and Twitter tags with `public/og-image.jpg` (1200×630, the dark cover: outlined "Portfolio", the name on red, the original photo), a schema.org `Person` block (JSON-LD) with the profile links, and a `<noscript>` summary. `public/robots.txt` points to `public/sitemap.xml`. Update the sitemap's `lastmod` and regenerate the preview image when the photo or the headline changes.
+`index.html` carries the canonical URL, Open Graph and Twitter tags with `public/og-image.jpg` (1200×630, the dark cover: outlined "Portfolio", the name on silver, the original photo), a schema.org `Person` block (JSON-LD) with the profile links, and a `<noscript>` summary. `public/robots.txt` points to `public/sitemap.xml`. Update the sitemap's `lastmod` and regenerate the preview image when the photo or the headline changes.
 
 ### CV downloads
 
@@ -245,7 +245,7 @@ npm run build && npm run preview
 
 ## Design notes (provisional)
 
-- Visual direction: the owner's design standard (github.com/resende-g/design), flat and dark. Black page with a faint drafting grid; panels are black blocks with a thin white rule and square corners; white text, #B4BAC5 for secondary text, red #DF0202 for fills, markers, big numbers and the main chart series (never for small text on black: 4.2:1), #7A7E86 for comparison. Links are white with a red underline. Titles in Archivo Black upper case, labels in Space Mono, text in Poppins, all self-hosted. No shadows; ornaments limited to the mesh, four-point stars, dashed lines and the red rule.
+- Visual direction: the owner's design standard (github.com/resende-g/design), flat and dark. Black page with a faint drafting grid; panels are black blocks with a thin white rule and square corners; white text, #B4BAC5 for secondary text. Red #DF0202 appears only in type (the outlined "Portfolio", big numbers, separators, link underlines); every filled shape (name block, primary button, tags, markers, cursors, the Brazil chart series) is silver #B4BAC5 with black text, and #7A7E86 is the comparison series.
 - `prefers-reduced-motion` disables transitions, smooth scrolling, the cursor assembly, the availability pulse and the map animation.
 - Colors are defined as tokens in `src/styles/tokens.css`.
 - System font stack (SF Pro on Apple devices, Segoe UI / Inter / Roboto elsewhere).

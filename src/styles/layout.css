@@ -341,7 +341,7 @@
   width: 0.38rem;
   height: 0.38rem;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--fill);
   opacity: 0.8;
 }
 
@@ -405,7 +405,7 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--fill);
 }
 
 .plain-list {

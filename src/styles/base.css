@@ -111,8 +111,8 @@ img {
   left: var(--space-2);
   z-index: 100;
   padding: var(--space-2) var(--space-4);
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--fill);
+  color: var(--fill-contrast);
   border-radius: var(--radius-sm);
   transform: translateY(-200%);
   transition: transform var(--motion-fast) var(--ease);

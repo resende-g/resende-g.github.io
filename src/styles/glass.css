@@ -60,8 +60,8 @@
 }
 
 .button--primary {
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--fill);
+  color: var(--fill-contrast);
 }
 
 .button--primary:hover {
@@ -76,7 +76,7 @@
 
 .button--secondary:hover {
   background: var(--accent-soft);
-  border-color: var(--accent);
+  border-color: var(--text);
 }
 
 .button--block {
@@ -112,5 +112,5 @@
 .link-pill:hover {
   text-decoration: none;
   background: var(--accent-soft);
-  border-color: var(--accent);
+  border-color: var(--text);
 }
