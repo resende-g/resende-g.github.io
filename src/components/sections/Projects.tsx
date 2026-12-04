@@ -1,6 +1,6 @@
 import { publicPath } from '../../config/site';
 import { projects } from '../../content/projects';
-import { useI18n } from '../../i18n';
+import { format, useI18n } from '../../i18n';
 import { ExternalLink } from '../ExternalLink';
 import { Panel } from '../Panel';
 
@@ -14,7 +14,7 @@ export function Projects() {
             <div className="item__head">
               <div className="project-card__heading">
                 <img
-                  className="project-card__icon"
+                  className={`project-card__icon${project.iconTone === 'dark' ? ' project-card__icon--dark' : ''}`}
                   src={publicPath(project.icon)}
                   alt={`${project.name} icon`}
                   width="64"
@@ -34,8 +34,10 @@ export function Projects() {
               </dl>
             )}
             {project.modules && project.modules.length > 0 && (
-              <section className="project-architecture" aria-label={t.projects.architecture}>
-                <h4 className="item__label">{t.projects.architecture}</h4>
+              <details className="project-architecture">
+                <summary className="item__label">
+                  {format(t.projects.architectureToggle, { n: String(project.modules.length) })}
+                </summary>
                 <ul className="project-architecture__list">
                   {project.modules.map((module) => (
                     <li key={module.name} className="project-architecture__module">
@@ -54,7 +56,7 @@ export function Projects() {
                     </li>
                   ))}
                 </ul>
-              </section>
+              </details>
             )}
             <ul className="chips" aria-label={t.projects.technologies}>
               {project.technologies.map((tech) => (

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { PanelId } from '../config/site';
 import { useI18n } from '../i18n';
+import { SectionMeta } from './SectionMeta';
 
 interface PanelProps {
   id: PanelId;
@@ -15,6 +16,7 @@ export function Panel({ id, children }: PanelProps) {
 
   return (
     <section className={`panel glass panel--${id}`} id={id} aria-labelledby={headingId}>
+      <SectionMeta id={id} />
       <header className="panel__header">
         <h2 id={headingId} className="panel__title">
           {copy.title}

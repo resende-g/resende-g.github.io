@@ -6,11 +6,11 @@ import type { Locale } from '../i18n/locales';
  */
 
 /** Panels in page order. Each has a title/lead under `panels` in the dictionaries. */
-export const PANEL_IDS = ['curriculum', 'projects', 'research'] as const;
+export const PANEL_IDS = ['services', 'curriculum', 'projects', 'research'] as const;
 export type PanelId = (typeof PANEL_IDS)[number];
 
 /** Header navigation order, following the page: the panels, then the impact section (data modules). */
-export const NAV_IDS = ['curriculum', 'projects', 'research', 'impact'] as const;
+export const NAV_IDS = ['services', 'curriculum', 'projects', 'research', 'impact'] as const;
 export type NavId = (typeof NAV_IDS)[number];
 
 /**
@@ -18,8 +18,8 @@ export type NavId = (typeof NAV_IDS)[number];
  * `null` hides the button for that language. Only place files here that are approved for public release.
  */
 export const CV_FILES: Record<Locale, string | null> = {
-  en: null,
-  'pt-BR': null,
+  en: 'cv/Gabriel_Resende_CV_EN.pdf',
+  'pt-BR': 'cv/Gabriel_Resende_CV_PT.pdf',
 };
 
 /** Public repository of this site (shown in the footer). */

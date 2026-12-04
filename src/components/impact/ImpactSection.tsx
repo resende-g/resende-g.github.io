@@ -1,4 +1,5 @@
 import { useI18n } from '../../i18n';
+import { SectionMeta } from '../SectionMeta';
 import { CyberModule } from './CyberModule';
 import { JusticeModule } from './JusticeModule';
 
@@ -7,6 +8,7 @@ export function ImpactSection() {
   const { t } = useI18n();
   return (
     <section className="impact" id="impact" aria-labelledby="impact-title">
+      <SectionMeta id="impact" />
       <header className="impact__header glass">
         <h2 id="impact-title" className="impact__title">
           {t.impact.title}

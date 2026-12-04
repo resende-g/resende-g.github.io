@@ -4,13 +4,14 @@
  */
 export const en = {
   meta: {
-    title: 'Gabriel Almeida Resende — Legal Data Quality | AI Evaluation | Law & Technology',
+    title: 'Gabriel Almeida Resende — Data Quality & AI Evaluation | Information Security | Law & Technology',
     description:
-      'Portfolio of Gabriel Almeida Resende: quality of legal data, evaluation of AI systems and legal search, information security, and academic research at the intersection of law and technology.',
+      'Portfolio of Gabriel Almeida Resende: legal data quality, evaluation of AI systems and legal search, information security and secure web development. Open to new opportunities and project-based work.',
   },
   nav: {
     label: 'Main navigation',
     menu: 'Menu',
+    services: 'Services',
     curriculum: 'Curriculum',
     projects: 'Projects',
     research: 'Research',
@@ -25,15 +26,28 @@ export const en = {
     label: 'Language',
   },
   hero: {
-    primaryCta: 'View projects',
-    secondaryCta: 'Get in touch',
+    bigWord: 'Portfolio',
+    greeting: "Hello, I'm",
+    cardsLabel: 'Services I offer',
+    contactCta: 'Get in touch',
+    servicesCta: 'Services',
+    projectsCta: 'Projects',
     downloadCv: 'Download CV',
     profilesLabel: 'Professional and academic profiles',
+    photoAlt: 'Photo of Gabriel Almeida Resende in a white shirt and red tie',
   },
   panels: {
+    services: { title: 'Services', lead: 'What I can do for your team or project, based on the experience and projects shown on this page.' },
     projects: { title: 'Projects', lead: 'Public repositories. Descriptions follow each project’s README; status reflects what is documented there.' },
     curriculum: { title: 'Curriculum', lead: 'Professional experience, academic background, and skills.' },
     research: { title: 'Research', lead: 'Academic activities, research interests, and identifiers.' },
+  },
+  services: {
+    deliverables: 'Deliverables',
+    ctaTitle: 'Hiring or need a project done?',
+    ctaText: 'Tell me about the position or describe your project by email or LinkedIn.',
+    emailCta: 'Send an email',
+    linkedinCta: 'Message on LinkedIn',
   },
   curriculum: {
     experience: 'Professional experience',
@@ -52,6 +66,7 @@ export const en = {
     status: 'Status',
     role: 'Contribution',
     architecture: 'Architecture',
+    architectureToggle: 'Architecture ({n} modules)',
     statusValues: {
       planning: 'Planning',
       experimental: 'Experimental',
@@ -77,8 +92,8 @@ export const en = {
     email: 'Email',
   },
   impact: {
-    title: 'Two fields, one requirement: data that can be trusted',
-    lead: 'A glimpse of the two fields I work in. Both come down to correct data, traceability and governance — the core of my work in legal data quality and information security.',
+    title: 'Context: justice and cybersecurity in data',
+    lead: 'Two public data snapshots from the fields I work in.',
     brazil: 'Brazil',
     eu: 'European Union',
     sources: 'Sources',
@@ -101,6 +116,14 @@ export const en = {
       reducedMotion: 'Static version: your system prefers reduced motion.',
       noCanvas: 'Static version: the browser could not draw the animation.',
     },
+  },
+  sections: {
+    home: 'Home',
+    index: 'Index',
+  },
+  cursors: {
+    /** Labels of the cursors that assemble the page, comma-separated. */
+    names: 'Recruiter, Client, Designer, Developer, Gabriel, Product, QA, Legal, Data, Security',
   },
   footer: {
     builtWith: 'Static site hosted on GitHub Pages. No tracking or analytics.',

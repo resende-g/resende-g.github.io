@@ -1,6 +1,6 @@
 # Gabriel Almeida Resende — Portfolio
 
-Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. Frosted glass over a grainy gray photograph, with a polished graphite bust of the owner inside the hero frame; graphite text and blood-red accents.
+Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. Follows the owner's design standard (github.com/resende-g/design): black and white with red #DF0202, Archivo Black / Space Mono / Poppins; a flat dark layout after a "portfolio on a design canvas" reference, with the owner's cut-out photo on a red square.
 
 Static site, hosted for free on GitHub Pages, designed for incremental evolution.
 
@@ -10,12 +10,11 @@ Static site, hosted for free on GitHub Pages, designed for incremental evolution
 | --- | --- | --- |
 | Build | [Vite](https://vite.dev) 8 | Static output, fast dev server, trivial base-path configuration for GitHub Pages. |
 | UI | React 19 + TypeScript 5.9 | Typed dictionaries and content: the compiler reports any missing translation or field. |
-| Styling | Plain CSS with custom properties | No CSS framework; the glass effect is a few rules with a `@supports` fallback. |
-| 3D | three.js (loaded on demand) | Renders the graphite bust in the hero; the library ships in its own chunk, fetched after the page is interactive. |
+| Styling | Plain CSS with custom properties | No CSS framework. |
 | Tests | Vitest | Checks translation parity, non-empty strings, and link hygiene. |
 | Deploy | GitHub Actions → GitHub Pages | Free static hosting; no backend, database, tracking, or external runtime services. |
 
-No analytics, telemetry, fonts, or scripts are loaded from third parties. The site uses the system font stack.
+No analytics, telemetry, fonts, or scripts are loaded from third parties. Fonts are self-hosted subsets of Archivo Black, Space Mono and Poppins (`src/assets/fonts`, SIL OFL 1.1).
 
 ## Directory structure
 
@@ -28,7 +27,7 @@ No analytics, telemetry, fonts, or scripts are loaded from third parties. The si
 │   ├── cv/                        # Put public CV PDFs here (see below)
 │   └── projects/                  # Local marks shown on project cards
 ├── src/
-│   ├── assets/                    # Bundled: brand mark (white/black), Lattes mask, bust.glb (3D scan), bust-fallback.webp (static render), background.webp (page background)
+│   ├── assets/                    # Bundled: brand mark (white/black), Lattes mask, profile.webp / profile-small.webp (owner's cut-out photo), fonts/ (self-hosted woff2, SIL OFL)
 │   ├── main.tsx                   # Entry point
 │   ├── App.tsx                    # Page composition (panel order)
 │   ├── config/site.ts             # Panel ids, navigation order, CV files, repository URL, base-path helper
@@ -46,12 +45,12 @@ No analytics, telemetry, fonts, or scripts are loaded from third parties. The si
 │   │   ├── research.ts            # Interests, groups, publications, identifiers
 │   │   ├── skills.ts
 │   │   ├── contact.ts
+│   │   ├── services.ts            # Services offered to clients and recruiters (Services panel)
 │   │   └── impact/                # Data modules: justice.ts, cyber.ts (figures + sources), brazilOutline.ts (generated)
-│   ├── hooks/                     # useReducedMotion, useInView
-│   ├── components/                # Header, Hero, HeroBust (+ bustScene.ts, three.js), Panel, Logo, impact/*, sections/*
-│   └── styles/                    # tokens.css, base.css, glass.css, layout.css, impact.css
+│   ├── hooks/                     # useReducedMotion, useInView, useMediaQuery
+│   ├── components/                # Header, Hero, Cursors, SectionMeta, RichText, Panel, Logo, impact/*, sections/*
+│   └── styles/                    # tokens.css, base.css, glass.css, layout.css, impact.css, theme.css
 ├── scripts/build-brazil-outline.mjs # Regenerates src/content/impact/brazilOutline.ts from Natural Earth polygons
-├── scripts/optimize-bust.mjs      # Prepares public/models/bust.glb from the owner's 3D scan
 └── tests/                         # i18n.test.ts, impact.test.ts
 ```
 
@@ -115,28 +114,36 @@ Project icons live in `public/projects/` so the portfolio does not depend on exp
 
 To add a status value, extend `ProjectStatus` and add its label under `projects.statusValues` in both dictionaries.
 
+### Services and availability
+
+`src/content/services.ts` lists what clients and recruiters can hire for (title, description, deliverables, optional evidence note). Only offer what the curriculum or projects on the site support. The Services panel ends with an e-mail/LinkedIn call to action. The availability badge above the name in the hero comes from `profile.availability` in `src/content/profile.ts`; set it to `null` to hide it.
+
 ### Adding a publication
 
 Append to `publications` in `src/content/research.ts` (title, venue, year, optional `url` and `identifier` such as a DOI). The Publications block appears in the Research section once the list has at least one entry; while it is empty the block is hidden.
 
-### Presentation without a portrait
+### Photograph in the hero
 
-The site deliberately shows no photograph of the owner: identity comes from the name, the typography, the content and the bust. `src/content/profile.ts` has no photo field; do not add one back.
+`src/assets/profile.webp` (800×840) and `profile-small.webp` (400×420) are the owner's photo with the background removed (transparent WebP, no metadata). The background was cleaned of the light fringe left by the cut-out (matte shrunk by about 2 px, edge colors taken from inside the figure). `Hero.tsx` serves them with `srcset` inside a square filled with the paper-textured red of the design standard (`src/assets/textura-vermelha.webp`, from the design repo); the photo never passes the square's edges; the alt text is `hero.photoAlt` in the dictionaries. To change the photo, replace both files with a cut-out of the same proportions (flat bottom edge).
 
-### Graphite bust in the hero (`src/components/HeroBust.tsx`, `src/components/bustScene.ts`)
+### Cover and canvas details
 
-- **Placement:** a transparent canvas inside the `.hero__bust` slot, within the hero's glass frame. CSS decides the slot's size and place (beside the identity text from 860px, a compact slot above it on narrower screens); the scene only fits the bust inside it, bottom-aligned so the flat cut of the scan falls in the slot's faded base (`mask-image`). The bust is never behind text: the text sits beside it on wide screens and starts below the slot, where the faded base ends, on narrow ones.
-- **Model:** `src/assets/bust.glb` (≈530 KB, imported through Vite so the published URL carries a content hash and a new scan is never served from a cache of the old one) is derived from the owner's second photogrammetry scan (head and shoulders, 117k triangles) with `scripts/optimize-bust.mjs`: the photographic texture, UVs and baked normals are dropped, positions are welded, the mesh is simplified to ~53k triangles (ratio 0.45, keeping facial detail) and quantized. Normals are recomputed at load time. The original scan is not in the repository.
-- **Material:** polished graphite — `MeshPhysicalMaterial` with full metalness, very low roughness and a clear coat, so the room environment (`RoomEnvironment` through `PMREMGenerator`) shows as mirror-like reflections; key, rim and fill lights; a soft shadow behind the figure separates it from the frosted frame.
-- **Motion:** the bust turns slightly toward the pointer (hover-capable devices only) and a little further as the hero scrolls away. Nothing moves on its own: frames are rendered only while the bust is settling after an input, and only while the slot is on screen and the tab is visible. With `prefers-reduced-motion` a single frame is rendered. Pixel ratio is capped at 1.5.
-- **Fallback:** `src/assets/bust-fallback.webp` (a transparent render of the same scene in the 1440×900 slot, ≈90 KB) fills the slot when WebGL is unavailable or the model fails to load. three.js is imported dynamically, so it is not part of the initial bundle.
-- **Cleanup:** geometry, materials, textures, the environment map and the renderer are disposed and the canvas removed on unmount; listeners and observers are detached; a load that resolves after unmount is discarded.
-- To regenerate the static image, open the page in a browser with WebGL at 1440×900, hide everything but `.hero__bust`, remove its mask, capture the element with a transparent background and save it as WebP (quality ≈88).
+After the reference the owner chose (a flat dark portfolio shown as if on a design canvas):
+
+- `Hero.tsx`: the outlined word "Portfolio" behind everything, greeting and the name on a red block, availability, roles, summary with **bold** highlights (`RichText.tsx` reads `**…**` in content strings), actions, a stats row (`profile.stats`, all factual), profile links; the photo in the middle; on the right the first three services as numbered cards with a tag (`services[].tag`) and the stack chips (`profile.stack`). Three columns from 1100px, stacked below in reading order.
+- `SectionMeta.tsx`: the decorative "// 02.00 SEC_SERVICES … INDEX [02 / 06]" line on every section (`aria-hidden`).
+- `Cursors.tsx`: the page is assembled by a crowd of labelled cursors ("Recruiter", "Client", "Designer"… in `cursors.names`, red, white or silver). As each block scrolls into view, a cursor drags it into place inside a selection box showing its size in pixels, then lets go and leaves. Blocks are hidden only once the script runs, so without JavaScript, when printing or with `prefers-reduced-motion` the page is simply there. Decorative layer (`aria-hidden`, no pointer events), Web Animations API and `IntersectionObserver`.
+
+### Search and link previews
+
+`index.html` carries the canonical URL, Open Graph and Twitter tags with `public/og-image.jpg` (1200×630, the dark cover: outlined "Portfolio", the name on red, the cut-out photo on a red square), a schema.org `Person` block (JSON-LD) with the profile links, and a `<noscript>` summary. `public/robots.txt` points to `public/sitemap.xml`. Update the sitemap's `lastmod` and regenerate the preview image when the photo or the headline changes.
 
 ### CV downloads
 
 1. Place PDFs approved for public release under `public/cv/`.
 2. In `src/config/site.ts`, set the path per language, e.g. `en: 'cv/Gabriel_Resende_CV_EN.pdf'`.
+
+The published PDFs (`public/cv/Gabriel_Resende_CV_PT.pdf`, `…_EN.pdf`) are generated from `scripts/cv/build.py` (content for both languages) and `scripts/cv/pdf.cjs` (headless Chromium, A4): `python3 scripts/cv/build.py scripts/cv && (cd scripts/cv && node pdf.cjs)`, then copy the PDFs into `public/cv/`. Keep the CV generic about former employers' internal systems and teams.
 
 A "Download CV" action appears in the hero, next to the other actions, for each language that has a file. Review every document before adding it: the repository and the site are public.
 
@@ -149,15 +156,15 @@ A "Download CV" action appears in the hero, next to the other actions, for each 
 
 ## Layout
 
-Page order (all widths): hero → curriculum → projects → research → impact section (data modules). The header navigation follows the same order (`NAV_IDS` in `src/config/site.ts`).
+Page order (all widths): hero → services → curriculum → projects → research → impact section (data modules). The header navigation follows the same order (`NAV_IDS` in `src/config/site.ts`).
 
 Header: two floating glass capsules, the brand on the left and the section links (small uppercase) with the language switch on the right. Below 768px the right capsule becomes a menu behind a toggle button (`aria-expanded`, `aria-controls`); a link, Escape (focus returns to the toggle) or a press outside the header closes it.
 
-Hero: one large glass frame, after the reference design, that starts behind the sticky header so the header's capsules sit inside its top edge. On wide screens (≥860px) the identity text (name, roles, summary, actions, profile links, location) is on the left and the bust on the right, and the frame fills the first screen. Below 860px: a compact bust above the text. The DOM follows the reading order in both cases.
+Hero: see "Cover and canvas details" above.
 
 ```
 ┌──────────────────────────┬───────────────────────┐
-│ Hero frame: identity     │ Bust (3D)             │
+│ Hero: identity │ photo │ service cards          │
 ├──────────────────────────┴───────────────────────┤
 │ Curriculum: experience (role | text from 1024px), │
 │ education, certifications, skills                │
@@ -202,7 +209,7 @@ The packages are used only by the script and are not project dependencies. Data:
 
 - `src/assets/logo-white.png` / `logo-black.png` are the brand mark with transparent background. `public/favicon.png` is the black mark centered on a transparent square (256 px); `apple-touch-icon.png` keeps the white mark on a dark tile, because iOS fills transparent icons with black. The black mark appears in the header.
 - Profile links are icon pills in the hero's identity card (`src/components/Icons.tsx`). GitHub and ORCID paths come from simple-icons (CC0, inline SVG); the Lattes button uses the supplied mark (`src/assets/lattes-mask.png`) as a CSS mask so it takes the current color; the LinkedIn, e-mail, pause and play glyphs are simplified in-house drawings. Swap any of them by editing its small component.
-- The theme is light-first (frosted glass over a grainy gray photograph, graphite text, blood-red accent, the graphite bust in the hero frame). A dark token set is kept under `:root[data-theme="dark"]` in `src/styles/tokens.css` for a future toggle; it is not active.
+- The theme follows the design standard: black page, white reading panels, black cover in the hero, red #DF0202 accent. A dark token set is kept under `:root[data-theme="dark"]` in `src/styles/tokens.css` for a future toggle; it is not active.
 
 ## Language behavior
 
@@ -238,31 +245,27 @@ npm run build && npm run preview
 
 ## Design notes (provisional)
 
-- Visual direction: frosted glass over a grainy gray photograph (`src/assets/background.webp`, on a fixed layer), after the "Clarity Engine" reference design: one large glass frame for the hero with the header's capsules inside its top edge, then glass panels and modules. The grain outside the glass and its smooth blur inside are what make the surfaces read as glass; a bright rim, a top highlight and a corner sheen mark their edges. The graphite bust sits inside the frame and never behind text; `backdrop-filter` with a near-opaque fallback when unsupported.
-- Every block of text sits on glass: the photograph runs from dark gray to near white and is never read on directly. Glass opacities in `tokens.css` are set against the darkest blurred pixel of the photograph that each surface can pass over.
-- `prefers-reduced-motion` disables transitions, smooth scrolling, the bust's motion and the map animation.
+- Visual direction: the owner's design standard (github.com/resende-g/design), flat and dark. Black page with a faint drafting grid; panels are black blocks with a thin white rule and square corners; white text, #B4BAC5 for secondary text, red #DF0202 for fills, markers, big numbers and the main chart series (never for small text on black: 4.2:1), #7A7E86 for comparison. Links are white with a red underline. Titles in Archivo Black upper case, labels in Space Mono, text in Poppins, all self-hosted. No shadows; ornaments limited to the mesh, four-point stars, dashed lines and the red rule.
+- `prefers-reduced-motion` disables transitions, smooth scrolling, the cursor assembly, the availability pulse and the map animation.
 - Colors are defined as tokens in `src/styles/tokens.css`.
 - System font stack (SF Pro on Apple devices, Segoe UI / Inter / Roboto elsewhere).
 
 ## Verification performed
 
 - `npm run check` (typecheck, 22 unit tests, production build) passes.
-- Hero bust (headless Chromium with SwiftShader WebGL): the model loads and the slot reports `ready` at 16 viewports from 320×568 to 1920×1080, including 844×390; the bust never overlaps the identity card on wide screens; with `prefers-reduced-motion` it renders once and does not change on scroll; with WebGL disabled the static WebP fills the slot; no console errors. Frame rate on real GPUs could not be measured in this environment.
 - Text contrast measured per pixel on rendered frames (text made transparent, same WebGL frame) at 320, 390 and 1440px, top to bottom, and with reduced motion: no line below 4.5:1 (3:1 for large text). Re-measured after the glass redesign at 1440×900 with the hero at the top and with the Cybersecurity module over the darkest corner of the background: lowest line 4.86:1 (hero lowest 6.2:1); the worst case for every surface is also computed from the darkest blurred pixel of the background (comments in `tokens.css`).
 - Header after the glass redesign: capsules align (40 px wide screens, 44 px narrow); the menu opens and closes by its toggle, a link, Escape (focus back on the toggle) and a press outside the header, and anchors land below the header; no horizontal overflow at 320, 390, 768, 1024 and 1440px in both languages.
-- Headless Chromium checks (desktop 1440px and 1280px, iPhone-sized 390px, in both languages): no horizontal overflow; single `h1`; every `<img>` has `alt`; no reference to a profile photo; `rel="noopener noreferrer"` on every new-tab link; the five profile links point to the expected URLs; the Brazil map canvas has an accessible name and the simulation notice is present; the pause button works by keyboard and announces its state; the map loop issues no frames while it is off screen; with `prefers-reduced-motion` and when the 2D context is unavailable the static SVG map is rendered with its explanation.
+- Headless Chromium checks (desktop 1440px and 1280px, iPhone-sized 390px, in both languages): no horizontal overflow; single `h1`; every `<img>` has `alt`; `rel="noopener noreferrer"` on every new-tab link; the five profile links point to the expected URLs; the Brazil map canvas has an accessible name and the simulation notice is present; the pause button works by keyboard and announces its state; the map loop issues no frames while it is off screen; with `prefers-reduced-motion` and when the 2D context is unavailable the static SVG map is rendered with its explanation.
 
 ## Known limitations and pending tasks
 
 - **Impact figures were verified through search-engine excerpts** of the primary pages (CNJ, Brasscom) and the ConJur report, because those hosts were not reachable from the build environment; the reference year of the European (CEPEJ) figures inside the CNJ comparison is not stated in the module, and the third-party studies behind Brasscom's summary could not be read. Open the CNJ executive summary and the Brasscom report once and confirm the values in `src/content/impact/*.ts`.
 - **The Brazil map has no data source by design.** Connecting it to a real feed would require a public, licensed, documented API (Kaspersky's map does not offer one) and a static-site-compatible way to fetch it; keep the simulation labelling until then.
-- **Dark theme:** not active; tokens are kept for a future toggle.
 - **CV downloads:** no PDF is included. The bilingual CV used as the content source was not added because publication was not explicitly authorized; add approved files under `public/cv/` and reference them in `src/config/site.ts`.
 - **External links:** GitHub repository links were verified. LinkedIn, ORCID, Lattes, and the CARB demo URL are taken from the CV and the project READMEs; they could not be opened from the build environment and should be checked once in a browser.
 - **Open Graph in Portuguese:** OG tags are updated client-side when the language changes, but crawlers read the static English tags in `index.html`. Per-language share previews would require separate pre-rendered pages.
 - **Publications:** the list is empty by design until there are published works to cite; the block stays hidden until then.
 - **Favicon on dark browser themes:** the black mark on a transparent background has little contrast on dark tab strips.
 - **Statue illustration:** a simplified geometric SVG; a modelled or photographed version would need a licensed source.
-- **Bust performance on low-end GPUs:** the clear-coated metallic material is the most expensive part; the canvas is now limited to the hero slot and renders only while on screen, but if it still proves heavy on phones, render the static image below a viewport width. Measured only with software rendering here.
 - **Pages setup:** the GitHub Pages source must be set to "GitHub Actions" manually before the first deployment works.
 - **Palette, iconography, animations:** provisional; to be refined in later iterations.

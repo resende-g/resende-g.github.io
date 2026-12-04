@@ -2,13 +2,14 @@ import type { Dictionary } from './en';
 
 export const ptBR: Dictionary = {
   meta: {
-    title: 'Gabriel Almeida Resende — Qualidade de Dados Jurídicos | Avaliação de IA | Direito e Tecnologia',
+    title: 'Gabriel Almeida Resende — Qualidade de Dados e Avaliação de IA | Segurança da Informação | Direito e Tecnologia',
     description:
-      'Portfólio de Gabriel Almeida Resende: qualidade de dados jurídicos, avaliação de sistemas de IA e busca jurídica, segurança da informação e pesquisa acadêmica na interseção entre Direito e tecnologia.',
+      'Portfólio de Gabriel Almeida Resende: qualidade de dados jurídicos, avaliação de sistemas de IA e busca jurídica, segurança da informação e desenvolvimento web seguro. Disponível para novas oportunidades e projetos sob demanda.',
   },
   nav: {
     label: 'Navegação principal',
     menu: 'Menu',
+    services: 'Serviços',
     curriculum: 'Currículo',
     projects: 'Projetos',
     research: 'Pesquisa',
@@ -23,15 +24,28 @@ export const ptBR: Dictionary = {
     label: 'Idioma',
   },
   hero: {
-    primaryCta: 'Ver projetos',
-    secondaryCta: 'Entrar em contato',
+    bigWord: 'Portfólio',
+    greeting: 'Olá, eu sou',
+    cardsLabel: 'Serviços que ofereço',
+    contactCta: 'Entrar em contato',
+    servicesCta: 'Serviços',
+    projectsCta: 'Projetos',
     downloadCv: 'Baixar currículo',
     profilesLabel: 'Perfis profissionais e acadêmicos',
+    photoAlt: 'Foto de Gabriel Almeida Resende de camisa branca e gravata vermelha',
   },
   panels: {
+    services: { title: 'Serviços', lead: 'O que posso fazer pela sua equipe ou projeto, com base na experiência e nos projetos apresentados nesta página.' },
     projects: { title: 'Projetos', lead: 'Repositórios públicos. As descrições seguem o README de cada projeto; a situação reflete o que está documentado ali.' },
     curriculum: { title: 'Currículo', lead: 'Experiência profissional, formação acadêmica e competências.' },
     research: { title: 'Pesquisa', lead: 'Atividades acadêmicas, interesses de pesquisa e identificadores.' },
+  },
+  services: {
+    deliverables: 'Entregas',
+    ctaTitle: 'Tem uma vaga ou um projeto?',
+    ctaText: 'Conte sobre a vaga ou descreva o seu projeto por e-mail ou LinkedIn.',
+    emailCta: 'Enviar e-mail',
+    linkedinCta: 'Falar pelo LinkedIn',
   },
   curriculum: {
     experience: 'Experiência profissional',
@@ -50,6 +64,7 @@ export const ptBR: Dictionary = {
     status: 'Situação',
     role: 'Contribuição',
     architecture: 'Arquitetura',
+    architectureToggle: 'Arquitetura ({n} módulos)',
     statusValues: {
       planning: 'Em planejamento',
       experimental: 'Experimental',
@@ -75,8 +90,8 @@ export const ptBR: Dictionary = {
     email: 'E-mail',
   },
   impact: {
-    title: 'Dois campos, uma exigência: dados em que se possa confiar',
-    lead: 'Um recorte dos dois campos em que atuo. Ambos se resolvem em dados corretos, rastreabilidade e governança — o núcleo do meu trabalho em qualidade de dados jurídicos e em segurança da informação.',
+    title: 'Contexto: Justiça e cibersegurança em dados',
+    lead: 'Dois recortes de dados públicos dos campos em que atuo.',
     brazil: 'Brasil',
     eu: 'União Europeia',
     sources: 'Fontes',
@@ -99,6 +114,13 @@ export const ptBR: Dictionary = {
       reducedMotion: 'Versão estática: seu sistema prefere movimento reduzido.',
       noCanvas: 'Versão estática: o navegador não conseguiu desenhar a animação.',
     },
+  },
+  sections: {
+    home: 'Início',
+    index: 'Índice',
+  },
+  cursors: {
+    names: 'Recrutador, Cliente, Designer, Dev, Gabriel, Produto, QA, Jurídico, Dados, Segurança',
   },
   footer: {
     builtWith: 'Site estático hospedado no GitHub Pages. Sem rastreamento ou analytics.',

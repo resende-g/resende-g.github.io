@@ -1,13 +1,14 @@
 /*
- * Design tokens. Light-first: frosted glass over a grainy gray photograph, graphite text and blood-red accents, with
- * the polished graphite bust inside the hero frame.
- * A dark set is kept under [data-theme="dark"] for a future toggle; it is not active.
+ * Design tokens, after the owner's personal design standard (github.com/resende-g/design): black and white with red
+ * #DF0202 to mark what matters; Archivo Black for titles and big numbers, Space Mono for labels, Poppins for text.
+ * No shadows.
  */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-sans: Poppins, Arial, sans-serif;
+  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  --font-mono: "Space Mono", "Courier New", monospace;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -18,10 +19,10 @@
   --space-7: 3rem;
   --space-8: 4.5rem;
 
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-pill: 999px;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-pill: 0;
 
   --content-width: 88rem;
   /* Height of the sticky header; Header.tsx replaces it with the measured value. */
@@ -31,67 +32,39 @@
   --motion-base: 240ms;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 
-  /* Mean gray of the background photograph (base.css), shown until it loads. */
-  --bg: #a4a4a4;
+  --bg: #000000;
 
   /*
-   * Text always sits on glass. Over the darkest part of the photograph (74/255 once blurred) a --glass-bg surface
-   * keeps --text at 7.6:1, --text-muted at 5.2:1 and --text-subtle at 4.7:1.
+   * Dark, flat page after the portfolio reference: white text on black, silver #B4BAC5 for secondary text (11:1).
+   * Red #DF0202 fills buttons, marks and big numbers; it is not used for small text on black (4.2:1), where links stay
+   * white with a red underline.
    */
-  --text: #26282c;
-  --text-muted: #3f4248;
-  --text-subtle: #45484f;
+  --text: #ffffff;
+  --text-muted: #b4bac5;
+  --text-subtle: #b4bac5;
 
-  /* Blood red accent, dark enough for white text and for text on the glass. */
-  --accent: #8f0f1c;
+  --accent: #df0202;
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(143, 15, 28, 0.1);
+  --accent-soft: rgba(223, 2, 2, 0.16);
+  --accent-dark: #8f0f1c;
 
-  --glass-bg: rgba(255, 255, 255, 0.62);
-  /* Hero frame on wide screens: its text column never passes over photograph darker than 115/255 (4.8:1 for
-   * --text-muted). */
-  --glass-bg-clear: rgba(255, 255, 255, 0.45);
-  /* Header capsules and menu, which pass over the dark bust and over text. */
-  --glass-bg-strong: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.85);
-  --glass-edge: rgba(30, 32, 36, 0.08);
-  --glass-highlight: rgba(255, 255, 255, 0.95);
-  --glass-shadow: 0 24px 60px rgba(20, 22, 26, 0.2);
-  --glass-fallback: rgba(246, 246, 248, 0.97);
+  /* Panels are flat black blocks with a thin white rule; no blur, no shadow. */
+  --glass-bg: #000000;
+  --glass-bg-clear: #000000;
+  --glass-bg-strong: #1a1a1a;
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-edge: transparent;
+  --glass-highlight: transparent;
+  --glass-shadow: none;
+  --glass-fallback: #000000;
 
-  --surface: rgba(255, 255, 255, 0.55);
-  --divider: rgba(30, 32, 36, 0.12);
-  --focus: #b3101f;
-  --chip-bg: rgba(30, 32, 36, 0.06);
-  --control-border: rgba(30, 32, 36, 0.42);
-
-  /* Graphite silver used by the Brazil map and the statue */
-  --silver: #8d9199;
-  --silver-light: #d9dbdf;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #24272d;
-  --text: #eef0f4;
-  --text-muted: #b9bec8;
-  --text-subtle: #8f95a1;
-  --accent: #e06b76;
-  --accent-contrast: #1a0a0c;
-  --accent-soft: rgba(224, 107, 118, 0.16);
-  --glass-bg: rgba(38, 41, 48, 0.78);
-  --glass-bg-clear: rgba(38, 41, 48, 0.7);
-  --glass-bg-strong: rgba(38, 41, 48, 0.88);
-  --glass-border: rgba(255, 255, 255, 0.14);
-  --glass-edge: rgba(0, 0, 0, 0.35);
-  --glass-highlight: rgba(255, 255, 255, 0.22);
-  --glass-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
-  --glass-fallback: rgba(40, 44, 52, 0.97);
   --surface: rgba(255, 255, 255, 0.05);
-  --divider: rgba(255, 255, 255, 0.1);
-  --focus: #f0a3ab;
-  --chip-bg: rgba(255, 255, 255, 0.08);
-  --control-border: rgba(255, 255, 255, 0.4);
-  --silver: #b4bac5;
-  --silver-light: #e6e9ef;
+  --divider: rgba(255, 255, 255, 0.2);
+  --focus: #ffffff;
+  --chip-bg: transparent;
+  --control-border: #ffffff;
+
+  /* Grays of the standard: comparison series and secondary text on black */
+  --silver: #7a7e86;
+  --silver-light: #b4bac5;
 }
