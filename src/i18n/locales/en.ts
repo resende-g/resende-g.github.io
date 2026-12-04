@@ -18,10 +18,6 @@ export const en = {
     impact: 'Data',
     skipToContent: 'Skip to content',
   },
-  brand: {
-    shortName: 'Resende',
-    logoAlt: 'Resende mark',
-  },
   language: {
     label: 'Language',
   },

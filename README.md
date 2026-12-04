@@ -1,6 +1,6 @@
 # Gabriel Almeida Resende — Portfolio
 
-Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. Follows the owner's design standard (github.com/resende-g/design): black and white with red #DF0202, Archivo Black / Space Mono / Poppins; a flat dark layout after a "portfolio on a design canvas" reference, with the owner's cut-out photo on a red square.
+Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. Follows the owner's design standard (github.com/resende-g/design): black and white with red #DF0202, Archivo Black / Space Mono / Poppins; a flat dark layout after a "portfolio on a design canvas" reference, with the owner's photo.
 
 Static site, hosted for free on GitHub Pages, designed for incremental evolution.
 
@@ -27,7 +27,7 @@ No analytics, telemetry, fonts, or scripts are loaded from third parties. Fonts 
 │   ├── cv/                        # Put public CV PDFs here (see below)
 │   └── projects/                  # Local marks shown on project cards
 ├── src/
-│   ├── assets/                    # Bundled: brand mark (white/black), Lattes mask, profile.webp / profile-small.webp (owner's cut-out photo), fonts/ (self-hosted woff2, SIL OFL)
+│   ├── assets/                    # Bundled: Lattes mask, profile.webp / profile-small.webp (owner's photo), fonts/ (self-hosted woff2, SIL OFL)
 │   ├── main.tsx                   # Entry point
 │   ├── App.tsx                    # Page composition (panel order)
 │   ├── config/site.ts             # Panel ids, navigation order, CV files, repository URL, base-path helper
@@ -124,19 +124,19 @@ Append to `publications` in `src/content/research.ts` (title, venue, year, optio
 
 ### Photograph in the hero
 
-`src/assets/profile.webp` (800×840) and `profile-small.webp` (400×420) are the owner's photo with the background removed (transparent WebP, no metadata). The background was cleaned of the light fringe left by the cut-out (matte shrunk by about 2 px, edge colors taken from inside the figure). `Hero.tsx` serves them with `srcset` inside a square filled with the paper-textured red of the design standard (`src/assets/textura-vermelha.webp`, from the design repo); the photo never passes the square's edges; the alt text is `hero.photoAlt` in the dictionaries. To change the photo, replace both files with a cut-out of the same proportions (flat bottom edge).
+`src/assets/profile.webp` (800×1000) and `profile-small.webp` (400×500) are a 4:5 head-and-shoulders crop of the owner's original photo, without metadata. `Hero.tsx` serves them with `srcset` inside a thin frame with a dashed outline; the alt text is `hero.photoAlt` in the dictionaries. To change the photo, replace both files with the same proportions.
 
 ### Cover and canvas details
 
 After the reference the owner chose (a flat dark portfolio shown as if on a design canvas):
 
-- `Hero.tsx`: the outlined word "Portfolio" behind everything, greeting and the name on a red block, availability, roles, summary with **bold** highlights (`RichText.tsx` reads `**…**` in content strings), actions, a stats row (`profile.stats`, all factual), profile links; the photo in the middle; on the right the first three services as numbered cards with a tag (`services[].tag`) and the stack chips (`profile.stack`). Three columns from 1100px, stacked below in reading order.
+- `Hero.tsx`: the outlined word "Portfolio" behind everything, greeting and the name on a silver block, availability, roles, summary with **bold** highlights (`RichText.tsx` reads `**…**` in content strings), actions, a stats row (`profile.stats`, all factual), profile links; the photo in the middle; on the right the first three services as numbered cards with a tag (`services[].tag`) and the stack chips (`profile.stack`). Three columns from 1100px, stacked below in reading order.
 - `SectionMeta.tsx`: the decorative "// 02.00 SEC_SERVICES … INDEX [02 / 06]" line on every section (`aria-hidden`).
 - `Cursors.tsx`: the page is assembled by a crowd of labelled cursors ("Recruiter", "Client", "Designer"… in `cursors.names`, red, white or silver). As each block scrolls into view, a cursor drags it into place inside a selection box showing its size in pixels, then lets go and leaves. Blocks are hidden only once the script runs, so without JavaScript, when printing or with `prefers-reduced-motion` the page is simply there. Decorative layer (`aria-hidden`, no pointer events), Web Animations API and `IntersectionObserver`.
 
 ### Search and link previews
 
-`index.html` carries the canonical URL, Open Graph and Twitter tags with `public/og-image.jpg` (1200×630, the dark cover: outlined "Portfolio", the name on red, the cut-out photo on a red square), a schema.org `Person` block (JSON-LD) with the profile links, and a `<noscript>` summary. `public/robots.txt` points to `public/sitemap.xml`. Update the sitemap's `lastmod` and regenerate the preview image when the photo or the headline changes.
+`index.html` carries the canonical URL, Open Graph and Twitter tags with `public/og-image.jpg` (1200×630, the dark cover: outlined "Portfolio", the name on silver, the original photo), a schema.org `Person` block (JSON-LD) with the profile links, and a `<noscript>` summary. `public/robots.txt` points to `public/sitemap.xml`. Update the sitemap's `lastmod` and regenerate the preview image when the photo or the headline changes.
 
 ### CV downloads
 
@@ -158,7 +158,7 @@ A "Download CV" action appears in the hero, next to the other actions, for each 
 
 Page order (all widths): hero → services → curriculum → projects → research → impact section (data modules). The header navigation follows the same order (`NAV_IDS` in `src/config/site.ts`).
 
-Header: two floating glass capsules, the brand on the left and the section links (small uppercase) with the language switch on the right. Below 768px the right capsule becomes a menu behind a toggle button (`aria-expanded`, `aria-controls`); a link, Escape (focus returns to the toggle) or a press outside the header closes it.
+Header: a single bar on the right with the section links (small uppercase) and the language switch; there is no brand block. Below 768px the bar becomes a menu behind a toggle button (`aria-expanded`, `aria-controls`); a link, Escape (focus returns to the toggle) or a press outside the header closes it.
 
 Hero: see "Cover and canvas details" above.
 
@@ -207,7 +207,7 @@ The packages are used only by the script and are not project dependencies. Data:
 
 ### Brand mark and icons
 
-- `src/assets/logo-white.png` / `logo-black.png` are the brand mark with transparent background. `public/favicon.png` is the black mark centered on a transparent square (256 px); `apple-touch-icon.png` keeps the white mark on a dark tile, because iOS fills transparent icons with black. The black mark appears in the header.
+- `public/favicon.png` is the black brand mark centered on a transparent square (256 px); `apple-touch-icon.png` keeps the white mark on a dark tile, because iOS fills transparent icons with black. The mark is not shown on the page itself.
 - Profile links are icon pills in the hero's identity card (`src/components/Icons.tsx`). GitHub and ORCID paths come from simple-icons (CC0, inline SVG); the Lattes button uses the supplied mark (`src/assets/lattes-mask.png`) as a CSS mask so it takes the current color; the LinkedIn, e-mail, pause and play glyphs are simplified in-house drawings. Swap any of them by editing its small component.
 - The theme follows the design standard: black page, white reading panels, black cover in the hero, red #DF0202 accent. A dark token set is kept under `:root[data-theme="dark"]` in `src/styles/tokens.css` for a future toggle; it is not active.
 
@@ -245,7 +245,7 @@ npm run build && npm run preview
 
 ## Design notes (provisional)
 
-- Visual direction: the owner's design standard (github.com/resende-g/design), flat and dark. Black page with a faint drafting grid; panels are black blocks with a thin white rule and square corners; white text, #B4BAC5 for secondary text, red #DF0202 for fills, markers, big numbers and the main chart series (never for small text on black: 4.2:1), #7A7E86 for comparison. Links are white with a red underline. Titles in Archivo Black upper case, labels in Space Mono, text in Poppins, all self-hosted. No shadows; ornaments limited to the mesh, four-point stars, dashed lines and the red rule.
+- Visual direction: the owner's design standard (github.com/resende-g/design), flat and dark. Black page with a faint drafting grid; panels are black blocks with a thin white rule and square corners; white text, #B4BAC5 for secondary text. Red #DF0202 appears only in type (the outlined "Portfolio", big numbers, separators, link underlines); every filled shape (name block, primary button, tags, markers, cursors, the Brazil chart series) is silver #B4BAC5 with black text, and #7A7E86 is the comparison series.
 - `prefers-reduced-motion` disables transitions, smooth scrolling, the cursor assembly, the availability pulse and the map animation.
 - Colors are defined as tokens in `src/styles/tokens.css`.
 - System font stack (SF Pro on Apple devices, Segoe UI / Inter / Roboto elsewhere).

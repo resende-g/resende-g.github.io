@@ -91,7 +91,7 @@
   font-family: var(--font-mono);
 }
 
-/* Section headings: white Space Mono after a red square (red small text on black would be too faint). */
+/* Section headings: white Space Mono after a silver square. */
 .subheading {
   display: flex;
   align-items: center;
@@ -105,7 +105,7 @@
   flex: none;
   width: 0.55em;
   height: 0.55em;
-  background: var(--accent);
+  background: var(--fill);
 }
 
 .item__label {
@@ -134,7 +134,7 @@
 
 /* ---------------------------------------------------------------------------------------------------------------------
  * Cover, after the dark portfolio reference: a giant outlined word behind everything, the name on a red block, the
- * cut-out photo over a red square in the middle, numbered service cards on the right. Narrow screens stack the three.
+ * original photo in the middle, numbered service cards on the right. Narrow screens stack the three.
  * ------------------------------------------------------------------------------------------------------------------- */
 .hero {
   position: relative;
@@ -189,11 +189,11 @@
   line-height: 1.12;
 }
 
-/* The red block follows each line of the name when it wraps. */
+/* The silver block follows each line of the name when it wraps. */
 .hero__name-mark {
   padding: 0.02em 0.22em;
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--fill);
+  color: var(--fill-contrast);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -216,7 +216,7 @@
   width: 0.6rem;
   height: 0.6rem;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--fill);
   animation: pulse 2.4s ease-in-out infinite;
 }
 
@@ -283,6 +283,11 @@
   color: #000000;
 }
 
+.button--secondary:hover {
+  background: var(--accent-soft);
+  border-color: var(--text);
+}
+
 .hero__stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, max-content));
@@ -310,7 +315,7 @@
   color: var(--text-muted);
 }
 
-/* Photo: the cut-out over a red square, a mono caption below. */
+/* Photo: the original photo, a mono caption below. */
 .hero__photo {
   justify-self: center;
   display: grid;
@@ -319,29 +324,21 @@
   margin: 0;
 }
 
-/*
- * The photo sits inside the red square (the paper-textured red of the design standard), never past it: the cut-out's
- * cropped bottom and right edges meet the square's edges, and the head stays below its top.
- */
+/* The original photo (4:5), framed by a thin rule and a dashed outline, like a selected layer on a canvas. */
 .hero__photo-frame {
-  position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 1;
-  overflow: hidden;
-  background: var(--accent) url('../assets/textura-vermelha.webp') center / cover;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   outline: 1px dashed rgba(255, 255, 255, 0.4);
   outline-offset: 0.6rem;
 }
 
 .hero__photo img {
-  position: absolute;
-  right: 0;
-  bottom: 0;
   display: block;
-  width: auto;
-  height: 92%;
-  max-width: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
 }
 
 .hero__location {
@@ -389,7 +386,7 @@
 }
 
 .hero-card:hover {
-  border-color: var(--accent);
+  border-color: var(--fill);
 }
 
 .hero-card__head {
@@ -404,8 +401,8 @@
 
 .hero-card__tag {
   padding: 0.1rem 0.5rem;
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--fill);
+  color: var(--fill-contrast);
   text-transform: uppercase;
 }
 

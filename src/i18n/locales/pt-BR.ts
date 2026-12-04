@@ -16,10 +16,6 @@ export const ptBR: Dictionary = {
     impact: 'Dados',
     skipToContent: 'Ir para o conteúdo',
   },
-  brand: {
-    shortName: 'Resende',
-    logoAlt: 'Marca Resende',
-  },
   language: {
     label: 'Idioma',
   },

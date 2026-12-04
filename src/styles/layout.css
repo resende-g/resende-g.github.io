@@ -4,9 +4,8 @@
 }
 
 /*
- * Header: two floating glass capsules, after the reference design. The brand on the left; on the right the section
- * links and the language switch, which become a menu behind a toggle on narrow screens. At the top of the page the
- * capsules sit inside the hero frame's top edge.
+ * Header: a single bar on the right with the section links and the language switch, which become a menu behind a
+ * toggle on narrow screens. No brand block.
  */
 .header {
   position: sticky;
@@ -19,12 +18,11 @@
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: var(--space-3);
   padding-inline: var(--space-4);
 }
 
-.header__brand,
 .header__toggle,
 .header__menu {
   min-height: 2.5rem;
@@ -36,29 +34,12 @@
  * them with whatever red button scrolls beneath.
  */
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  .header__brand,
   .header__toggle,
   .header__menu {
     background-color: var(--glass-bg-strong);
     -webkit-backdrop-filter: blur(24px);
     backdrop-filter: blur(24px);
   }
-}
-
-.header__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 0 var(--space-4) 0 0.875rem;
-  font-size: 0.9375rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  color: var(--text);
-  white-space: nowrap;
-}
-
-.header__brand:hover {
-  text-decoration: none;
 }
 
 .header__toggle {
@@ -77,7 +58,7 @@
   fill: currentColor;
 }
 
-/* 3px + 32px controls + 3px, plus the 1px rim: as tall as the brand capsule. */
+/* 3px + 32px controls + 3px, plus the 1px rim. */
 .header__menu {
   display: flex;
   align-items: center;
@@ -149,14 +130,10 @@
   color: var(--text);
 }
 
-/* Narrow screens: brand and toggle; the links and the language switch open below them. */
+/* Narrow screens: only the toggle; the links and the language switch open below it. */
 @media (max-width: 767.98px) {
   .header__inner {
     padding-inline: var(--space-3);
-  }
-
-  .header__brand {
-    min-height: 2.75rem;
   }
 
   .header__toggle {
@@ -364,7 +341,7 @@
   width: 0.38rem;
   height: 0.38rem;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--fill);
   opacity: 0.8;
 }
 
@@ -428,7 +405,7 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--fill);
 }
 
 .plain-list {

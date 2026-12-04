@@ -29,11 +29,11 @@ const TARGETS = [
   '.module',
 ].join(', ');
 
-/** Cursor colors from the design standard: red, white and silver, each with readable label text. */
+/** Cursor colors: silver, white and graphite, each with readable label text (red is kept for type only). */
 const COLORS = [
-  { fill: '#df0202', text: '#ffffff' },
-  { fill: '#ffffff', text: '#000000' },
   { fill: '#b4bac5', text: '#000000' },
+  { fill: '#ffffff', text: '#000000' },
+  { fill: '#7a7e86', text: '#000000' },
 ];
 
 const DRAG_MS = 850;
