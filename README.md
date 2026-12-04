@@ -1,6 +1,6 @@
 # Gabriel Almeida Resende — Portfolio
 
-Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. Follows the owner's design standard (github.com/resende-g/design): black and white with red #DF0202, Archivo Black / Space Mono / Poppins; a flat dark layout after a "portfolio on a design canvas" reference, with the owner's cut-out photo on a red square.
+Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. Follows the owner's design standard (github.com/resende-g/design): black and white with red #DF0202, Archivo Black / Space Mono / Poppins; a flat dark layout after a "portfolio on a design canvas" reference, with the owner's photo.
 
 Static site, hosted for free on GitHub Pages, designed for incremental evolution.
 
@@ -27,7 +27,7 @@ No analytics, telemetry, fonts, or scripts are loaded from third parties. Fonts 
 │   ├── cv/                        # Put public CV PDFs here (see below)
 │   └── projects/                  # Local marks shown on project cards
 ├── src/
-│   ├── assets/                    # Bundled: brand mark (white/black), Lattes mask, profile.webp / profile-small.webp (owner's cut-out photo), fonts/ (self-hosted woff2, SIL OFL)
+│   ├── assets/                    # Bundled: brand mark (white/black), Lattes mask, profile.webp / profile-small.webp (owner's photo), fonts/ (self-hosted woff2, SIL OFL)
 │   ├── main.tsx                   # Entry point
 │   ├── App.tsx                    # Page composition (panel order)
 │   ├── config/site.ts             # Panel ids, navigation order, CV files, repository URL, base-path helper
@@ -124,7 +124,7 @@ Append to `publications` in `src/content/research.ts` (title, venue, year, optio
 
 ### Photograph in the hero
 
-`src/assets/profile.webp` (800×840) and `profile-small.webp` (400×420) are the owner's photo with the background removed (transparent WebP, no metadata). The background was cleaned of the light fringe left by the cut-out (matte shrunk by about 2 px, edge colors taken from inside the figure). `Hero.tsx` serves them with `srcset` inside a square filled with the paper-textured red of the design standard (`src/assets/textura-vermelha.webp`, from the design repo); the photo never passes the square's edges; the alt text is `hero.photoAlt` in the dictionaries. To change the photo, replace both files with a cut-out of the same proportions (flat bottom edge).
+`src/assets/profile.webp` (800×1000) and `profile-small.webp` (400×500) are a 4:5 head-and-shoulders crop of the owner's original photo, without metadata. `Hero.tsx` serves them with `srcset` inside a thin frame with a dashed outline; the alt text is `hero.photoAlt` in the dictionaries. To change the photo, replace both files with the same proportions.
 
 ### Cover and canvas details
 
@@ -136,7 +136,7 @@ After the reference the owner chose (a flat dark portfolio shown as if on a desi
 
 ### Search and link previews
 
-`index.html` carries the canonical URL, Open Graph and Twitter tags with `public/og-image.jpg` (1200×630, the dark cover: outlined "Portfolio", the name on red, the cut-out photo on a red square), a schema.org `Person` block (JSON-LD) with the profile links, and a `<noscript>` summary. `public/robots.txt` points to `public/sitemap.xml`. Update the sitemap's `lastmod` and regenerate the preview image when the photo or the headline changes.
+`index.html` carries the canonical URL, Open Graph and Twitter tags with `public/og-image.jpg` (1200×630, the dark cover: outlined "Portfolio", the name on red, the original photo), a schema.org `Person` block (JSON-LD) with the profile links, and a `<noscript>` summary. `public/robots.txt` points to `public/sitemap.xml`. Update the sitemap's `lastmod` and regenerate the preview image when the photo or the headline changes.
 
 ### CV downloads
 

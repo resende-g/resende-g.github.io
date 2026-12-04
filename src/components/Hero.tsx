@@ -20,7 +20,7 @@ const LINK_ICONS: Record<ProfileLink['id'], (props: { className?: string }) => R
 
 /**
  * Opening screen, after the dark portfolio reference: a giant outlined word behind everything, the name on a red
- * block, the cut-out photo over a red square in the middle, and numbered service cards on the right. Wide screens
+ * block, the photo in the middle, and numbered service cards on the right. Wide screens
  * show three columns; narrow screens stack them in reading order (identity, photo, cards).
  */
 export function Hero() {
@@ -93,7 +93,7 @@ export function Hero() {
               srcSet={`${photoSmallUrl} 400w, ${photoUrl} 800w`}
               sizes="(min-width: 1100px) 24rem, 18rem"
               width="800"
-              height="840"
+              height="1000"
               alt={t.hero.photoAlt}
               decoding="async"
               fetchPriority="high"
