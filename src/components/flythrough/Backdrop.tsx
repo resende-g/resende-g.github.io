@@ -1,93 +1,56 @@
 import { forwardRef, useImperativeHandle, useRef } from 'react';
+import meshUrl from '../../assets/malha-branca.webp';
 
 export interface BackdropHandle {
   /** progress: 0 at the top of the page, 1 at its end. tilt: 0 flat, 1 fully tipped back. */
   update: (progress: number, tilt: number) => void;
 }
 
-/** Wireframe cube: two squares joined at the corners. */
-function cube(size: number, depth: number) {
-  const d = depth;
-  return (
-    <>
-      <rect x={0} y={0} width={size} height={size} />
-      <rect x={d} y={-d} width={size} height={size} />
-      <line x1={0} y1={0} x2={d} y2={-d} />
-      <line x1={size} y1={0} x2={size + d} y2={-d} />
-      <line x1={0} y1={size} x2={d} y2={size - d} />
-      <line x1={size} y1={size} x2={size + d} y2={size - d} />
-    </>
-  );
-}
+/** Four-point star of the design standard, centred on (0, 0). */
+const STAR = 'M0,-1 L0.18,-0.18 L1,0 L0.18,0.18 L0,1 L-0.18,0.18 L-1,0 L-0.18,-0.18 Z';
 
-/** Wireframe torus: a ring of tilted ellipses. */
-function torus(radius: number, tube: number, count: number) {
-  return Array.from({ length: count }, (_, i) => {
-    const angle = (i / count) * Math.PI * 2;
-    const cx = Math.cos(angle) * radius;
-    const cy = Math.sin(angle) * radius * 0.45;
-    return <ellipse key={i} cx={cx} cy={cy} rx={tube * 0.5} ry={tube} transform={`rotate(${(angle * 180) / Math.PI} ${cx} ${cy})`} />;
-  });
-}
-
-/** Wireframe tower: stacked boxes in a simple oblique projection. */
-function tower(width: number, floors: number, floorHeight: number) {
-  const depth = width * 0.5;
-  const height = floors * floorHeight;
-  return (
-    <>
-      <rect x={0} y={-height} width={width} height={height} />
-      <polygon points={`0,${-height} ${depth},${-height - depth * 0.6} ${width + depth},${-height - depth * 0.6} ${width},${-height}`} />
-      <polygon points={`${width},0 ${width + depth},${-depth * 0.6} ${width + depth},${-height - depth * 0.6} ${width},${-height}`} />
-      {Array.from({ length: floors - 1 }, (_, i) => (
-        <line key={i} x1={0} y1={-(i + 1) * floorHeight} x2={width} y2={-(i + 1) * floorHeight} />
-      ))}
-    </>
-  );
-}
+const STARS = [
+  { x: 210, y: 150, r: 18 },
+  { x: 245, y: 185, r: 9 },
+  { x: 1400, y: 640, r: 22 },
+  { x: 1440, y: 682, r: 10 },
+  { x: 120, y: 760, r: 12 },
+  { x: 1500, y: 210, r: 8 },
+];
 
 /**
- * The dark space around the runway: wide orbit arcs and a few wireframe objects (cube, torus, towers, an
- * icosahedron-like outline) that drift and turn slowly with the scroll. Purely decorative.
+ * The black space around the runway, with the ornaments the design standard allows: the distorted white mesh, pairs
+ * of four-point stars and dashed orbits. They drift slowly with the scroll. Purely decorative.
  */
 export const Backdrop = forwardRef<BackdropHandle>(function Backdrop(_, ref) {
   const orbits = useRef<SVGGElement>(null);
-  const left = useRef<SVGGElement>(null);
-  const right = useRef<SVGGElement>(null);
-  const low = useRef<SVGGElement>(null);
+  const meshLeft = useRef<SVGImageElement>(null);
+  const meshRight = useRef<SVGImageElement>(null);
+  const stars = useRef<SVGGElement>(null);
 
   useImperativeHandle(ref, () => ({
     update(progress, tilt) {
       orbits.current?.setAttribute('transform', `rotate(${(progress * 24 - 6).toFixed(2)} 800 1500)`);
-      left.current?.setAttribute('transform', `translate(150 ${(260 - progress * 160).toFixed(1)}) rotate(${(progress * 90).toFixed(1)} 40 40)`);
-      right.current?.setAttribute('transform', `translate(1440 ${(380 + progress * 120).toFixed(1)}) rotate(${(-progress * 60).toFixed(1)})`);
-      low.current?.setAttribute('transform', `translate(1330 ${(1000 - tilt * 30 - progress * 60).toFixed(1)})`);
+      meshLeft.current?.setAttribute('transform', `translate(${(-40 - tilt * 30).toFixed(1)} ${(-progress * 220).toFixed(1)})`);
+      meshRight.current?.setAttribute('transform', `translate(${(tilt * 30).toFixed(1)} ${(progress * 180).toFixed(1)})`);
+      stars.current?.setAttribute('transform', `translate(0 ${(-progress * 120).toFixed(1)})`);
     },
   }));
 
   return (
     <svg className="fly-backdrop" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g ref={orbits} className="fly-backdrop__orbits">
-        {[700, 900, 1120, 1380].map((r) => (
+      <image ref={meshLeft} className="fly-backdrop__mesh" href={meshUrl} x={-120} y={120} width={420} height={560} />
+      <image ref={meshRight} className="fly-backdrop__mesh" href={meshUrl} x={1330} y={-60} width={390} height={520} />
+      <g ref={orbits}>
+        {[700, 900, 1380].map((r) => (
           <circle key={r} cx={800} cy={1500} r={r} />
         ))}
-        <circle cx={800} cy={1500} r={1000} className="fly-backdrop__dashed" />
+        <circle cx={800} cy={1500} r={1120} className="fly-backdrop__dashed" />
       </g>
-      <g ref={left} className="fly-backdrop__shape">
-        {cube(80, 34)}
-      </g>
-      <g ref={right} className="fly-backdrop__shape">
-        {torus(70, 26, 18)}
-      </g>
-      <g ref={low} className="fly-backdrop__shape">
-        {tower(46, 6, 22)}
-        <g transform="translate(70 0)">{tower(36, 9, 18)}</g>
-      </g>
-      <g className="fly-backdrop__shape" transform="translate(1460 140)">
-        <polygon points="0,-46 40,-23 40,23 0,46 -40,23 -40,-23" />
-        <polyline points="0,-46 0,0 40,23" />
-        <polyline points="0,0 -40,23" />
-        <polyline points="-40,-23 0,0 40,-23" />
+      <g ref={stars}>
+        {STARS.map((star, index) => (
+          <path key={index} className="fly-backdrop__star" d={STAR} transform={`translate(${star.x} ${star.y}) scale(${star.r})`} />
+        ))}
       </g>
     </svg>
   );

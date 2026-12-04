@@ -19,7 +19,7 @@ function readPreference(): boolean {
   }
 }
 
-/** Small squares hovering over each section, after the reference's floating nodes. Offsets in px from the section top. */
+/** Four-point stars hovering over each section, after the reference's floating nodes. Offsets in px from the section top. */
 const NODE_LAYOUT = [
   { x: 0.78, y: 30, h: 90 },
   { x: 0.83, y: 70, h: 150 },
@@ -40,7 +40,7 @@ interface FlythroughProps {
 /**
  * Page layout as a 3D runway (desktop): the page is one plane that tips back as you scroll, so the part already read
  * recedes toward a horizon and the next part arrives from the bottom. Section titles stand upright on the plane, depth
- * figures run along its edges, squares float above it, and wireframes drift in the dark space around it. The DOM keeps
+ * figures run along its edges, stars float above it, and the white mesh drifts in the dark space around it. The DOM keeps
  * the reading order: screen readers read it as the plain page, and keyboard focus and in-page links are translated into
  * the matching scroll offset. Narrow screens, reduced motion and visitors who pick the plain view get the column layout.
  */
@@ -238,6 +238,7 @@ export function Flythrough({ children }: FlythroughProps) {
                   className="runway__standee"
                   style={{ top: section.top }}
                 >
+                  <span className="runway__standee-number">{String(index + 1).padStart(2, '0')}</span>
                   {labelFor(section.id)}
                 </div>
               ))}

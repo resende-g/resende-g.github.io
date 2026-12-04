@@ -37,7 +37,11 @@ body::before {
   height: 100lvh;
   z-index: -1;
   pointer-events: none;
-  background: url('../assets/background.webp') center / cover no-repeat;
+  /* Distorted mesh of the design standard, in white over black, on both sides. */
+  background:
+    url('../assets/malha-branca.webp') right -8rem top 3rem / min(42vw, 34rem) auto no-repeat,
+    url('../assets/malha-branca.webp') left -10rem bottom -6rem / min(38vw, 30rem) auto no-repeat;
+  opacity: 0.32;
 }
 
 h1,

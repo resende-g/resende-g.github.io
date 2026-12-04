@@ -1,10 +1,11 @@
 /*
- * 3D runway (desktop, motion allowed), after the "page tips back" reference: a dark space with orbit arcs and
- * wireframes, and the page as one cobalt-to-violet plane that tilts back as you scroll. Flythrough.tsx sets the plane's
+ * 3D runway (desktop, motion allowed), after the "page tips back" reference, in the owner's design standard: black
+ * space with the white mesh, four-point stars and dashed orbits, and the page as one white plane (black cover, red
+ * section rules) that tilts back as you scroll. Flythrough.tsx sets the plane's
  * transform per frame. Without `.is-runway` on <html> the page is the ordinary column (`.container.page`).
  */
 .is-runway body {
-  background: #060608;
+  background: #000000;
 }
 
 .is-runway body::before {
@@ -25,9 +26,7 @@
   overflow: hidden;
   perspective: 1000px;
   perspective-origin: 50% 18%;
-  background:
-    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(40, 52, 230, 0.22), transparent 70%),
-    #060608;
+  background: #000000;
 }
 
 /* Dark space */
@@ -38,8 +37,17 @@
   height: 100%;
   pointer-events: none;
   fill: none;
-  stroke: rgba(255, 255, 255, 0.16);
+  stroke: rgba(255, 255, 255, 0.18);
   stroke-width: 1;
+}
+
+.fly-backdrop__star {
+  fill: #ffffff;
+  stroke: none;
+}
+
+.fly-backdrop__mesh {
+  opacity: 0.5;
 }
 
 .fly-backdrop__dashed {
@@ -47,105 +55,71 @@
   stroke: rgba(255, 255, 255, 0.28);
 }
 
-.fly-backdrop__shape {
-  stroke: rgba(255, 255, 255, 0.42);
-}
+
 
 /*
- * The page plane. Its tokens turn the site's light theme into white text on cobalt; the glass surfaces become thin
- * outlined panels (a blur behind a tilted plane would cost a lot and show nothing but blue).
+ * The page plane: white reading surface with the site's tokens; the hero keeps its black cover. Panels are outlined
+ * (no blur or shadow on a tilted plane).
  */
 .runway {
-  --text: #ffffff;
-  --text-muted: rgba(255, 255, 255, 0.86);
-  --text-subtle: rgba(255, 255, 255, 0.74);
-  --accent: #ffffff;
-  --accent-contrast: #1b27c8;
-  --accent-soft: rgba(255, 255, 255, 0.14);
-  --surface: rgba(255, 255, 255, 0.07);
-  --divider: rgba(255, 255, 255, 0.24);
-  --chip-bg: rgba(255, 255, 255, 0.1);
-  --control-border: rgba(255, 255, 255, 0.6);
-  --focus: #ffd34d;
-  --silver: #c9cdf5;
-  --silver-light: #eef0ff;
+  --runway-pad: clamp(1.5rem, 3vw, 3rem);
 
   position: absolute;
   top: 0;
   left: 50%;
   display: grid;
-  gap: 9rem;
+  gap: 8rem;
   width: min(100% - 26rem, 74rem);
-  padding: 0 clamp(1.5rem, 3vw, 3rem) 12rem;
+  padding: 0 var(--runway-pad) 12rem;
   color: var(--text);
-  background: linear-gradient(
-    to bottom,
-    #1a25c4 0%,
-    #1e2bd6 30%,
-    #2433d9 52%,
-    #4a2cd6 72%,
-    #6e27cf 88%,
-    #7d22c4 100%
-  );
+  background: #ffffff;
   transform-origin: 50% 0;
   transform-style: preserve-3d;
   will-change: transform;
 }
 
-.runway .impact {
-  --series-brazil: #ff8a96;
-  --series-eu: #c9cdf5;
-}
-
-.runway .glass {
-  background: rgba(255, 255, 255, 0.04);
-  background-image: none;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-/* Sections lie on the plane without their own frame; the hero keeps the header inside its top edge. */
 .runway > .panel,
-.runway > .hero,
 .runway > .impact > .impact__header {
   border: 0;
+  border-radius: 0;
   background: transparent;
   padding-inline: 0;
 }
 
+/* Each section opens with a red rule across the whole plane, like the standard's section dividers. */
+.runway > .panel,
+.runway > .impact {
+  position: relative;
+  padding-top: 2.5rem;
+}
+
+.runway > .panel::before,
+.runway > .impact::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--runway-pad));
+  right: calc(-1 * var(--runway-pad));
+  height: 6px;
+  background: var(--accent);
+}
+
+/* The cover spans the plane edge to edge. */
 .runway > .hero {
   min-height: 100vh;
   min-height: 100svh;
-  margin-top: 0;
+  margin: 0 calc(-1 * var(--runway-pad));
+  border: 0;
   border-radius: 0;
 }
 
-.runway .hero__availability {
-  background: rgba(255, 255, 255, 0.12);
+.runway .glass {
+  border: 1px solid var(--divider);
+  box-shadow: none;
 }
 
-.runway .hero__availability::before {
-  background: #5cf08a;
-}
-
-.runway .hero__photo img {
-  border-color: rgba(255, 255, 255, 0.5);
-  box-shadow: 0 30px 70px rgba(4, 6, 40, 0.45);
-}
-
-.runway .item,
-.runway .chip {
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-.runway .button--secondary:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.runway .project-card__icon {
-  border-color: rgba(255, 255, 255, 0.3);
+.runway > .hero.glass {
+  border: 0;
 }
 
 /* The upright standee replaces each section's flat title on screen; the flat one stays for screen readers. */
@@ -193,52 +167,52 @@
   left: -0.75rem;
   right: -0.75rem;
   top: 0.55em;
-  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  border-top: 1px dashed rgba(127, 127, 127, 0.35);
 }
 
-/* Section titles standing on the plane, facing the viewer, with an extruded edge */
+/* Section titles standing on the plane, facing the viewer: red Archivo Black in upper case, no shadow */
 .runway__standee {
   position: absolute;
-  left: clamp(1.5rem, 3vw, 3rem);
+  left: 0;
   transform-origin: 0 100%;
-  transform: translateY(-100%) rotateX(var(--counter-tilt, 0deg));
+  transform: translateY(calc(-100% - 10px)) rotateX(var(--counter-tilt, 0deg));
+  font-family: var(--font-display);
   font-size: clamp(3rem, 5vw, 5.25rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
   line-height: 1;
-  color: #ffffff;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--accent);
   white-space: nowrap;
-  text-shadow:
-    1px 1px 0 #c9ccdc,
-    2px 2px 0 #b5b9cd,
-    3px 3px 0 #a2a6bd,
-    4px 4px 0 #8f94ad,
-    5px 5px 0 #7d829d,
-    8px 14px 24px rgba(4, 6, 40, 0.45);
 }
 
-/* Squares floating above the plane */
+.runway__standee-number {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #7a7e86;
+}
+
+/* Four-point stars floating above the plane */
 .runway__node {
   position: absolute;
-  width: 14px;
-  height: 14px;
-  background: #ffffff;
-  border-radius: 2px;
-  box-shadow: 0 0 18px rgba(255, 255, 255, 0.55);
+  width: 18px;
+  height: 18px;
+  background: #000000;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
   transform-origin: 50% 100%;
   transform: translateZ(var(--lift, 60px)) rotateX(var(--counter-tilt, 0deg));
 }
 
 .runway__node:nth-child(3n) {
-  width: 9px;
-  height: 9px;
-  background: transparent;
-  border: 1px solid #ffffff;
+  width: 11px;
+  height: 11px;
 }
 
-.runway__node:nth-child(4n) {
-  background: #ff5a6e;
-  box-shadow: 0 0 18px rgba(255, 90, 110, 0.7);
+.runway__node:nth-child(2n) {
+  background: var(--accent);
 }
 
 /* Section index on the left, as in the reference */
@@ -266,14 +240,17 @@
   color: rgba(255, 255, 255, 0.5);
   font: inherit;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-align: left;
   cursor: pointer;
   transition: color var(--motion-fast) var(--ease);
 }
 
 .fly-rail__stop::after {
-  content: ' ›';
+  content: ' «';
+  color: var(--accent);
   opacity: 0;
 }
 
@@ -298,7 +275,7 @@
   z-index: 40;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: var(--radius-pill);
-  background: rgba(6, 6, 8, 0.6);
+  background: #000000;
   color: #ffffff;
   font: inherit;
   font-size: 0.78rem;

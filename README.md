@@ -1,6 +1,6 @@
 # Gabriel Almeida Resende — Portfolio
 
-Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. Frosted glass over a grainy gray photograph, with the owner's photo inside the hero frame; graphite text and blood-red accents.
+Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. Follows the owner's design standard (github.com/resende-g/design): black and white with red #DF0202, Archivo Black / Space Mono / Poppins, the white distorted mesh and four-point stars; the owner's photo on the black cover.
 
 Static site, hosted for free on GitHub Pages, designed for incremental evolution.
 
@@ -15,7 +15,7 @@ Static site, hosted for free on GitHub Pages, designed for incremental evolution
 | Tests | Vitest | Checks translation parity, non-empty strings, and link hygiene. |
 | Deploy | GitHub Actions → GitHub Pages | Free static hosting; no backend, database, tracking, or external runtime services. |
 
-No analytics, telemetry, fonts, or scripts are loaded from third parties. The site uses the system font stack.
+No analytics, telemetry, fonts, or scripts are loaded from third parties. Fonts are self-hosted subsets of Archivo Black, Space Mono and Poppins (`src/assets/fonts`, SIL OFL 1.1).
 
 ## Directory structure
 
@@ -28,7 +28,7 @@ No analytics, telemetry, fonts, or scripts are loaded from third parties. The si
 │   ├── cv/                        # Put public CV PDFs here (see below)
 │   └── projects/                  # Local marks shown on project cards
 ├── src/
-│   ├── assets/                    # Bundled: brand mark (white/black), Lattes mask, profile.webp / profile-small.webp (owner's photo), background.webp (page background)
+│   ├── assets/                    # Bundled: brand mark (white/black), Lattes mask, profile.webp / profile-small.webp (owner's photo), malha-branca/preta.webp (mesh), fonts/ (self-hosted woff2, SIL OFL)
 │   ├── main.tsx                   # Entry point
 │   ├── App.tsx                    # Page composition (panel order)
 │   ├── config/site.ts             # Panel ids, navigation order, CV files, repository URL, base-path helper
@@ -128,9 +128,9 @@ Append to `publications` in `src/content/research.ts` (title, venue, year, optio
 `src/assets/profile.webp` (800×1000) and `profile-small.webp` (400×500) are a 4:5 head-and-shoulders crop of the owner's photo, without metadata. `Hero.tsx` serves them with `srcset`; the alt text is `hero.photoAlt` in the dictionaries. To change the photo, replace both files with the same proportions.
 ### 3D runway layout (`src/components/flythrough/`)
 
-On screens at least 1024×600 px without `prefers-reduced-motion`, the page becomes a 3D runway, after the "page tips back" reference: a dark space with orbit arcs and wireframe objects (`Backdrop.tsx`), and the whole page as one cobalt-to-violet plane that starts flat and tilts back as you scroll. What has been read recedes toward a horizon at the top; what comes next arrives from the bottom. Section titles stand upright on the plane, facing the viewer; depth figures run along both edges; small squares float above each section; a section index sits on the left.
+On screens at least 1024×600 px without `prefers-reduced-motion`, the page becomes a 3D runway, after the "page tips back" reference: a black space with the white mesh, four-point stars and dashed orbits (`Backdrop.tsx`), and the whole page as one white plane (black cover, a red rule opening each section) that starts flat and tilts back as you scroll. What has been read recedes toward a horizon at the top; what comes next arrives from the bottom. Section titles stand upright on the plane, facing the viewer; depth figures run along both edges; four-point stars float above each section; a section index sits on the left.
 
-- `runway.ts` is the pure geometry (reading line, tilt by scroll, transform, anchor offsets, active section), unit-tested in `tests/runway.test.ts`. `Flythrough.tsx` sets the wrapper's height to the plane's length and applies the transform in a `requestAnimationFrame` on scroll. Inside the plane, CSS tokens switch to white text on cobalt and glass turns into outlined panels (no backdrop blur on a tilted plane).
+- `runway.ts` is the pure geometry (reading line, tilt by scroll, transform, anchor offsets, active section), unit-tested in `tests/runway.test.ts`. `Flythrough.tsx` sets the wrapper's height to the plane's length and applies the transform in a `requestAnimationFrame` on scroll. Inside the plane, panels are outlined (no blur or shadow on a tilted plane).
 - The DOM keeps the reading order. In-page links (header, hero buttons, deep links such as `#projects`) and keyboard focus are translated into the matching scroll offset.
 - Visitors can switch to the plain column with "Simple view" (remembered in `localStorage` under `portfolio.view`). Narrow screens and reduced motion always get the plain column.
 
@@ -241,7 +241,7 @@ npm run build && npm run preview
 
 ## Design notes (provisional)
 
-- Visual direction: frosted glass over a grainy gray photograph (`src/assets/background.webp`, on a fixed layer), after the "Clarity Engine" reference design: one large glass frame for the hero with the header's capsules inside its top edge, then glass panels and modules. The grain outside the glass and its smooth blur inside are what make the surfaces read as glass; a bright rim, a top highlight and a corner sheen mark their edges. The photo sits inside the frame and never behind text; `backdrop-filter` with a near-opaque fallback when unsupported.
+- Visual direction: the owner's design standard (github.com/resende-g/design). Black page with the white mesh on both sides; reading surfaces are solid white panels (black text, #555 secondary, red #DF0202 for section labels, links and the main chart series, #7A7E86 for comparison); the hero is the black cover with the photo over the mesh. Titles in Archivo Black upper case, labels in Space Mono, text in Poppins, all self-hosted. No shadows; ornaments limited to the mesh, four-point stars, dashed lines and the red rule.
 - Every block of text sits on glass: the photograph runs from dark gray to near white and is never read on directly. Glass opacities in `tokens.css` are set against the darkest blurred pixel of the photograph that each surface can pass over.
 - `prefers-reduced-motion` disables transitions, smooth scrolling, the 3D runway and the map animation.
 - Colors are defined as tokens in `src/styles/tokens.css`.

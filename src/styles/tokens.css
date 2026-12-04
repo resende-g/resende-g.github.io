@@ -1,13 +1,14 @@
 /*
- * Design tokens. Light-first: frosted glass over a grainy gray photograph, graphite text and blood-red accents, with
- * the owner's photograph inside the hero frame.
- * A dark set is kept under [data-theme="dark"] for a future toggle; it is not active.
+ * Design tokens, after the owner's personal design standard (github.com/resende-g/design): black and white with red
+ * #DF0202 to mark what matters; Archivo Black for titles and big numbers, Space Mono for labels, Poppins for text.
+ * No shadows. A dark set is kept under [data-theme="dark"] for a future toggle; it is not active.
  */
 :root {
   color-scheme: light;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-sans: Poppins, Arial, sans-serif;
+  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  --font-mono: "Space Mono", "Courier New", monospace;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -31,43 +32,37 @@
   --motion-base: 240ms;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 
-  /* Mean gray of the background photograph (base.css), shown until it loads. */
-  --bg: #a4a4a4;
+  --bg: #000000;
 
-  /*
-   * Text always sits on glass. Over the darkest part of the photograph (74/255 once blurred) a --glass-bg surface
-   * keeps --text at 7.6:1, --text-muted at 5.2:1 and --text-subtle at 4.7:1.
-   */
-  --text: #26282c;
-  --text-muted: #3f4248;
-  --text-subtle: #45484f;
+  /* Reading surfaces are white: black text, #555 for secondary text (7.5:1), red for labels and links (5.1:1). */
+  --text: #000000;
+  --text-muted: #333333;
+  --text-subtle: #555555;
 
-  /* Blood red accent, dark enough for white text and for text on the glass. */
-  --accent: #8f0f1c;
+  --accent: #df0202;
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(143, 15, 28, 0.1);
+  --accent-soft: rgba(223, 2, 2, 0.08);
+  --accent-dark: #8f0f1c;
 
-  --glass-bg: rgba(255, 255, 255, 0.62);
-  /* Hero frame on wide screens: its text column never passes over photograph darker than 115/255 (4.8:1 for
-   * --text-muted). */
-  --glass-bg-clear: rgba(255, 255, 255, 0.45);
-  /* Header capsules and menu, which pass over the photo and over text. */
-  --glass-bg-strong: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.85);
-  --glass-edge: rgba(30, 32, 36, 0.08);
-  --glass-highlight: rgba(255, 255, 255, 0.95);
-  --glass-shadow: 0 24px 60px rgba(20, 22, 26, 0.2);
-  --glass-fallback: rgba(246, 246, 248, 0.97);
+  /* The former glass surfaces are now solid white panels, without blur or shadow. */
+  --glass-bg: #ffffff;
+  --glass-bg-clear: #ffffff;
+  --glass-bg-strong: #ffffff;
+  --glass-border: #ffffff;
+  --glass-edge: transparent;
+  --glass-highlight: transparent;
+  --glass-shadow: none;
+  --glass-fallback: #ffffff;
 
-  --surface: rgba(255, 255, 255, 0.55);
-  --divider: rgba(30, 32, 36, 0.12);
-  --focus: #b3101f;
-  --chip-bg: rgba(30, 32, 36, 0.06);
-  --control-border: rgba(30, 32, 36, 0.42);
+  --surface: #ffffff;
+  --divider: rgba(0, 0, 0, 0.16);
+  --focus: #df0202;
+  --chip-bg: #efefef;
+  --control-border: #000000;
 
-  /* Graphite silver used by the Brazil map and the statue */
-  --silver: #8d9199;
-  --silver-light: #d9dbdf;
+  /* Grays of the standard: comparison series and secondary text on black */
+  --silver: #7a7e86;
+  --silver-light: #b4bac5;
 }
 
 :root[data-theme="dark"] {

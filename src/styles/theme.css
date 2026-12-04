@@ -1,0 +1,159 @@
+/*
+ * Typography and surfaces of the owner's design standard (github.com/resende-g/design). Fonts are self-hosted
+ * (SIL OFL 1.1, see src/assets/fonts/LICENCA.md), subset to Latin.
+ */
+@font-face {
+  font-family: 'Archivo Black';
+  src: url('../assets/fonts/ArchivoBlack-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  src: url('../assets/fonts/SpaceMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  src: url('../assets/fonts/SpaceMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('../assets/fonts/Poppins-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('../assets/fonts/Poppins-Bold.woff2') format('woff2');
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('../assets/fonts/Poppins-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Titles: Archivo Black (a single weight, never bold), upper case on the cover and on section titles. */
+.hero__name,
+.panel__title,
+.impact__title,
+.module__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.hero__name {
+  font-size: clamp(2rem, 2.6vw + 1.1rem, 3.6rem);
+  line-height: 1.02;
+}
+
+.module__title {
+  font-size: 1rem;
+}
+
+/* Big isolated numbers: red Archivo Black */
+.stat__value {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--accent);
+}
+
+/* Labels, eyebrows, section headings, navigation: Space Mono in upper case; section headings in red */
+.subheading,
+.item__label,
+.nav__link,
+.status,
+.meta,
+.panel__lead,
+.hero__location,
+.hero__availability,
+.lang-switch__option,
+.footer {
+  font-family: var(--font-mono);
+}
+
+.subheading {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.item__label {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+}
+
+.chip {
+  border-radius: var(--radius-sm);
+}
+
+/* The cover: black, white title, the photo over the white mesh, secondary text in silver */
+.hero {
+  --text: #ffffff;
+  --text-muted: #b4bac5;
+  --text-subtle: #b4bac5;
+  --surface: rgba(255, 255, 255, 0.06);
+  --divider: rgba(255, 255, 255, 0.22);
+  --chip-bg: rgba(255, 255, 255, 0.08);
+  --control-border: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.12);
+  --glass-bg-clear: #000000;
+
+  color: var(--text);
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.hero__availability::before {
+  background: var(--accent);
+}
+
+.hero__photo {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero__photo::before {
+  content: '';
+  position: absolute;
+  inset: -14% -18%;
+  z-index: -1;
+  background: url('../assets/malha-branca.webp') center / contain no-repeat;
+  opacity: 0.75;
+}
+
+.hero__photo img {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: none;
+}
+
+/* Profile links and secondary buttons on the black cover */
+.hero .link-pill {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.project-card__icon--dark {
+  background: #000000;
+  border-color: #000000;
+}
