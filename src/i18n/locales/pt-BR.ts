@@ -60,6 +60,7 @@ export const ptBR: Dictionary = {
     status: 'Situação',
     role: 'Contribuição',
     architecture: 'Arquitetura',
+    architectureToggle: 'Arquitetura ({n} módulos)',
     statusValues: {
       planning: 'Em planejamento',
       experimental: 'Experimental',
@@ -85,8 +86,8 @@ export const ptBR: Dictionary = {
     email: 'E-mail',
   },
   impact: {
-    title: 'Dois campos, uma exigência: dados em que se possa confiar',
-    lead: 'Um recorte dos dois campos em que atuo. Ambos se resolvem em dados corretos, rastreabilidade e governança — o núcleo da minha atuação em qualidade de dados jurídicos e em segurança da informação.',
+    title: 'Contexto: Justiça e cibersegurança em dados',
+    lead: 'Dois recortes de dados públicos dos campos em que atuo.',
     brazil: 'Brasil',
     eu: 'União Europeia',
     sources: 'Fontes',

@@ -62,6 +62,7 @@ export const en = {
     status: 'Status',
     role: 'Contribution',
     architecture: 'Architecture',
+    architectureToggle: 'Architecture ({n} modules)',
     statusValues: {
       planning: 'Planning',
       experimental: 'Experimental',
@@ -87,8 +88,8 @@ export const en = {
     email: 'Email',
   },
   impact: {
-    title: 'Two fields, one requirement: data that can be trusted',
-    lead: 'A glimpse of the two fields I work in. Both come down to correct data, traceability and governance — the core of what I do in legal data quality and information security.',
+    title: 'Context: justice and cybersecurity in data',
+    lead: 'Two public data snapshots from the fields I work in.',
     brazil: 'Brazil',
     eu: 'European Union',
     sources: 'Sources',

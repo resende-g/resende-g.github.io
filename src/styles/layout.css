@@ -796,3 +796,17 @@
   border-radius: 50%;
   background: #2f8f4e;
 }
+
+.project-card__icon--dark {
+  background: #1e2024;
+  border-color: #1e2024;
+}
+
+.project-architecture > summary {
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+.project-architecture[open] > summary {
+  margin-bottom: var(--space-3);
+}

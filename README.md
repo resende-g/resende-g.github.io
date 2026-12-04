@@ -143,6 +143,8 @@ The site deliberately shows no photograph of the owner: identity comes from the 
 1. Place PDFs approved for public release under `public/cv/`.
 2. In `src/config/site.ts`, set the path per language, e.g. `en: 'cv/Gabriel_Resende_CV_EN.pdf'`.
 
+The published PDFs (`public/cv/Gabriel_Resende_CV_PT.pdf`, `…_EN.pdf`) are generated from `scripts/cv/build.py` (content for both languages) and `scripts/cv/pdf.cjs` (headless Chromium, A4): `python3 scripts/cv/build.py scripts/cv && (cd scripts/cv && node pdf.cjs)`, then copy the PDFs into `public/cv/`. Keep the CV generic about former employers' internal systems and teams.
+
 A "Download CV" action appears in the hero, next to the other actions, for each language that has a file. Review every document before adding it: the repository and the site are public.
 
 ### Adding a language

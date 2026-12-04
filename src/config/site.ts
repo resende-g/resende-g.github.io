@@ -18,8 +18,8 @@ export type NavId = (typeof NAV_IDS)[number];
  * `null` hides the button for that language. Only place files here that are approved for public release.
  */
 export const CV_FILES: Record<Locale, string | null> = {
-  en: null,
-  'pt-BR': null,
+  en: 'cv/Gabriel_Resende_CV_EN.pdf',
+  'pt-BR': 'cv/Gabriel_Resende_CV_PT.pdf',
 };
 
 /** Public repository of this site (shown in the footer). */
