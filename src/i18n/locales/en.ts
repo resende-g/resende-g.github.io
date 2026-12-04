@@ -26,6 +26,9 @@ export const en = {
     label: 'Language',
   },
   hero: {
+    bigWord: 'Portfolio',
+    greeting: "Hello, I'm",
+    cardsLabel: 'Services I offer',
     contactCta: 'Get in touch',
     servicesCta: 'Services',
     projectsCta: 'Projects',
@@ -114,11 +117,11 @@ export const en = {
       noCanvas: 'Static version: the browser could not draw the animation.',
     },
   },
-  fly: {
+  sections: {
     home: 'Home',
-    railLabel: 'Page sections',
-    simpleView: 'Simple view',
-    immersiveView: '3D view',
+    index: 'Index',
+    recruiter: 'Recruiter',
+    client: 'Client',
   },
   footer: {
     builtWith: 'Static site hosted on GitHub Pages. No tracking or analytics.',

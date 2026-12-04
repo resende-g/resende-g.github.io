@@ -143,7 +143,6 @@
 .lang-switch__option[aria-pressed='true'] {
   background: var(--glass-bg-strong);
   color: var(--text);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .lang-switch__option:not([aria-pressed='true']):hover {
@@ -241,148 +240,6 @@
   margin-top: var(--space-1);
   color: var(--text-subtle);
   font-size: 0.875rem;
-}
-
-/*
- * Hero: one large glass frame holding the identity text and the photograph, after the reference design. It starts behind the
- * sticky header, so the header's capsules sit inside its top edge. Narrow screens: a compact photo above the text.
- * Wide screens: the text on the left, the photo on the right, the frame filling the first screen.
- */
-.hero {
-  display: grid;
-  justify-items: center;
-  margin-top: calc(var(--space-2) - var(--header-offset));
-  padding: var(--header-offset) clamp(1.25rem, 4vw, 2.25rem) clamp(1.25rem, 4vw, 2.25rem);
-  border-radius: 2rem;
-}
-
-.hero__photo {
-  margin: 0 0 var(--space-4);
-  width: 11rem;
-}
-
-.hero__photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 24px 60px rgba(20, 22, 26, 0.22);
-  background: var(--surface);
-}
-
-.hero__card {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-4);
-  width: min(100%, 40rem);
-}
-
-@media (min-width: 860px) {
-  .hero {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    grid-template-areas: 'card photo';
-    align-items: center;
-    column-gap: clamp(1.5rem, 4vw, 4rem);
-    min-height: calc(100vh - var(--space-4));
-    min-height: calc(100svh - var(--space-4));
-    padding: var(--header-offset) clamp(1.75rem, 4vw, 3.5rem) var(--space-6);
-  }
-
-  .hero__photo {
-    grid-area: photo;
-    justify-self: center;
-    margin: 0;
-    width: min(100%, 26rem);
-  }
-
-  .hero__photo img {
-    max-height: min(70vh, 40rem);
-    max-height: min(70svh, 40rem);
-    border-radius: 1.75rem;
-  }
-
-  .hero__card {
-    grid-area: card;
-    justify-self: start;
-  }
-}
-
-/* Wide screens: the text column never passes over dark photograph, so the frame can be clearer there. */
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  @media (min-width: 860px) {
-    .hero {
-      background-color: var(--glass-bg-clear);
-    }
-  }
-}
-
-.hero__name {
-  font-size: clamp(2rem, 3vw + 1.25rem, 4rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.02;
-  text-wrap: balance;
-}
-
-/* Roles: one item each, never split inside an item; accent dots between them on wider screens. */
-.hero__roles {
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: calc(-1 * var(--space-2));
-  font-size: clamp(1.0625rem, 0.4vw + 0.95rem, 1.25rem);
-  font-weight: 550;
-  line-height: 1.45;
-  color: var(--text);
-}
-
-.hero__roles li {
-  white-space: nowrap;
-}
-
-.hero__roles li:not(:last-child)::after {
-  content: '';
-  display: inline-block;
-  width: 0.3em;
-  height: 0.3em;
-  margin: 0 0.6em;
-  border-radius: 50%;
-  background: var(--accent);
-  vertical-align: middle;
-}
-
-@media (max-width: 419.98px) {
-  .hero__roles {
-    flex-direction: column;
-  }
-
-  .hero__roles li {
-    white-space: normal;
-  }
-
-  .hero__roles li:not(:last-child)::after {
-    display: none;
-  }
-}
-
-.hero__summary {
-  max-width: 60ch;
-  color: var(--text-muted);
-  font-size: clamp(1rem, 0.2vw + 0.95rem, 1.0625rem);
-}
-
-.hero__actions,
-.hero__profiles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.hero__location {
-  font-size: 0.875rem;
-  color: var(--text-muted);
 }
 
 .link-pill--icon svg,
@@ -661,7 +518,7 @@
   padding: 0.2rem;
   border: 1px solid var(--divider);
   border-radius: var(--radius-md);
-  background: #fff;
+  background: #ffffff;
   object-fit: contain;
 }
 
@@ -766,32 +623,7 @@
   color: var(--text-muted);
 }
 
-/* Availability badge above the name in the hero */
-.hero__availability {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--divider);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 0.85rem;
-  font-weight: 550;
-  color: var(--text);
-}
 
-.hero__availability::before {
-  content: '';
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: #2f8f4e;
-}
-
-.project-card__icon--dark {
-  background: #1e2024;
-  border-color: #1e2024;
-}
 
 .project-architecture > summary {
   cursor: pointer;

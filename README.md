@@ -1,6 +1,6 @@
 # Gabriel Almeida Resende — Portfolio
 
-Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. Follows the owner's design standard (github.com/resende-g/design): black and white with red #DF0202, Archivo Black / Space Mono / Poppins, the white distorted mesh and four-point stars; the owner's photo on the black cover.
+Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. Follows the owner's design standard (github.com/resende-g/design): black and white with red #DF0202, Archivo Black / Space Mono / Poppins; a flat dark layout after a "portfolio on a design canvas" reference, with the owner's cut-out photo on a red square.
 
 Static site, hosted for free on GitHub Pages, designed for incremental evolution.
 
@@ -10,8 +10,7 @@ Static site, hosted for free on GitHub Pages, designed for incremental evolution
 | --- | --- | --- |
 | Build | [Vite](https://vite.dev) 8 | Static output, fast dev server, trivial base-path configuration for GitHub Pages. |
 | UI | React 19 + TypeScript 5.9 | Typed dictionaries and content: the compiler reports any missing translation or field. |
-| Styling | Plain CSS with custom properties | No CSS framework; the glass effect is a few rules with a `@supports` fallback. |
-| 3D | CSS perspective + `requestAnimationFrame` | Desktop runway layout (page tilting back), no 3D library. |
+| Styling | Plain CSS with custom properties | No CSS framework. |
 | Tests | Vitest | Checks translation parity, non-empty strings, and link hygiene. |
 | Deploy | GitHub Actions → GitHub Pages | Free static hosting; no backend, database, tracking, or external runtime services. |
 
@@ -28,7 +27,7 @@ No analytics, telemetry, fonts, or scripts are loaded from third parties. Fonts 
 │   ├── cv/                        # Put public CV PDFs here (see below)
 │   └── projects/                  # Local marks shown on project cards
 ├── src/
-│   ├── assets/                    # Bundled: brand mark (white/black), Lattes mask, profile.webp / profile-small.webp (owner's photo), malha-branca/preta.webp (mesh), fonts/ (self-hosted woff2, SIL OFL)
+│   ├── assets/                    # Bundled: brand mark (white/black), Lattes mask, profile.webp / profile-small.webp (owner's cut-out photo), fonts/ (self-hosted woff2, SIL OFL)
 │   ├── main.tsx                   # Entry point
 │   ├── App.tsx                    # Page composition (panel order)
 │   ├── config/site.ts             # Panel ids, navigation order, CV files, repository URL, base-path helper
@@ -49,8 +48,8 @@ No analytics, telemetry, fonts, or scripts are loaded from third parties. Fonts 
 │   │   ├── services.ts            # Services offered to clients and recruiters (Services panel)
 │   │   └── impact/                # Data modules: justice.ts, cyber.ts (figures + sources), brazilOutline.ts (generated)
 │   ├── hooks/                     # useReducedMotion, useInView, useMediaQuery
-│   ├── components/                # Header, Hero, flythrough/*, Panel, Logo, impact/*, sections/*
-│   └── styles/                    # tokens.css, base.css, glass.css, layout.css, impact.css
+│   ├── components/                # Header, Hero, Cursors, SectionMeta, RichText, Panel, Logo, impact/*, sections/*
+│   └── styles/                    # tokens.css, base.css, glass.css, layout.css, impact.css, theme.css
 ├── scripts/build-brazil-outline.mjs # Regenerates src/content/impact/brazilOutline.ts from Natural Earth polygons
 └── tests/                         # i18n.test.ts, impact.test.ts
 ```
@@ -125,18 +124,19 @@ Append to `publications` in `src/content/research.ts` (title, venue, year, optio
 
 ### Photograph in the hero
 
-`src/assets/profile.webp` (800×1000) and `profile-small.webp` (400×500) are a 4:5 head-and-shoulders crop of the owner's photo, without metadata. `Hero.tsx` serves them with `srcset`; the alt text is `hero.photoAlt` in the dictionaries. To change the photo, replace both files with the same proportions.
-### 3D runway layout (`src/components/flythrough/`)
+`src/assets/profile.webp` (800×840) and `profile-small.webp` (400×420) are the owner's photo with the background removed (transparent WebP, no metadata). `Hero.tsx` serves them with `srcset` over a red square drawn in CSS; the alt text is `hero.photoAlt` in the dictionaries. To change the photo, replace both files with a cut-out of the same proportions (flat bottom edge).
 
-On screens at least 1024×600 px without `prefers-reduced-motion`, the page becomes a 3D runway, after the "page tips back" reference: a black space with the white mesh, four-point stars and dashed orbits (`Backdrop.tsx`), and the whole page as one white plane (black cover, a red rule opening each section) that starts flat and tilts back as you scroll. What has been read recedes toward a horizon at the top; what comes next arrives from the bottom. Section titles stand upright on the plane, facing the viewer; depth figures run along both edges; four-point stars float above each section; a section index sits on the left.
+### Cover and canvas details
 
-- `runway.ts` is the pure geometry (reading line, tilt by scroll, transform, anchor offsets, active section), unit-tested in `tests/runway.test.ts`. `Flythrough.tsx` sets the wrapper's height to the plane's length and applies the transform in a `requestAnimationFrame` on scroll. Inside the plane, panels are outlined (no blur or shadow on a tilted plane).
-- The DOM keeps the reading order. In-page links (header, hero buttons, deep links such as `#projects`) and keyboard focus are translated into the matching scroll offset.
-- Visitors can switch to the plain column with "Simple view" (remembered in `localStorage` under `portfolio.view`). Narrow screens and reduced motion always get the plain column.
+After the reference the owner chose (a flat dark portfolio shown as if on a design canvas):
+
+- `Hero.tsx`: the outlined word "Portfolio" behind everything, greeting and the name on a red block, availability, roles, summary with **bold** highlights (`RichText.tsx` reads `**…**` in content strings), actions, a stats row (`profile.stats`, all factual), profile links; the photo in the middle; on the right the first three services as numbered cards with a tag (`services[].tag`) and the stack chips (`profile.stack`). Three columns from 1100px, stacked below in reading order.
+- `SectionMeta.tsx`: the decorative "// 02.00 SEC_SERVICES … INDEX [02 / 06]" line on every section (`aria-hidden`).
+- `Cursors.tsx`: two labelled cursors ("Recruiter", "Client") drifting over the page and a selection box with its size in pixels that moves between visible elements every few seconds. Decorative (`aria-hidden`, no pointer events), drawn with `requestAnimationFrame`; off below 1100px, on touch screens and with `prefers-reduced-motion`.
 
 ### Search and link previews
 
-`index.html` carries the canonical URL, Open Graph and Twitter tags with `public/og-image.jpg` (1200×630, black cover with the photo over the mesh), a schema.org `Person` block (JSON-LD) with the profile links, and a `<noscript>` summary. `public/robots.txt` points to `public/sitemap.xml`. Update the sitemap's `lastmod` and regenerate the preview image when the photo or the headline changes.
+`index.html` carries the canonical URL, Open Graph and Twitter tags with `public/og-image.jpg` (1200×630, the dark cover: outlined "Portfolio", the name on red, the cut-out photo on a red square), a schema.org `Person` block (JSON-LD) with the profile links, and a `<noscript>` summary. `public/robots.txt` points to `public/sitemap.xml`. Update the sitemap's `lastmod` and regenerate the preview image when the photo or the headline changes.
 
 ### CV downloads
 
@@ -156,15 +156,15 @@ A "Download CV" action appears in the hero, next to the other actions, for each 
 
 ## Layout
 
-Page order (all widths): hero → curriculum → projects → research → impact section (data modules). The header navigation follows the same order (`NAV_IDS` in `src/config/site.ts`).
+Page order (all widths): hero → services → curriculum → projects → research → impact section (data modules). The header navigation follows the same order (`NAV_IDS` in `src/config/site.ts`).
 
 Header: two floating glass capsules, the brand on the left and the section links (small uppercase) with the language switch on the right. Below 768px the right capsule becomes a menu behind a toggle button (`aria-expanded`, `aria-controls`); a link, Escape (focus returns to the toggle) or a press outside the header closes it.
 
-Hero: one large glass frame, after the reference design, that starts behind the sticky header so the header's capsules sit inside its top edge. On wide screens (≥860px) the identity text (name, roles, summary, actions, profile links, location) is on the left and the photo on the right, and the frame fills the first screen. Below 860px: a compact photo above the text. The DOM follows the reading order in both cases.
+Hero: see "Cover and canvas details" above.
 
 ```
 ┌──────────────────────────┬───────────────────────┐
-│ Hero frame: identity     │ Bust (3D)             │
+│ Hero: identity │ photo │ service cards          │
 ├──────────────────────────┴───────────────────────┤
 │ Curriculum: experience (role | text from 1024px), │
 │ education, certifications, skills                │
@@ -245,9 +245,8 @@ npm run build && npm run preview
 
 ## Design notes (provisional)
 
-- Visual direction: the owner's design standard (github.com/resende-g/design). Black page with the white mesh on both sides; reading surfaces are solid white panels (black text, #555 secondary, red #DF0202 for section labels, links and the main chart series, #7A7E86 for comparison); the hero is the black cover with the photo over the mesh. Titles in Archivo Black upper case, labels in Space Mono, text in Poppins, all self-hosted. No shadows; ornaments limited to the mesh, four-point stars, dashed lines and the red rule.
-- Every block of text sits on glass: the photograph runs from dark gray to near white and is never read on directly. Glass opacities in `tokens.css` are set against the darkest blurred pixel of the photograph that each surface can pass over.
-- `prefers-reduced-motion` disables transitions, smooth scrolling, the 3D runway and the map animation.
+- Visual direction: the owner's design standard (github.com/resende-g/design), flat and dark. Black page with a faint drafting grid; panels are black blocks with a thin white rule and square corners; white text, #B4BAC5 for secondary text, red #DF0202 for fills, markers, big numbers and the main chart series (never for small text on black: 4.2:1), #7A7E86 for comparison. Links are white with a red underline. Titles in Archivo Black upper case, labels in Space Mono, text in Poppins, all self-hosted. No shadows; ornaments limited to the mesh, four-point stars, dashed lines and the red rule.
+- `prefers-reduced-motion` disables transitions, smooth scrolling, the decorative cursors, the availability pulse and the map animation.
 - Colors are defined as tokens in `src/styles/tokens.css`.
 - System font stack (SF Pro on Apple devices, Segoe UI / Inter / Roboto elsewhere).
 
@@ -262,13 +261,11 @@ npm run build && npm run preview
 
 - **Impact figures were verified through search-engine excerpts** of the primary pages (CNJ, Brasscom) and the ConJur report, because those hosts were not reachable from the build environment; the reference year of the European (CEPEJ) figures inside the CNJ comparison is not stated in the module, and the third-party studies behind Brasscom's summary could not be read. Open the CNJ executive summary and the Brasscom report once and confirm the values in `src/content/impact/*.ts`.
 - **The Brazil map has no data source by design.** Connecting it to a real feed would require a public, licensed, documented API (Kaspersky's map does not offer one) and a static-site-compatible way to fetch it; keep the simulation labelling until then.
-- **Dark theme:** not active; tokens are kept for a future toggle.
 - **CV downloads:** no PDF is included. The bilingual CV used as the content source was not added because publication was not explicitly authorized; add approved files under `public/cv/` and reference them in `src/config/site.ts`.
 - **External links:** GitHub repository links were verified. LinkedIn, ORCID, Lattes, and the CARB demo URL are taken from the CV and the project READMEs; they could not be opened from the build environment and should be checked once in a browser.
 - **Open Graph in Portuguese:** OG tags are updated client-side when the language changes, but crawlers read the static English tags in `index.html`. Per-language share previews would require separate pre-rendered pages.
 - **Publications:** the list is empty by design until there are published works to cite; the block stays hidden until then.
 - **Favicon on dark browser themes:** the black mark on a transparent background has little contrast on dark tab strips.
 - **Statue illustration:** a simplified geometric SVG; a modelled or photographed version would need a licensed source.
-- **Bust performance on low-end GPUs:** the clear-coated metallic material is the most expensive part; the canvas is now limited to the hero slot and renders only while on screen, but if it still proves heavy on phones, render the static image below a viewport width. Measured only with software rendering here.
 - **Pages setup:** the GitHub Pages source must be set to "GitHub Actions" manually before the first deployment works.
 - **Palette, iconography, animations:** provisional; to be refined in later iterations.

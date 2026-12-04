@@ -22,26 +22,17 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/*
- * The grainy gray photograph behind the whole page, on a fixed layer (iOS ignores background-attachment: fixed). Its
- * height is the large viewport, so it does not rescale while mobile toolbars show and hide. No text sits on it
- * directly: it runs from dark gray to near white, too uneven to read on, so every block of text is on glass.
- */
+/* Faint drafting grid behind the page, as on a design canvas. */
 body::before {
   content: '';
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100lvh;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
-  /* Distorted mesh of the design standard, in white over black, on both sides. */
-  background:
-    url('../assets/malha-branca.webp') right -8rem top 3rem / min(42vw, 34rem) auto no-repeat,
-    url('../assets/malha-branca.webp') left -10rem bottom -6rem / min(38vw, 30rem) auto no-repeat;
-  opacity: 0.32;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 4rem 4rem;
 }
 
 h1,
@@ -74,13 +65,16 @@ ul {
 }
 
 a {
-  color: var(--accent);
+  color: var(--text);
+  text-decoration-color: var(--accent);
   text-decoration: none;
   text-underline-offset: 0.2em;
 }
 
 a:hover {
   text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
 }
 
 button {

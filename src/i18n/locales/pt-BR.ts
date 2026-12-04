@@ -24,6 +24,9 @@ export const ptBR: Dictionary = {
     label: 'Idioma',
   },
   hero: {
+    bigWord: 'Portfólio',
+    greeting: 'Olá, eu sou',
+    cardsLabel: 'Serviços que ofereço',
     contactCta: 'Entrar em contato',
     servicesCta: 'Serviços',
     projectsCta: 'Projetos',
@@ -112,11 +115,11 @@ export const ptBR: Dictionary = {
       noCanvas: 'Versão estática: o navegador não conseguiu desenhar a animação.',
     },
   },
-  fly: {
+  sections: {
     home: 'Início',
-    railLabel: 'Seções da página',
-    simpleView: 'Modo simples',
-    immersiveView: 'Modo 3D',
+    index: 'Índice',
+    recruiter: 'Recrutador',
+    client: 'Cliente',
   },
   footer: {
     builtWith: 'Site estático hospedado no GitHub Pages. Sem rastreamento ou analytics.',
