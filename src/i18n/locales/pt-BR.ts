@@ -2,13 +2,14 @@ import type { Dictionary } from './en';
 
 export const ptBR: Dictionary = {
   meta: {
-    title: 'Gabriel Almeida Resende — Qualidade de Dados Jurídicos | Avaliação de IA | Direito e Tecnologia',
+    title: 'Gabriel Almeida Resende — Qualidade de Dados e Avaliação de IA | Segurança da Informação | Direito e Tecnologia',
     description:
-      'Portfólio de Gabriel Almeida Resende: qualidade de dados jurídicos, avaliação de sistemas de IA e busca jurídica, segurança da informação e pesquisa acadêmica na interseção entre Direito e tecnologia.',
+      'Portfólio de Gabriel Almeida Resende: qualidade de dados jurídicos, avaliação de sistemas de IA e busca jurídica, segurança da informação e desenvolvimento web seguro. Disponível para novas oportunidades e projetos sob demanda.',
   },
   nav: {
     label: 'Navegação principal',
     menu: 'Menu',
+    services: 'Serviços',
     curriculum: 'Currículo',
     projects: 'Projetos',
     research: 'Pesquisa',
@@ -23,15 +24,24 @@ export const ptBR: Dictionary = {
     label: 'Idioma',
   },
   hero: {
-    primaryCta: 'Ver projetos',
-    secondaryCta: 'Entrar em contato',
+    contactCta: 'Entrar em contato',
+    servicesCta: 'Serviços',
+    projectsCta: 'Projetos',
     downloadCv: 'Baixar currículo',
     profilesLabel: 'Perfis profissionais e acadêmicos',
   },
   panels: {
+    services: { title: 'Serviços', lead: 'O que posso fazer pela sua equipe ou projeto, com base na experiência e nos projetos apresentados nesta página.' },
     projects: { title: 'Projetos', lead: 'Repositórios públicos. As descrições seguem o README de cada projeto; a situação reflete o que está documentado ali.' },
     curriculum: { title: 'Currículo', lead: 'Experiência profissional, formação acadêmica e competências.' },
     research: { title: 'Pesquisa', lead: 'Atividades acadêmicas, interesses de pesquisa e identificadores.' },
+  },
+  services: {
+    deliverables: 'Entregas',
+    ctaTitle: 'Tem uma vaga ou um projeto?',
+    ctaText: 'Conte sobre a vaga ou descreva o seu projeto por e-mail ou LinkedIn.',
+    emailCta: 'Enviar e-mail',
+    linkedinCta: 'Falar pelo LinkedIn',
   },
   curriculum: {
     experience: 'Experiência profissional',
@@ -76,7 +86,7 @@ export const ptBR: Dictionary = {
   },
   impact: {
     title: 'Dois campos, uma exigência: dados em que se possa confiar',
-    lead: 'Um recorte dos dois campos em que atuo. Ambos se resolvem em dados corretos, rastreabilidade e governança — o núcleo do meu trabalho em qualidade de dados jurídicos e em segurança da informação.',
+    lead: 'Um recorte dos dois campos em que atuo. Ambos se resolvem em dados corretos, rastreabilidade e governança — o núcleo da minha atuação em qualidade de dados jurídicos e em segurança da informação.',
     brazil: 'Brasil',
     eu: 'União Europeia',
     sources: 'Fontes',

@@ -27,6 +27,7 @@ export function Hero() {
     <section className="hero glass" id="profile" aria-labelledby="profile-name">
       <HeroBust />
       <div className="hero__card">
+        {profile.availability && <p className="hero__availability">{tr(profile.availability)}</p>}
         <h1 id="profile-name" className="hero__name">
           {profile.name}
         </h1>
@@ -37,14 +38,17 @@ export function Hero() {
         </ul>
         <p className="hero__summary">{tr(profile.summary)}</p>
         <div className="hero__actions">
-          <a className="button button--primary" href="#projects">
-            {t.hero.primaryCta}
-          </a>
           {contact.email && (
-            <a className="button button--secondary" href={`mailto:${contact.email}`}>
-              {t.hero.secondaryCta}
+            <a className="button button--primary" href={`mailto:${contact.email}`}>
+              {t.hero.contactCta}
             </a>
           )}
+          <a className="button button--secondary" href="#services">
+            {t.hero.servicesCta}
+          </a>
+          <a className="button button--secondary" href="#projects">
+            {t.hero.projectsCta}
+          </a>
           {cvFile && (
             <a className="button button--secondary" href={publicPath(cvFile)} download>
               {t.hero.downloadCv}

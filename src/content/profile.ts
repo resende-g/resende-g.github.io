@@ -12,6 +12,8 @@ export interface Profile {
   tagline: Localized[];
   /** Brief integrated presentation (professional, technological, academic), kept generic about the employer's operations. */
   summary: Localized;
+  /** Availability line shown above the name in the hero. Set to `null` to hide it. */
+  availability: Localized | null;
   location: Localized;
   links: ProfileLink[];
 }
@@ -19,13 +21,17 @@ export interface Profile {
 export const profile: Profile = {
   name: 'Gabriel Almeida Resende',
   tagline: [
-    { en: 'Legal Data Quality', 'pt-BR': 'Qualidade de Dados Jurídicos' },
-    { en: 'AI Evaluation', 'pt-BR': 'Avaliação de IA' },
+    { en: 'Data Quality & AI', 'pt-BR': 'Dados e IA' },
+    { en: 'Information Security', 'pt-BR': 'Segurança da Informação' },
     { en: 'Law & Technology', 'pt-BR': 'Direito e Tecnologia' },
   ],
   summary: {
-    en: 'I worked on legal data quality at Jusbrasil, a Brazilian legal technology company: completeness, correctness and recall of legal content collections, validation of automated collection, and evaluation of AI and legal search outputs. Undergraduate technology degree in Information Security; Bachelor of Laws in progress at the Federal University of Bahia (UFBA).',
-    'pt-BR': 'Atuei na qualidade de dados jurídicos no Jusbrasil: completude, corretude e revocação de acervos de conteúdo jurídico, validação da coleta automatizada e avaliação de respostas de IA e de busca jurídica. Tecnólogo em Segurança da Informação; graduação em Direito em andamento na UFBA.',
+    en: 'I work where law, data and technology meet: quality assurance of legal data, evaluation of AI systems and legal search, information security, and secure web development. Experience as a Legal Quality Analyst at a legal technology company and in IT infrastructure and security at a healthcare institution. Information Security technologist (degree completed) and law student at the Federal University of Bahia (UFBA).',
+    'pt-BR': 'Atuo na interseção entre Direito, dados e tecnologia: garantia de qualidade de dados jurídicos, avaliação de sistemas de IA e de busca jurídica, segurança da informação e desenvolvimento web seguro. Experiência como Analista de Qualidade Jurídica em uma legaltech e em infraestrutura e segurança de TI em instituição de saúde. Tecnólogo em Segurança da Informação e graduando em Direito na UFBA.',
+  },
+  availability: {
+    en: 'Open to new opportunities and project-based work',
+    'pt-BR': 'Disponível para novas oportunidades e projetos sob demanda',
   },
   location: { en: 'Salvador, Bahia, Brazil', 'pt-BR': 'Salvador, Bahia, Brasil' },
   links: [

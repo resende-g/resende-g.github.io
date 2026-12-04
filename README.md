@@ -46,6 +46,7 @@ No analytics, telemetry, fonts, or scripts are loaded from third parties. The si
 │   │   ├── research.ts            # Interests, groups, publications, identifiers
 │   │   ├── skills.ts
 │   │   ├── contact.ts
+│   │   ├── services.ts            # Services offered to clients and recruiters (Services panel)
 │   │   └── impact/                # Data modules: justice.ts, cyber.ts (figures + sources), brazilOutline.ts (generated)
 │   ├── hooks/                     # useReducedMotion, useInView
 │   ├── components/                # Header, Hero, HeroBust (+ bustScene.ts, three.js), Panel, Logo, impact/*, sections/*
@@ -114,6 +115,10 @@ Append an entry to `src/content/projects.ts`:
 Project icons live in `public/projects/` so the portfolio does not depend on expiring external image URLs. A `modules` array renders component responsibilities and statuses inside the parent project card, keeping one system as one portfolio project.
 
 To add a status value, extend `ProjectStatus` and add its label under `projects.statusValues` in both dictionaries.
+
+### Services and availability
+
+`src/content/services.ts` lists what clients and recruiters can hire for (title, description, deliverables, optional evidence note). Only offer what the curriculum or projects on the site support. The Services panel ends with an e-mail/LinkedIn call to action. The availability badge above the name in the hero comes from `profile.availability` in `src/content/profile.ts`; set it to `null` to hide it.
 
 ### Adding a publication
 

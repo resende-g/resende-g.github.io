@@ -722,3 +722,77 @@
     height: 3rem;
   }
 }
+
+/* Services: cards for clients and recruiters, then a contact call to action */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: var(--space-3);
+}
+
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.service__title {
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.service__text {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  margin-bottom: var(--space-2);
+}
+
+.service__evidence {
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.services-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--divider);
+}
+
+.services-cta__title {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.services-cta__text {
+  margin-top: var(--space-1);
+  max-width: 60ch;
+  color: var(--text-muted);
+}
+
+/* Availability badge above the name in the hero */
+.hero__availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--divider);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.85rem;
+  font-weight: 550;
+  color: var(--text);
+}
+
+.hero__availability::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #2f8f4e;
+}
