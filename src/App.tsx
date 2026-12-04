@@ -1,4 +1,5 @@
 import { Footer } from './components/Footer';
+import { Flythrough } from './components/flythrough/Flythrough';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ImpactSection } from './components/impact/ImpactSection';
@@ -16,14 +17,14 @@ export function App() {
         {t.nav.skipToContent}
       </a>
       <Header />
-      <main id="main" className="container page">
+      <Flythrough>
         <Hero />
         <Services />
         <Curriculum />
         <Projects />
         <Research />
         <ImpactSection />
-      </main>
+      </Flythrough>
       <Footer />
     </>
   );

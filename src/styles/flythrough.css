@@ -1,0 +1,179 @@
+/*
+ * 3D flythrough (desktop, motion allowed). The wrapper is as tall as the scroll timeline; inside it the stage sticks to
+ * the viewport and holds every section on its own plane along Z. Flythrough.tsx sets each section's transform,
+ * opacity and stacking order per frame. Without `.fly--on` the page is the ordinary column (`.container.page`).
+ */
+.fly--on {
+  position: relative;
+  /* The stage starts behind the sticky header, like the hero frame does on the plain page. */
+  margin-top: calc(-1 * var(--header-offset));
+}
+
+.fly__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  perspective: 1100px;
+  perspective-origin: 50% 42%;
+  /*
+   * Once the camera has left the hero, a section scrolling inside the viewport fades out under the header instead of
+   * running behind its capsules. Flythrough.tsx sets --fly-mask (0 at the hero).
+   */
+  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--fly-mask, 0px) - 24px), #000 var(--fly-mask, 0px));
+  mask-image: linear-gradient(to bottom, transparent calc(var(--fly-mask, 0px) - 24px), #000 var(--fly-mask, 0px));
+}
+
+.fly__stage > :not(.fly__depth) {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  /* Leaves the right margin to the section rail. */
+  width: min(100% - 9rem, var(--content-width));
+  margin: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* The hero fills the first screen, its frame starting just under the top edge with the header inside it. */
+.fly__stage > .hero {
+  min-height: calc(100vh - 20px);
+  min-height: calc(100svh - 20px);
+}
+
+/* Sections waiting in depth read as frosted planes; the one in focus gets a stronger edge. */
+.fly__stage > [data-fly-active] {
+  box-shadow: 0 30px 80px rgba(20, 22, 26, 0.18);
+}
+
+/* Depth markers that stream past the camera, behind every section. */
+.fly__depth {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.fly__particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.fly__particle--ring {
+  border: 1px solid rgba(30, 32, 36, 0.35);
+  border-radius: 50%;
+}
+
+.fly__particle--cross {
+  background:
+    linear-gradient(rgba(30, 32, 36, 0.4), rgba(30, 32, 36, 0.4)) center / 100% 1px no-repeat,
+    linear-gradient(rgba(30, 32, 36, 0.4), rgba(30, 32, 36, 0.4)) center / 1px 100% no-repeat;
+}
+
+.fly__particle--dot {
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Section rail: where the camera is, and a jump to any stop. */
+.fly-rail {
+  position: fixed;
+  right: var(--space-4);
+  top: 50%;
+  z-index: 40;
+  transform: translateY(-50%);
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .fly-rail,
+  .fly-toggle {
+    background-color: var(--glass-bg-strong);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+  }
+}
+
+.fly-rail__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+.fly-rail__stop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 0.3rem 0.5rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-subtle);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fly-rail__stop:hover {
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+.fly-rail__stop[aria-current='step'] {
+  color: var(--accent);
+}
+
+.fly-rail__index {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+/* Labels show on hover or keyboard focus, so the rail stays a slim column of numbers over the content's margin. */
+.fly-rail__label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width var(--motion-fast) var(--ease);
+}
+
+.fly-rail:hover .fly-rail__label,
+.fly-rail:focus-within .fly-rail__label {
+  max-width: 10rem;
+}
+
+.fly-toggle {
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+}
+
+.fly-toggle {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 40;
+  font-size: 0.8rem;
+  padding: 0.5rem 0.9rem;
+}
+

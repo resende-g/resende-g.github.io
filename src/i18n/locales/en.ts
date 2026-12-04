@@ -113,6 +113,12 @@ export const en = {
       noCanvas: 'Static version: the browser could not draw the animation.',
     },
   },
+  fly: {
+    home: 'Home',
+    railLabel: 'Page sections',
+    simpleView: 'Simple view',
+    immersiveView: '3D view',
+  },
   footer: {
     builtWith: 'Static site hosted on GitHub Pages. No tracking or analytics.',
     source: 'Site source code',

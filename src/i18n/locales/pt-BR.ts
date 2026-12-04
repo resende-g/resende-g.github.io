@@ -111,6 +111,12 @@ export const ptBR: Dictionary = {
       noCanvas: 'Versão estática: o navegador não conseguiu desenhar a animação.',
     },
   },
+  fly: {
+    home: 'Início',
+    railLabel: 'Seções da página',
+    simpleView: 'Modo simples',
+    immersiveView: 'Modo 3D',
+  },
   footer: {
     builtWith: 'Site estático hospedado no GitHub Pages. Sem rastreamento ou analytics.',
     source: 'Código-fonte do site',

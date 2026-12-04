@@ -48,7 +48,7 @@ No analytics, telemetry, fonts, or scripts are loaded from third parties. The si
 │   │   ├── contact.ts
 │   │   ├── services.ts            # Services offered to clients and recruiters (Services panel)
 │   │   └── impact/                # Data modules: justice.ts, cyber.ts (figures + sources), brazilOutline.ts (generated)
-│   ├── hooks/                     # useReducedMotion, useInView
+│   ├── hooks/                     # useReducedMotion, useInView, useMediaQuery
 │   ├── components/                # Header, Hero, HeroBust (+ bustScene.ts, three.js), Panel, Logo, impact/*, sections/*
 │   └── styles/                    # tokens.css, base.css, glass.css, layout.css, impact.css
 ├── scripts/build-brazil-outline.mjs # Regenerates src/content/impact/brazilOutline.ts from Natural Earth polygons
@@ -127,6 +127,14 @@ Append to `publications` in `src/content/research.ts` (title, venue, year, optio
 ### Presentation without a portrait
 
 The site deliberately shows no photograph of the owner: identity comes from the name, the typography, the content and the bust. `src/content/profile.ts` has no photo field; do not add one back.
+
+### 3D flythrough layout (`src/components/flythrough/`)
+
+On screens at least 1024×600 px without `prefers-reduced-motion`, the page is a 3D flythrough: every section (hero, services, curriculum, projects, research, data) sits on its own plane along Z inside a sticky stage with CSS `perspective`, and scrolling moves the camera forward. A section taller than the screen scrolls inside the viewport before the camera flies on; the next section appears only during the flight, so it never shows through the one being read. Small depth markers stream past in the background.
+
+- `timeline.ts` is the pure geometry (scroll → camera → per-section depth, offset, opacity) and is unit-tested in `tests/flythrough.test.ts`. `Flythrough.tsx` measures the sections, sets the wrapper's height to the timeline length and applies transforms in a `requestAnimationFrame` on scroll.
+- The DOM keeps the reading order. In-page links (header, hero buttons, deep links such as `#projects`) and keyboard focus are translated into the matching scroll offset; the right-hand rail shows the current stop and jumps to any section.
+- Visitors can switch to the plain column with "Simple view" (remembered in `localStorage` under `portfolio.view`). Narrow screens and reduced motion always get the plain column.
 
 ### Graphite bust in the hero (`src/components/HeroBust.tsx`, `src/components/bustScene.ts`)
 
