@@ -205,7 +205,7 @@ The packages are used only by the script and are not project dependencies. Data:
 
 - `src/assets/logo-white.png` / `logo-black.png` are the brand mark with transparent background. `public/favicon.png` is the black mark centered on a transparent square (256 px); `apple-touch-icon.png` keeps the white mark on a dark tile, because iOS fills transparent icons with black. The black mark appears in the header.
 - Profile links are icon pills in the hero's identity card (`src/components/Icons.tsx`). GitHub and ORCID paths come from simple-icons (CC0, inline SVG); the Lattes button uses the supplied mark (`src/assets/lattes-mask.png`) as a CSS mask so it takes the current color; the LinkedIn, e-mail, pause and play glyphs are simplified in-house drawings. Swap any of them by editing its small component.
-- The theme is light-first (frosted glass over a grainy gray photograph, graphite text, blood-red accent, the owner's photo in the hero frame). A dark token set is kept under `:root[data-theme="dark"]` in `src/styles/tokens.css` for a future toggle; it is not active.
+- The theme follows the design standard: black page, white reading panels, black cover in the hero, red #DF0202 accent. A dark token set is kept under `:root[data-theme="dark"]` in `src/styles/tokens.css` for a future toggle; it is not active.
 
 ## Language behavior
 
