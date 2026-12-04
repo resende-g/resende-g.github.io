@@ -3,11 +3,10 @@ import { NAV_IDS } from '../config/site';
 import { useI18n } from '../i18n';
 import { CloseIcon, MenuIcon } from './Icons';
 import { LanguageSwitch } from './LanguageSwitch';
-import { Logo } from './Logo';
 
 /**
- * Sticky header of two floating glass capsules: the brand on the left, the section links and the language switch on
- * the right. On narrow screens the right capsule becomes a menu behind a toggle button (styles in layout.css).
+ * Sticky header: one bar on the right with the section links and the language switch. On narrow screens it becomes a
+ * menu behind a toggle button (styles in layout.css).
  */
 export function Header() {
   const { t } = useI18n();
@@ -51,10 +50,6 @@ export function Header() {
   return (
     <header className="header" ref={headerRef}>
       <div className="container header__inner">
-        <a className="header__brand glass" href="#top">
-          <Logo height={18} />
-          <span>{t.brand.shortName}</span>
-        </a>
         <button
           ref={toggleRef}
           type="button"
