@@ -1,6 +1,6 @@
 /*
  * Design tokens. Light-first: frosted glass over a grainy gray photograph, graphite text and blood-red accents, with
- * the polished graphite bust inside the hero frame.
+ * the owner's photograph inside the hero frame.
  * A dark set is kept under [data-theme="dark"] for a future toggle; it is not active.
  */
 :root {
@@ -51,7 +51,7 @@
   /* Hero frame on wide screens: its text column never passes over photograph darker than 115/255 (4.8:1 for
    * --text-muted). */
   --glass-bg-clear: rgba(255, 255, 255, 0.45);
-  /* Header capsules and menu, which pass over the dark bust and over text. */
+  /* Header capsules and menu, which pass over the photo and over text. */
   --glass-bg-strong: rgba(255, 255, 255, 0.72);
   --glass-border: rgba(255, 255, 255, 0.85);
   --glass-edge: rgba(30, 32, 36, 0.08);

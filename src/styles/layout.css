@@ -32,7 +32,7 @@
 }
 
 /*
- * Denser than the other glass: the capsules pass over the dark bust and over text. No saturation boost: it would tint
+ * Denser than the other glass: the capsules pass over the photo and over text. No saturation boost: it would tint
  * them with whatever red button scrolls beneath.
  */
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
@@ -244,9 +244,9 @@
 }
 
 /*
- * Hero: one large glass frame holding the identity text and the bust, after the reference design. It starts behind the
- * sticky header, so the header's capsules sit inside its top edge. Narrow screens: a compact bust above the text.
- * Wide screens: the text on the left, the bust on the right, the frame filling the first screen.
+ * Hero: one large glass frame holding the identity text and the photograph, after the reference design. It starts behind the
+ * sticky header, so the header's capsules sit inside its top edge. Narrow screens: a compact photo above the text.
+ * Wide screens: the text on the left, the photo on the right, the frame filling the first screen.
  */
 .hero {
   display: grid;
@@ -256,35 +256,23 @@
   border-radius: 2rem;
 }
 
-.hero__bust {
-  width: min(100%, 24rem);
-  height: clamp(8.5rem, 24vh, 16rem);
-  height: clamp(8.5rem, 24svh, 16rem);
-  pointer-events: none;
-  /* Fades out the flat cut at the base of the scan. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 97%);
-  mask-image: linear-gradient(to bottom, #000 60%, transparent 97%);
+.hero__photo {
+  margin: 0 0 var(--space-4);
+  width: 11rem;
 }
 
-.hero__bust canvas {
+.hero__photo img {
   display: block;
   width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 320ms var(--ease);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 24px 60px rgba(20, 22, 26, 0.22);
+  background: var(--surface);
 }
 
-.hero__bust[data-status='ready'] canvas {
-  opacity: 1;
-}
-
-.hero__bust[data-status='fallback'] {
-  background-repeat: no-repeat;
-  background-position: center top;
-  background-size: contain;
-}
-
-/* The bust's base fades out inside its own slot, so the text starts below it and never sits over the graphite. */
 .hero__card {
   display: grid;
   justify-items: start;
@@ -295,7 +283,7 @@
 @media (min-width: 860px) {
   .hero {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    grid-template-areas: 'card bust';
+    grid-template-areas: 'card photo';
     align-items: center;
     column-gap: clamp(1.5rem, 4vw, 4rem);
     min-height: calc(100vh - var(--space-4));
@@ -303,14 +291,17 @@
     padding: var(--header-offset) clamp(1.75rem, 4vw, 3.5rem) var(--space-6);
   }
 
-  /* A fixed proportion keeps the bust filling its slot in narrow columns instead of sinking to the bottom. */
-  .hero__bust {
-    grid-area: bust;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 9 / 10;
-    max-height: min(76vh, 46rem);
-    max-height: min(76svh, 46rem);
+  .hero__photo {
+    grid-area: photo;
+    justify-self: center;
+    margin: 0;
+    width: min(100%, 26rem);
+  }
+
+  .hero__photo img {
+    max-height: min(70vh, 40rem);
+    max-height: min(70svh, 40rem);
+    border-radius: 1.75rem;
   }
 
   .hero__card {

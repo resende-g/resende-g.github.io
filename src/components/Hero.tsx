@@ -4,7 +4,8 @@ import { contact } from '../content/contact';
 import { profile, type ProfileLink } from '../content/profile';
 import { useI18n } from '../i18n';
 import { ExternalLink } from './ExternalLink';
-import { HeroBust } from './HeroBust';
+import photoUrl from '../assets/profile.webp';
+import photoSmallUrl from '../assets/profile-small.webp';
 import { GitHubIcon, LattesIcon, LinkedInIcon, OrcidIcon } from './Icons';
 
 const LINK_ICONS: Record<ProfileLink['id'], (props: { className?: string }) => ReactElement> = {
@@ -16,8 +17,7 @@ const LINK_ICONS: Record<ProfileLink['id'], (props: { className?: string }) => R
 
 /**
  * Opening presentation: one large glass frame holding the identity text (name, roles, summary, actions, profiles)
- * beside the bust on wide screens, under a compact bust on narrow ones. The DOM follows the reading order; the bust is
- * decorative. There is deliberately no photograph.
+ * beside the owner's photograph on wide screens, under a compact one on narrow screens.
  */
 export function Hero() {
   const { t, tr, locale } = useI18n();
@@ -25,7 +25,18 @@ export function Hero() {
 
   return (
     <section className="hero glass" id="profile" aria-labelledby="profile-name">
-      <HeroBust />
+      <figure className="hero__photo">
+        <img
+          src={photoUrl}
+          srcSet={`${photoSmallUrl} 400w, ${photoUrl} 800w`}
+          sizes="(min-width: 860px) 26rem, 11rem"
+          width="800"
+          height="1000"
+          alt={t.hero.photoAlt}
+          decoding="async"
+          fetchPriority="high"
+        />
+      </figure>
       <div className="hero__card">
         {profile.availability && <p className="hero__availability">{tr(profile.availability)}</p>}
         <h1 id="profile-name" className="hero__name">

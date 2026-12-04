@@ -29,6 +29,7 @@ export const ptBR: Dictionary = {
     projectsCta: 'Projetos',
     downloadCv: 'Baixar currículo',
     profilesLabel: 'Perfis profissionais e acadêmicos',
+    photoAlt: 'Foto de Gabriel Almeida Resende de camisa branca e gravata vermelha',
   },
   panels: {
     services: { title: 'Serviços', lead: 'O que posso fazer pela sua equipe ou projeto, com base na experiência e nos projetos apresentados nesta página.' },

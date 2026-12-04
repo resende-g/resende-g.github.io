@@ -31,6 +31,7 @@ export const en = {
     projectsCta: 'Projects',
     downloadCv: 'Download CV',
     profilesLabel: 'Professional and academic profiles',
+    photoAlt: 'Photo of Gabriel Almeida Resende in a white shirt and red tie',
   },
   panels: {
     services: { title: 'Services', lead: 'What I can do for your team or project, based on the experience and projects shown on this page.' },
