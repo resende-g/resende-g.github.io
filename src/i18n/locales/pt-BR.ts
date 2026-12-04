@@ -118,8 +118,9 @@ export const ptBR: Dictionary = {
   sections: {
     home: 'Início',
     index: 'Índice',
-    recruiter: 'Recrutador',
-    client: 'Cliente',
+  },
+  cursors: {
+    names: 'Recrutador, Cliente, Designer, Dev, Gabriel, Produto, QA, Jurídico, Dados, Segurança',
   },
   footer: {
     builtWith: 'Site estático hospedado no GitHub Pages. Sem rastreamento ou analytics.',

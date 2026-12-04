@@ -120,8 +120,10 @@ export const en = {
   sections: {
     home: 'Home',
     index: 'Index',
-    recruiter: 'Recruiter',
-    client: 'Client',
+  },
+  cursors: {
+    /** Labels of the cursors that assemble the page, comma-separated. */
+    names: 'Recruiter, Client, Designer, Developer, Gabriel, Product, QA, Legal, Data, Security',
   },
   footer: {
     builtWith: 'Static site hosted on GitHub Pages. No tracking or analytics.',
