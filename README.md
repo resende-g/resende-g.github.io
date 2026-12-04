@@ -11,7 +11,7 @@ Static site, hosted for free on GitHub Pages, designed for incremental evolution
 | Build | [Vite](https://vite.dev) 8 | Static output, fast dev server, trivial base-path configuration for GitHub Pages. |
 | UI | React 19 + TypeScript 5.9 | Typed dictionaries and content: the compiler reports any missing translation or field. |
 | Styling | Plain CSS with custom properties | No CSS framework; the glass effect is a few rules with a `@supports` fallback. |
-| 3D | CSS perspective + `requestAnimationFrame` | Desktop flythrough layout, no 3D library. |
+| 3D | CSS perspective + `requestAnimationFrame` | Desktop runway layout (page tilting back), no 3D library. |
 | Tests | Vitest | Checks translation parity, non-empty strings, and link hygiene. |
 | Deploy | GitHub Actions → GitHub Pages | Free static hosting; no backend, database, tracking, or external runtime services. |
 
@@ -126,12 +126,12 @@ Append to `publications` in `src/content/research.ts` (title, venue, year, optio
 ### Photograph in the hero
 
 `src/assets/profile.webp` (800×1000) and `profile-small.webp` (400×500) are a 4:5 head-and-shoulders crop of the owner's photo, without metadata. `Hero.tsx` serves them with `srcset`; the alt text is `hero.photoAlt` in the dictionaries. To change the photo, replace both files with the same proportions.
-### 3D flythrough layout (`src/components/flythrough/`)
+### 3D runway layout (`src/components/flythrough/`)
 
-On screens at least 1024×600 px without `prefers-reduced-motion`, the page is a 3D flythrough: every section (hero, services, curriculum, projects, research, data) sits on its own plane along Z inside a sticky stage with CSS `perspective`, and scrolling moves the camera forward. A section taller than the screen scrolls inside the viewport before the camera flies on; the next section appears only during the flight, so it never shows through the one being read. Small depth markers stream past in the background.
+On screens at least 1024×600 px without `prefers-reduced-motion`, the page becomes a 3D runway, after the "page tips back" reference: a dark space with orbit arcs and wireframe objects (`Backdrop.tsx`), and the whole page as one cobalt-to-violet plane that starts flat and tilts back as you scroll. What has been read recedes toward a horizon at the top; what comes next arrives from the bottom. Section titles stand upright on the plane, facing the viewer; depth figures run along both edges; small squares float above each section; a section index sits on the left.
 
-- `timeline.ts` is the pure geometry (scroll → camera → per-section depth, offset, opacity) and is unit-tested in `tests/flythrough.test.ts`. `Flythrough.tsx` measures the sections, sets the wrapper's height to the timeline length and applies transforms in a `requestAnimationFrame` on scroll.
-- The DOM keeps the reading order. In-page links (header, hero buttons, deep links such as `#projects`) and keyboard focus are translated into the matching scroll offset; the right-hand rail shows the current stop and jumps to any section.
+- `runway.ts` is the pure geometry (reading line, tilt by scroll, transform, anchor offsets, active section), unit-tested in `tests/runway.test.ts`. `Flythrough.tsx` sets the wrapper's height to the plane's length and applies the transform in a `requestAnimationFrame` on scroll. Inside the plane, CSS tokens switch to white text on cobalt and glass turns into outlined panels (no backdrop blur on a tilted plane).
+- The DOM keeps the reading order. In-page links (header, hero buttons, deep links such as `#projects`) and keyboard focus are translated into the matching scroll offset.
 - Visitors can switch to the plain column with "Simple view" (remembered in `localStorage` under `portfolio.view`). Narrow screens and reduced motion always get the plain column.
 
 ### CV downloads
@@ -243,7 +243,7 @@ npm run build && npm run preview
 
 - Visual direction: frosted glass over a grainy gray photograph (`src/assets/background.webp`, on a fixed layer), after the "Clarity Engine" reference design: one large glass frame for the hero with the header's capsules inside its top edge, then glass panels and modules. The grain outside the glass and its smooth blur inside are what make the surfaces read as glass; a bright rim, a top highlight and a corner sheen mark their edges. The photo sits inside the frame and never behind text; `backdrop-filter` with a near-opaque fallback when unsupported.
 - Every block of text sits on glass: the photograph runs from dark gray to near white and is never read on directly. Glass opacities in `tokens.css` are set against the darkest blurred pixel of the photograph that each surface can pass over.
-- `prefers-reduced-motion` disables transitions, smooth scrolling, the 3D flythrough and the map animation.
+- `prefers-reduced-motion` disables transitions, smooth scrolling, the 3D runway and the map animation.
 - Colors are defined as tokens in `src/styles/tokens.css`.
 - System font stack (SF Pro on Apple devices, Segoe UI / Inter / Roboto elsewhere).
 
