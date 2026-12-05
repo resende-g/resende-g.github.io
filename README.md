@@ -1,6 +1,6 @@
 # Gabriel Almeida Resende — Portfolio
 
-Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. Follows the owner's design standard (github.com/resende-g/design): black and white with red #DF0202, Archivo Black / Space Mono / Poppins; a flat dark layout after a "portfolio on a design canvas" reference, with the owner's photo.
+Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. Frosted glass over a grainy gray photograph, with the owner's photo, cut in a circle, inside the hero frame; graphite text and blood-red accents.
 
 Static site, hosted for free on GitHub Pages, designed for incremental evolution.
 
@@ -10,11 +10,11 @@ Static site, hosted for free on GitHub Pages, designed for incremental evolution
 | --- | --- | --- |
 | Build | [Vite](https://vite.dev) 8 | Static output, fast dev server, trivial base-path configuration for GitHub Pages. |
 | UI | React 19 + TypeScript 5.9 | Typed dictionaries and content: the compiler reports any missing translation or field. |
-| Styling | Plain CSS with custom properties | No CSS framework. |
+| Styling | Plain CSS with custom properties | No CSS framework; the glass effect is a few rules with a `@supports` fallback. |
 | Tests | Vitest | Checks translation parity, non-empty strings, and link hygiene. |
 | Deploy | GitHub Actions → GitHub Pages | Free static hosting; no backend, database, tracking, or external runtime services. |
 
-No analytics, telemetry, fonts, or scripts are loaded from third parties. Fonts are self-hosted subsets of Archivo Black, Space Mono and Poppins (`src/assets/fonts`, SIL OFL 1.1).
+No analytics, telemetry, fonts, or scripts are loaded from third parties. The site uses the system font stack.
 
 ## Directory structure
 
@@ -27,7 +27,7 @@ No analytics, telemetry, fonts, or scripts are loaded from third parties. Fonts 
 │   ├── cv/                        # Put public CV PDFs here (see below)
 │   └── projects/                  # Local marks shown on project cards
 ├── src/
-│   ├── assets/                    # Bundled: Lattes mask, profile.webp / profile-small.webp (owner's photo), fonts/ (self-hosted woff2, SIL OFL)
+│   ├── assets/                    # Bundled: Lattes mask, profile.webp / profile-small.webp (owner's photo), background.webp (page background)
 │   ├── main.tsx                   # Entry point
 │   ├── App.tsx                    # Page composition (panel order)
 │   ├── config/site.ts             # Panel ids, navigation order, CV files, repository URL, base-path helper
@@ -47,9 +47,9 @@ No analytics, telemetry, fonts, or scripts are loaded from third parties. Fonts 
 │   │   ├── contact.ts
 │   │   ├── services.ts            # Services offered to clients and recruiters (Services panel)
 │   │   └── impact/                # Data modules: justice.ts, cyber.ts (figures + sources), brazilOutline.ts (generated)
-│   ├── hooks/                     # useReducedMotion, useInView, useMediaQuery
-│   ├── components/                # Header, Hero, Cursors, SectionMeta, RichText, Panel, Logo, impact/*, sections/*
-│   └── styles/                    # tokens.css, base.css, glass.css, layout.css, impact.css, theme.css
+│   ├── hooks/                     # useReducedMotion, useInView
+│   ├── components/                # Header, Hero, Panel, impact/*, sections/*
+│   └── styles/                    # tokens.css, base.css, glass.css, layout.css, impact.css
 ├── scripts/build-brazil-outline.mjs # Regenerates src/content/impact/brazilOutline.ts from Natural Earth polygons
 └── tests/                         # i18n.test.ts, impact.test.ts
 ```
@@ -124,19 +124,11 @@ Append to `publications` in `src/content/research.ts` (title, venue, year, optio
 
 ### Photograph in the hero
 
-`src/assets/profile.webp` (800×1000) and `profile-small.webp` (400×500) are a 4:5 head-and-shoulders crop of the owner's original photo, without metadata. `Hero.tsx` serves them with `srcset` inside a thin frame with a dashed outline; the alt text is `hero.photoAlt` in the dictionaries. To change the photo, replace both files with the same proportions.
-
-### Cover and canvas details
-
-After the reference the owner chose (a flat dark portfolio shown as if on a design canvas):
-
-- `Hero.tsx`: the outlined word "Portfolio" behind everything, greeting and the name on a silver block, availability, roles, summary with **bold** highlights (`RichText.tsx` reads `**…**` in content strings), actions, a stats row (`profile.stats`, all factual), profile links; the photo in the middle; on the right the first three services as numbered cards with a tag (`services[].tag`) and the stack chips (`profile.stack`). Three columns from 1100px, stacked below in reading order.
-- `SectionMeta.tsx`: the decorative "// 02.00 SEC_SERVICES … INDEX [02 / 06]" line on every section (`aria-hidden`).
-- `Cursors.tsx`: the page is assembled by a crowd of labelled cursors ("Recruiter", "Client", "Designer"… in `cursors.names`, red, white or silver). As each block scrolls into view, a cursor drags it into place inside a selection box showing its size in pixels, then lets go and leaves. Blocks are hidden only once the script runs, so without JavaScript, when printing or with `prefers-reduced-motion` the page is simply there. Decorative layer (`aria-hidden`, no pointer events), Web Animations API and `IntersectionObserver`.
+`src/assets/profile.webp` (800×800) and `profile-small.webp` (400×400) are a square head-and-shoulders crop of the owner's photo, without metadata. `Hero.tsx` serves them with `srcset`, and CSS cuts them in a circle with a white rim (`.hero__photo`): beside the identity text from 860px, a smaller circle above it on narrower screens. The alt text is `hero.photoAlt` in the dictionaries. To change the photo, replace both files with square crops.
 
 ### Search and link previews
 
-`index.html` carries the canonical URL, Open Graph and Twitter tags with `public/og-image.jpg` (1200×630, the dark cover: outlined "Portfolio", the name on silver, the original photo), a schema.org `Person` block (JSON-LD) with the profile links, and a `<noscript>` summary. `public/robots.txt` points to `public/sitemap.xml`. Update the sitemap's `lastmod` and regenerate the preview image when the photo or the headline changes.
+`index.html` carries the canonical URL, Open Graph and Twitter tags with `public/og-image.jpg` (1200×630, a capture of the hero: name, roles and the photo), a schema.org `Person` block (JSON-LD) with the profile links, and a `<noscript>` summary. `public/robots.txt` points to `public/sitemap.xml`. Update the sitemap's `lastmod` and regenerate the preview image when the photo or the headline changes.
 
 ### CV downloads
 
@@ -156,15 +148,15 @@ A "Download CV" action appears in the hero, next to the other actions, for each 
 
 ## Layout
 
-Page order (all widths): hero → services → curriculum → projects → research → impact section (data modules). The header navigation follows the same order (`NAV_IDS` in `src/config/site.ts`).
+Page order (all widths): hero → curriculum → projects → research → impact section (data modules). The header navigation follows the same order (`NAV_IDS` in `src/config/site.ts`).
 
-Header: a single bar on the right with the section links (small uppercase) and the language switch; there is no brand block. Below 768px the bar becomes a menu behind a toggle button (`aria-expanded`, `aria-controls`); a link, Escape (focus returns to the toggle) or a press outside the header closes it.
+Header: one floating glass capsule on the right with the section links (small uppercase) and the language switch; there is no brand block. Below 768px it becomes a menu behind a toggle button (`aria-expanded`, `aria-controls`); a link, Escape (focus returns to the toggle) or a press outside the header closes it.
 
-Hero: see "Cover and canvas details" above.
+Hero: one large glass frame, after the reference design, that starts behind the sticky header so the header's capsules sit inside its top edge. On wide screens (≥860px) the identity text (name, roles, summary, actions, profile links, location) is on the left and the photo on the right, and the frame fills the first screen. Below 860px: a smaller circle above the text. The DOM follows the reading order in both cases.
 
 ```
 ┌──────────────────────────┬───────────────────────┐
-│ Hero: identity │ photo │ service cards          │
+│ Hero frame: identity     │ Photo (circle)        │
 ├──────────────────────────┴───────────────────────┤
 │ Curriculum: experience (role | text from 1024px), │
 │ education, certifications, skills                │
@@ -207,9 +199,9 @@ The packages are used only by the script and are not project dependencies. Data:
 
 ### Brand mark and icons
 
-- `public/favicon.png` is the black brand mark centered on a transparent square (256 px); `apple-touch-icon.png` keeps the white mark on a dark tile, because iOS fills transparent icons with black. The mark is not shown on the page itself.
+- `public/favicon.png` is the black mark centered on a transparent square (256 px); `apple-touch-icon.png` keeps the white mark on a dark tile, because iOS fills transparent icons with black.
 - Profile links are icon pills in the hero's identity card (`src/components/Icons.tsx`). GitHub and ORCID paths come from simple-icons (CC0, inline SVG); the Lattes button uses the supplied mark (`src/assets/lattes-mask.png`) as a CSS mask so it takes the current color; the LinkedIn, e-mail, pause and play glyphs are simplified in-house drawings. Swap any of them by editing its small component.
-- The theme follows the design standard: black page, white reading panels, black cover in the hero, red #DF0202 accent. A dark token set is kept under `:root[data-theme="dark"]` in `src/styles/tokens.css` for a future toggle; it is not active.
+- The theme is light-first (frosted glass over a grainy gray photograph, graphite text, blood-red accent, the photo in the hero frame). A dark token set is kept under `:root[data-theme="dark"]` in `src/styles/tokens.css` for a future toggle; it is not active.
 
 ## Language behavior
 
@@ -245,8 +237,9 @@ npm run build && npm run preview
 
 ## Design notes (provisional)
 
-- Visual direction: the owner's design standard (github.com/resende-g/design), flat and dark. Black page with a faint drafting grid; panels are black blocks with a thin white rule and square corners; white text, #B4BAC5 for secondary text. Red #DF0202 appears only in type (the outlined "Portfolio", big numbers, separators, link underlines); every filled shape (name block, primary button, tags, markers, cursors, the Brazil chart series) is silver #B4BAC5 with black text, and #7A7E86 is the comparison series.
-- `prefers-reduced-motion` disables transitions, smooth scrolling, the cursor assembly, the availability pulse and the map animation.
+- Visual direction: frosted glass over a grainy gray photograph (`src/assets/background.webp`, on a fixed layer), after the "Clarity Engine" reference design: one large glass frame for the hero with the header's capsules inside its top edge, then glass panels and modules. The grain outside the glass and its smooth blur inside are what make the surfaces read as glass; a bright rim, a top highlight and a corner sheen mark their edges. The photo sits inside the frame and never behind text; `backdrop-filter` with a near-opaque fallback when unsupported.
+- Every block of text sits on glass: the photograph runs from dark gray to near white and is never read on directly. Glass opacities in `tokens.css` are set against the darkest blurred pixel of the photograph that each surface can pass over.
+- `prefers-reduced-motion` disables transitions, smooth scrolling and the map animation.
 - Colors are defined as tokens in `src/styles/tokens.css`.
 - System font stack (SF Pro on Apple devices, Segoe UI / Inter / Roboto elsewhere).
 
@@ -255,12 +248,13 @@ npm run build && npm run preview
 - `npm run check` (typecheck, 22 unit tests, production build) passes.
 - Text contrast measured per pixel on rendered frames (text made transparent, same WebGL frame) at 320, 390 and 1440px, top to bottom, and with reduced motion: no line below 4.5:1 (3:1 for large text). Re-measured after the glass redesign at 1440×900 with the hero at the top and with the Cybersecurity module over the darkest corner of the background: lowest line 4.86:1 (hero lowest 6.2:1); the worst case for every surface is also computed from the darkest blurred pixel of the background (comments in `tokens.css`).
 - Header after the glass redesign: capsules align (40 px wide screens, 44 px narrow); the menu opens and closes by its toggle, a link, Escape (focus back on the toggle) and a press outside the header, and anchors land below the header; no horizontal overflow at 320, 390, 768, 1024 and 1440px in both languages.
-- Headless Chromium checks (desktop 1440px and 1280px, iPhone-sized 390px, in both languages): no horizontal overflow; single `h1`; every `<img>` has `alt`; `rel="noopener noreferrer"` on every new-tab link; the five profile links point to the expected URLs; the Brazil map canvas has an accessible name and the simulation notice is present; the pause button works by keyboard and announces its state; the map loop issues no frames while it is off screen; with `prefers-reduced-motion` and when the 2D context is unavailable the static SVG map is rendered with its explanation.
+- Headless Chromium checks (desktop 1440px and 1280px, iPhone-sized 390px, in both languages): no horizontal overflow; single `h1`; every `<img>` has `alt`; no reference to a profile photo; `rel="noopener noreferrer"` on every new-tab link; the five profile links point to the expected URLs; the Brazil map canvas has an accessible name and the simulation notice is present; the pause button works by keyboard and announces its state; the map loop issues no frames while it is off screen; with `prefers-reduced-motion` and when the 2D context is unavailable the static SVG map is rendered with its explanation.
 
 ## Known limitations and pending tasks
 
 - **Impact figures were verified through search-engine excerpts** of the primary pages (CNJ, Brasscom) and the ConJur report, because those hosts were not reachable from the build environment; the reference year of the European (CEPEJ) figures inside the CNJ comparison is not stated in the module, and the third-party studies behind Brasscom's summary could not be read. Open the CNJ executive summary and the Brasscom report once and confirm the values in `src/content/impact/*.ts`.
 - **The Brazil map has no data source by design.** Connecting it to a real feed would require a public, licensed, documented API (Kaspersky's map does not offer one) and a static-site-compatible way to fetch it; keep the simulation labelling until then.
+- **Dark theme:** not active; tokens are kept for a future toggle.
 - **CV downloads:** no PDF is included. The bilingual CV used as the content source was not added because publication was not explicitly authorized; add approved files under `public/cv/` and reference them in `src/config/site.ts`.
 - **External links:** GitHub repository links were verified. LinkedIn, ORCID, Lattes, and the CARB demo URL are taken from the CV and the project READMEs; they could not be opened from the build environment and should be checked once in a browser.
 - **Open Graph in Portuguese:** OG tags are updated client-side when the language changes, but crawlers read the static English tags in `index.html`. Per-language share previews would require separate pre-rendered pages.

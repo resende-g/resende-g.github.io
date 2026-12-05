@@ -1,10 +1,10 @@
 /*
  * Impact section: two short modules (Justice, Cybersecurity) at the end of the page, after Research.
- * Chart colors are fixed per entity: Brazil in light silver, the EU in graphite; they differ in lightness, so they
- * read apart without hue.
+ * Chart colors are fixed per entity: Brazil in the blood-red accent, the EU in graphite; validated for
+ * color-vision deficiency on the light surface (they also differ in lightness).
  */
 .impact {
-  --series-brazil: #b4bac5;
+  --series-brazil: #8f0f1c;
   --series-eu: #7a7e86;
 }
 

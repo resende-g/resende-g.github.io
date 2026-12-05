@@ -20,15 +20,12 @@ export const ptBR: Dictionary = {
     label: 'Idioma',
   },
   hero: {
-    bigWord: 'Portfólio',
-    greeting: 'Olá, eu sou',
-    cardsLabel: 'Serviços que ofereço',
     contactCta: 'Entrar em contato',
     servicesCta: 'Serviços',
     projectsCta: 'Projetos',
     downloadCv: 'Baixar currículo',
+    photoAlt: 'Foto de Gabriel Almeida Resende de camisa branca e gravata preta',
     profilesLabel: 'Perfis profissionais e acadêmicos',
-    photoAlt: 'Foto de Gabriel Almeida Resende de camisa branca e gravata vermelha',
   },
   panels: {
     services: { title: 'Serviços', lead: 'O que posso fazer pela sua equipe ou projeto, com base na experiência e nos projetos apresentados nesta página.' },
@@ -110,13 +107,6 @@ export const ptBR: Dictionary = {
       reducedMotion: 'Versão estática: seu sistema prefere movimento reduzido.',
       noCanvas: 'Versão estática: o navegador não conseguiu desenhar a animação.',
     },
-  },
-  sections: {
-    home: 'Início',
-    index: 'Índice',
-  },
-  cursors: {
-    names: 'Recrutador, Cliente, Designer, Dev, Gabriel, Produto, QA, Jurídico, Dados, Segurança',
   },
   footer: {
     builtWith: 'Site estático hospedado no GitHub Pages. Sem rastreamento ou analytics.',

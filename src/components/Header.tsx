@@ -5,8 +5,8 @@ import { CloseIcon, MenuIcon } from './Icons';
 import { LanguageSwitch } from './LanguageSwitch';
 
 /**
- * Sticky header: one bar on the right with the section links and the language switch. On narrow screens it becomes a
- * menu behind a toggle button (styles in layout.css).
+ * Sticky header: one floating glass capsule on the right with the section links and the language switch. On narrow
+ * screens it becomes a menu behind a toggle button (styles in layout.css).
  */
 export function Header() {
   const { t } = useI18n();
