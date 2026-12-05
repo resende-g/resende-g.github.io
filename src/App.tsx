@@ -1,5 +1,4 @@
 import { Footer } from './components/Footer';
-import { Cursors } from './components/Cursors';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ImpactSection } from './components/impact/ImpactSection';
@@ -25,7 +24,6 @@ export function App() {
         <Research />
         <ImpactSection />
       </main>
-      <Cursors />
       <Footer />
     </>
   );

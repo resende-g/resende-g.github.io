@@ -22,15 +22,12 @@ export const en = {
     label: 'Language',
   },
   hero: {
-    bigWord: 'Portfolio',
-    greeting: "Hello, I'm",
-    cardsLabel: 'Services I offer',
     contactCta: 'Get in touch',
     servicesCta: 'Services',
     projectsCta: 'Projects',
     downloadCv: 'Download CV',
+    photoAlt: 'Photo of Gabriel Almeida Resende in a white shirt and black tie',
     profilesLabel: 'Professional and academic profiles',
-    photoAlt: 'Photo of Gabriel Almeida Resende in a white shirt and red tie',
   },
   panels: {
     services: { title: 'Services', lead: 'What I can do for your team or project, based on the experience and projects shown on this page.' },
@@ -112,14 +109,6 @@ export const en = {
       reducedMotion: 'Static version: your system prefers reduced motion.',
       noCanvas: 'Static version: the browser could not draw the animation.',
     },
-  },
-  sections: {
-    home: 'Home',
-    index: 'Index',
-  },
-  cursors: {
-    /** Labels of the cursors that assemble the page, comma-separated. */
-    names: 'Recruiter, Client, Designer, Developer, Gabriel, Product, QA, Legal, Data, Security',
   },
   footer: {
     builtWith: 'Static site hosted on GitHub Pages. No tracking or analytics.',
