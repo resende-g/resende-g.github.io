@@ -1,7 +1,7 @@
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { ContextSection } from './components/impact/ContextSection';
 import { Hero } from './components/Hero';
-import { ImpactSection } from './components/impact/ImpactSection';
 import { Curriculum } from './components/sections/Curriculum';
 import { Projects } from './components/sections/Projects';
 import { Research } from './components/sections/Research';
@@ -18,11 +18,11 @@ export function App() {
       <Header />
       <main id="main" className="container page">
         <Hero />
+        <ContextSection />
         <Services />
         <Curriculum />
         <Projects />
         <Research />
-        <ImpactSection />
       </main>
       <Footer />
     </>

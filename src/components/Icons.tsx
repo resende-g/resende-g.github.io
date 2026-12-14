@@ -58,25 +58,6 @@ export function MailIcon(props: IconProps) {
   );
 }
 
-/** Two bars; used by the map's pause control. */
-export function PauseIcon(props: IconProps) {
-  return (
-    <svg {...base} {...props}>
-      <rect x="6" y="5" width="4" height="14" rx="1" />
-      <rect x="14" y="5" width="4" height="14" rx="1" />
-    </svg>
-  );
-}
-
-/** Right-pointing triangle; used by the map's resume control. */
-export function PlayIcon(props: IconProps) {
-  return (
-    <svg {...base} {...props}>
-      <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
-    </svg>
-  );
-}
-
 /** Two bars (three would echo the brand mark beside it); opens the header menu on narrow screens. */
 export function MenuIcon(props: IconProps) {
   return (

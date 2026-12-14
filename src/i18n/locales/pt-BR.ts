@@ -13,7 +13,7 @@ export const ptBR: Dictionary = {
     curriculum: 'Currículo',
     projects: 'Projetos',
     research: 'Pesquisa',
-    impact: 'Dados',
+    context: 'Contexto',
     skipToContent: 'Ir para o conteúdo',
   },
   language: {
@@ -82,30 +82,25 @@ export const ptBR: Dictionary = {
   contact: {
     email: 'E-mail',
   },
-  impact: {
-    title: 'Contexto: Justiça e cibersegurança em dados',
-    lead: 'Dois recortes de dados públicos dos campos em que atuo.',
-    brazil: 'Brasil',
-    eu: 'União Europeia',
+  pillars: {
+    legalData: 'Dados jurídicos',
+    aiEvaluation: 'Avaliação de IA',
+    securityIam: 'Segurança e IAM',
+  },
+  context: {
+    title: 'Contexto: a Justiça brasileira é um sistema de dados',
+    lead: 'Quatro números públicos mostram onde os dados da Justiça, e as IAs que os leem, podem falhar, e onde o meu trabalho entra.',
+    statueAlt: 'Ilustração estilizada da estátua “A Justiça”, de Alfredo Ceschiatti, em frente ao Supremo Tribunal Federal, em Brasília: figura sentada, com os olhos vendados e uma espada sobre o colo.',
+    myRole: 'Onde eu entro',
+    evidence: 'Prova nesta página',
     sources: 'Fontes',
-    justice: {
-      title: 'Justiça no Brasil, comparada com a União Europeia',
-      lead: 'Demanda judicial em 2024, com dados do CNJ comparados a dados da CEPEJ.',
-      statueAlt: 'Ilustração estilizada da estátua “A Justiça”, de Alfredo Ceschiatti, em frente ao Supremo Tribunal Federal, em Brasília: figura sentada, com os olhos vendados e uma espada sobre o colo.',
+    comparison: {
+      toggle: 'Comparação internacional, 2024',
+      brazil: 'Brasil',
+      eu: 'União Europeia',
       ratio: '{n}× no Brasil',
       chartLabel: 'Comparação de indicadores judiciais entre Brasil e União Europeia, 2024',
-      periodNote: 'Ano de referência 2024, divulgado com os relatórios de 2025. Comparação apenas com a UE; não é um ranking mundial.',
-    },
-    cyber: {
-      title: 'Cibersegurança no Brasil',
-      lead: 'Um mapa demonstrativo e números do relatório de 2025 da Brasscom.',
-      simulationNotice: 'O mapa mostra eventos sintéticos desenhados no seu navegador, não ataques reais nem dados em tempo real.',
-      mapLabel: 'Mapa de vidro do Brasil com rastros prateados animados representando eventos cibernéticos simulados',
-      staticMapLabel: 'Mapa de vidro do Brasil com rastros prateados de exemplo representando eventos cibernéticos simulados (versão estática)',
-      pause: 'Pausar animação',
-      resume: 'Retomar animação',
-      reducedMotion: 'Versão estática: seu sistema prefere movimento reduzido.',
-      noCanvas: 'Versão estática: o navegador não conseguiu desenhar a animação.',
+      periodNote: 'Ano de referência 2024, divulgado com os relatórios de 2025 (CNJ com dados da CEPEJ). Comparação apenas com a UE; não é um ranking mundial.',
     },
   },
   footer: {

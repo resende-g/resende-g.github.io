@@ -1,0 +1,323 @@
+/*
+ * Context section, right after the hero: a glass header with the statue, then four blocks
+ * (figure → problem → where I come in → proof). Chart colors are fixed per entity in the collapsible comparison:
+ * Brazil in the blood-red accent, the EU in graphite; validated for color-vision deficiency on the light surface
+ * (they also differ in lightness).
+ */
+.context {
+  --series-brazil: #8f0f1c;
+  --series-eu: #7a7e86;
+  min-width: 0;
+}
+
+/* On glass like the panels (no text sits on the bare photograph). */
+.context__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+  padding: clamp(1.1rem, 2vw, 1.6rem);
+}
+
+@media (min-width: 640px) {
+  .context__header {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+/* Same scale as .panel__title. */
+.context__title {
+  font-size: clamp(1.3rem, 0.8vw + 1.05rem, 1.6rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.context__lead {
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  max-width: 62ch;
+}
+
+.context__statue {
+  display: flex;
+  justify-content: center;
+}
+
+.statue {
+  width: 7.5rem;
+  height: auto;
+  filter: drop-shadow(0 14px 20px rgba(30, 32, 36, 0.22));
+}
+
+@media (max-width: 639.98px) {
+  .context__statue {
+    display: none;
+  }
+}
+
+.context__grid {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 960px) {
+  .context__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+/* One block: a column, so the sources sit at the bottom and paired cards share the same height. */
+.ctx-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: clamp(1.1rem, 2vw, 1.6rem);
+  min-width: 0;
+}
+
+.ctx-block > * {
+  max-width: 100%;
+}
+
+.ctx-block__figure-row {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.ctx-block__figure-row.has-figure {
+  grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 18%, 7rem);
+  align-items: center;
+}
+
+/* The figure: large, tabular digits in the accent color (red stays in typography). */
+.ctx-block__value {
+  font-size: clamp(2.1rem, 2.4vw + 1.4rem, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.ctx-block__value-note {
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  max-width: 60ch;
+}
+
+.ctx-block__problem {
+  color: var(--text);
+  font-size: 0.98rem;
+  font-weight: 550;
+  max-width: 62ch;
+}
+
+.ctx-block__role {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface);
+}
+
+.ctx-block__role-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ctx-block__role p {
+  margin-top: var(--space-1);
+  color: var(--text-muted);
+  font-size: 0.93rem;
+}
+
+.ctx-block__evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ctx-block__note {
+  color: var(--text-subtle);
+  font-size: 0.8125rem;
+  max-width: 60ch;
+}
+
+.ctx-block .sources {
+  width: 100%;
+  margin-top: auto;
+}
+
+.brmap {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Collapsible international comparison inside the first block */
+.ctx-detail {
+  width: 100%;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--divider);
+}
+
+.ctx-detail__summary {
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ctx-detail[open] > .ctx-detail__summary {
+  margin-bottom: var(--space-3);
+}
+
+.ctx-detail .sources {
+  margin-top: var(--space-3);
+}
+
+.justice__chart .ctx-block__note {
+  margin-top: var(--space-3);
+}
+
+/* Comparison bars */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.legend__swatch {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 3px;
+}
+
+.legend__swatch--brazil { background: var(--series-brazil); }
+.legend__swatch--eu { background: var(--series-eu); }
+
+.cmp + .cmp {
+  margin-top: var(--space-4);
+}
+
+.cmp__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.cmp__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.cmp__unit {
+  font-size: 0.78rem;
+  color: var(--text-subtle);
+}
+
+.cmp__ratio {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--chip-bg);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.8125rem;
+}
+
+.bar + .bar {
+  margin-top: 0.35rem;
+}
+
+.bar__name {
+  color: var(--text-muted);
+}
+
+.bar__track {
+  display: block;
+  height: 0.8rem;
+  border-radius: 0 4px 4px 0;
+  overflow: hidden;
+  box-shadow: inset 1px 0 0 var(--divider);
+}
+
+.bar__fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 0 4px 4px 0;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 700ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.is-visible .bar__fill {
+  transform: scaleX(var(--p, 0));
+}
+
+.bar__fill--brazil { background: var(--series-brazil); }
+.bar__fill--eu { background: var(--series-eu); }
+
+.bar__value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .bar {
+    grid-template-columns: 6.6rem minmax(0, 1fr) 4rem;
+    font-size: 0.78rem;
+  }
+
+  .bar__name { line-height: 1.2; }
+}
+
+/* Sources: one line */
+.sources {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--divider);
+  font-size: 0.8125rem;
+  color: var(--text-subtle);
+}
+
+.sources__title {
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar__fill { transition: none; }
+}
