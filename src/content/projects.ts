@@ -115,6 +115,7 @@ export const projects: Project[] = [
       'pt-BR': 'Portal full-stack do Centro Acadêmico da Faculdade de Direito da UFBA (v1.0.0): Supabase Auth com TOTP obrigatório, RBAC/RLS, fluxo editorial, armazenamento privado de documentos e logs de auditoria. Protótipo público com dados sintéticos, não homologado pela UFBA.',
     },
     icon: 'projects/carb.png',
+    iconTone: 'dark',
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'pgTAP', 'Cloudflare Workers'],
     status: 'firstRelease',
     pillars: ['securityGrc'],
