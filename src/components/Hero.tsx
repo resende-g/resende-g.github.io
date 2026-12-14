@@ -16,7 +16,7 @@ const LINK_ICONS: Record<ProfileLink['id'], (props: { className?: string }) => R
 };
 
 /**
- * Opening presentation: one large glass frame holding the identity text (name, roles, summary, actions, profiles)
+ * Opening presentation: one large glass frame holding the identity text (name, roles, pitch, credentials, actions, profiles)
  * beside the owner's photo, cut in a circle, on wide screens, under a smaller circle on narrow ones.
  */
 export function Hero() {
@@ -48,23 +48,24 @@ export function Hero() {
           ))}
         </ul>
         <p className="hero__summary">{tr(profile.summary)}</p>
+        <p className="hero__credentials">{profile.credentials.map((item) => tr(item)).join(' · ')}</p>
         <div className="hero__actions">
           {contact.email && (
             <a className="button button--primary" href={`mailto:${contact.email}`}>
               {t.hero.contactCta}
             </a>
           )}
-          <a className="button button--secondary" href="#services">
-            {t.hero.servicesCta}
-          </a>
-          <a className="button button--secondary" href="#projects">
-            {t.hero.projectsCta}
-          </a>
           {cvFile && (
             <a className="button button--secondary" href={publicPath(cvFile)} download>
               {t.hero.downloadCv}
             </a>
           )}
+          <a className="button button--secondary" href="#projects">
+            {t.hero.projectsCta}
+          </a>
+          <a className="button button--secondary" href="#services">
+            {t.hero.servicesCta}
+          </a>
         </div>
         <ul className="hero__profiles" aria-label={t.hero.profilesLabel}>
           {profile.links.map((link) => {

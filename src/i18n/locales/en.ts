@@ -4,9 +4,9 @@
  */
 export const en = {
   meta: {
-    title: 'Gabriel Almeida Resende — Data Quality & AI Evaluation | Information Security | Law & Technology',
+    title: 'Gabriel Almeida Resende — Legal Data & AI | Security & IAM | Law & Technology',
     description:
-      'Portfolio of Gabriel Almeida Resende: legal data quality, evaluation of AI systems and legal search, information security and secure web development. Open to new opportunities and project-based work.',
+      'Portfolio of Gabriel Almeida Resende: legal data quality, legal AI evaluation and information security with a focus on IAM and LGPD. Open to new opportunities and project-based work.',
   },
   nav: {
     label: 'Main navigation',
@@ -26,7 +26,8 @@ export const en = {
     servicesCta: 'Services',
     projectsCta: 'Projects',
     downloadCv: 'Download CV',
-    photoAlt: 'Photo of Gabriel Almeida Resende in a white shirt and black tie',
+    photoAlt: 'Photo of Gabriel Almeida Resende, wearing glasses, a white shirt and a black tie, in front of a brick wall',
+    proofLabel: 'Highlights',
     profilesLabel: 'Professional and academic profiles',
   },
   panels: {

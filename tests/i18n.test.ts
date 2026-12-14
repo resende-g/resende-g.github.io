@@ -6,6 +6,8 @@ import { profile } from '../src/content/profile';
 import { researchGroups } from '../src/content/research';
 import { CV_FILES } from '../src/config/site';
 import { PILLAR_IDS } from '../src/content/pillars';
+import { services } from '../src/content/services';
+import { contextBlocks } from '../src/content/impact/context';
 
 type Tree = { [key: string]: string | Tree };
 
@@ -132,6 +134,21 @@ describe('localized content', () => {
     for (const url of urls.filter(Boolean)) {
       expect(url.startsWith('https://') || url.startsWith('http://lattes.cnpq.br/')).toBe(true);
     }
+  });
+
+  it('points every Context proof link at an anchor that exists on the page', () => {
+    const anchors = new Set([
+      ...experience.map((entry) => `#exp-${entry.id}`),
+      ...services.map((service) => `#service-${service.id}`),
+      ...projects.map((project) => `#project-${project.id}`),
+    ]);
+    for (const block of contextBlocks) {
+      for (const link of block.evidence) expect(anchors.has(link.href), link.href).toBe(true);
+    }
+  });
+
+  it('groups services by pillar: one per pillar, in canonical order', () => {
+    expect(services.map((service) => service.pillar)).toEqual([...PILLAR_IDS]);
   });
 
   it('declares CV files for every locale (null allowed)', () => {

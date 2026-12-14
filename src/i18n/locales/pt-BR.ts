@@ -2,9 +2,9 @@ import type { Dictionary } from './en';
 
 export const ptBR: Dictionary = {
   meta: {
-    title: 'Gabriel Almeida Resende — Qualidade de Dados e Avaliação de IA | Segurança da Informação | Direito e Tecnologia',
+    title: 'Gabriel Almeida Resende — Dados jurídicos e IA | Segurança e IAM | Direito e Tecnologia',
     description:
-      'Portfólio de Gabriel Almeida Resende: qualidade de dados jurídicos, avaliação de sistemas de IA e busca jurídica, segurança da informação e desenvolvimento web seguro. Disponível para novas oportunidades e projetos sob demanda.',
+      'Portfólio de Gabriel Almeida Resende: qualidade de dados jurídicos, avaliação de IA jurídica e segurança da informação com foco em IAM e LGPD. Disponível para novas oportunidades e projetos sob demanda.',
   },
   nav: {
     label: 'Navegação principal',
@@ -24,7 +24,8 @@ export const ptBR: Dictionary = {
     servicesCta: 'Serviços',
     projectsCta: 'Projetos',
     downloadCv: 'Baixar currículo',
-    photoAlt: 'Foto de Gabriel Almeida Resende de camisa branca e gravata preta',
+    photoAlt: 'Foto de Gabriel Almeida Resende, de óculos, camisa branca e gravata preta, diante de uma parede de tijolos',
+    proofLabel: 'Destaques',
     profilesLabel: 'Perfis profissionais e acadêmicos',
   },
   panels: {
