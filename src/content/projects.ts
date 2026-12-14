@@ -123,8 +123,8 @@ export const projects: Project[] = [
       'pt-BR': 'Controle de acesso na prática: TOTP obrigatório, RBAC, Row Level Security deny-by-default e logs de auditoria. É a base do meu caminho em IAM, aplicada a dados de uma entidade estudantil, com o tratamento mapeado para a LGPD.',
     },
     contribution: {
-      en: 'Developed alongside the technology directorship at CARB, where I maintain the association’s IT infrastructure and website.',
-      'pt-BR': 'Desenvolvido em paralelo à diretoria de inovação tecnológica do CARB, onde mantenho a infraestrutura de TI e o site da entidade.',
+      en: 'Developed alongside the technology directorship at CARB (Dec 2024 – Nov 2026), where I maintained the association’s IT infrastructure and website.',
+      'pt-BR': 'Desenvolvido em paralelo à diretoria de inovação tecnológica do CARB (dez. 2024 – nov. 2026), onde mantive a infraestrutura de TI e o site da entidade.',
     },
     repositoryUrl: 'https://github.com/resende-g/carb',
     demoUrl: 'https://carb.portal-carb-prototipo.workers.dev',

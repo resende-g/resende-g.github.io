@@ -47,7 +47,7 @@ CV = {
   ('Idiomas','Português (nativo); Inglês (intermediário)'),
  ],
  cert=['STF Educa – Aplicação da Inteligência Artificial ao Direito','Anthropic – Claude 101','EXIN – PDPE Essentials (LGPD)','Hackers do Bem – Formação em Cibersegurança (Módulo Básico)','Fundamentos da Segurança Cibernética – Introdução ao CIS Controls'],
- acad=['Diretor de Inovação Tecnológica, Centro Acadêmico Ruy Barbosa (UFBA), desde nov. 2025; antes Vice-Diretor de Inovação Tecnológica e Marketing (dez. 2024 – out. 2025).','Integrante do GEDEP – Grupo de Estudos Direito e Economia Política (UFBA), desde 2025.','Integrante do Labid² – Laboratório de Inovação e Direitos Digitais (UFBA), jun. 2025 – fev. 2026.'],
+ acad=['Diretor de Inovação Tecnológica, Centro Acadêmico Ruy Barbosa (UFBA), nov. 2025 – nov. 2026; antes Vice-Diretor de Inovação Tecnológica e Marketing (dez. 2024 – out. 2025).','Integrante do GEDEP – Grupo de Estudos Direito e Economia Política (UFBA), desde 2025.','Integrante do Labid² – Laboratório de Inovação e Direitos Digitais (UFBA), jun. 2025 – fev. 2026.'],
 ),
 'en': dict(
  lang='en', file='Gabriel_Resende_CV_EN.pdf',
@@ -95,7 +95,7 @@ CV = {
   ('Languages','Portuguese (native); English (intermediate)'),
  ],
  cert=['STF Educa – Applying Artificial Intelligence to Law','Anthropic – Claude 101','EXIN – PDPE Essentials (LGPD)','Hackers do Bem – Cybersecurity Training (Basic Module)','Cybersecurity Fundamentals – Introduction to CIS Controls'],
- acad=['Director of Technological Innovation, Centro Acadêmico Ruy Barbosa (UFBA student association), since Nov 2025; previously Vice Director of Technological Innovation and Marketing (Dec 2024 – Oct 2025).','Member of GEDEP – Law and Political Economy Study Group (UFBA), since 2025.','Member of Labid² – Innovation and Digital Rights Lab (UFBA), Jun 2025 – Feb 2026.'],
+ acad=['Director of Technological Innovation, Centro Acadêmico Ruy Barbosa (UFBA student association), Nov 2025 – Nov 2026; previously Vice Director of Technological Innovation and Marketing (Dec 2024 – Oct 2025).','Member of GEDEP – Law and Political Economy Study Group (UFBA), since 2025.','Member of Labid² – Innovation and Digital Rights Lab (UFBA), Jun 2025 – Feb 2026.'],
 )}
 CSS = """
 @page { size: A4; margin: 14mm 15mm 14mm; }
@@ -136,4 +136,4 @@ def render(d):
     return ''.join(o)
 out=sys.argv[1]
 for k,d in CV.items():
-    open(f"{out}/{d['file'].replace('.pdf','.html')}",'w').write(render(d))
+    open(f"{out}/{d['file'].replace('.pdf','.html')}",'w',encoding='utf-8').write(render(d))
