@@ -5,7 +5,7 @@
  * (they also differ in lightness).
  */
 .context {
-  --series-brazil: #8f0f1c;
+  --series-brazil: var(--accent-text);
   --series-eu: #7a7e86;
   min-width: 0;
 }
@@ -27,9 +27,10 @@
 
 /* Same scale as .panel__title. */
 .context__title {
+  font-family: var(--font-display);
   font-size: clamp(1.3rem, 0.8vw + 1.05rem, 1.6rem);
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -98,11 +99,12 @@
 
 /* The figure: large, tabular digits in the accent color (red stays in typography). */
 .ctx-block__value {
+  font-family: var(--font-display);
   font-size: clamp(2.1rem, 2.4vw + 1.4rem, 3rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 1;
-  color: var(--accent);
+  color: var(--accent-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -116,7 +118,7 @@
 .ctx-block__problem {
   color: var(--text);
   font-size: 0.98rem;
-  font-weight: 550;
+  font-weight: 500;
   max-width: 62ch;
 }
 
@@ -129,11 +131,12 @@
 }
 
 .ctx-block__role-title {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .ctx-block__role p {
@@ -229,8 +232,9 @@
 }
 
 .cmp__label {
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
 .cmp__unit {
@@ -291,6 +295,7 @@
 .bar__fill--eu { background: var(--series-eu); }
 
 .bar__value {
+  font-family: var(--font-mono);
   text-align: right;
   font-variant-numeric: tabular-nums;
   color: var(--text);
@@ -315,7 +320,8 @@
 }
 
 .sources__title {
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-weight: 700;
 }
 
 @media (prefers-reduced-motion: reduce) {
