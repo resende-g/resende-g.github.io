@@ -494,6 +494,28 @@
   max-width: 72ch;
 }
 
+.exp__toggle {
+  cursor: pointer;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: var(--space-2) 0;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+}
+
+.exp__toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .exp__toggle {
+    display: none;
+  }
+}
+
 .exp__body > :first-child {
   margin-top: 0;
 }
@@ -630,6 +652,23 @@
   font-family: var(--font-sans);
   font-size: 0.8rem;
   border-radius: var(--radius-sm);
+}
+
+@media (max-width: 575.98px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .skills-grid .item {
+    padding: var(--space-3);
+    min-width: 0;
+  }
+
+  .skills-grid .chip {
+    font-size: 0.74rem;
+    overflow-wrap: anywhere;
+  }
 }
 
 /* Research: groups beside interests and identifiers on wide screens */
@@ -949,4 +988,32 @@
   color: var(--accent-text);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+/* Compact cards on phones: tighter padding and gaps between blocks, same content. */
+@media (max-width: 575.98px) {
+  .page {
+    gap: var(--space-4);
+  }
+
+  .panel {
+    padding: var(--space-3);
+  }
+
+  .panel__header {
+    margin-bottom: var(--space-4);
+  }
+
+  .item {
+    padding: var(--space-3);
+  }
+
+  .stack {
+    gap: var(--space-2);
+  }
+
+  .curriculum__block + .curriculum__block {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+  }
 }

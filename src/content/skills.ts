@@ -8,6 +8,20 @@ export interface SkillGroup {
 
 export const skillGroups: SkillGroup[] = [
   {
+    id: 'security',
+    title: { en: 'Information security, GRC & data protection', 'pt-BR': 'Segurança da informação, GRC e proteção de dados' },
+    items: [
+      {
+        en: 'Access control: MFA/TOTP, RBAC, Row Level Security, least privilege (applied in the CARB Portal)',
+        'pt-BR': 'Controle de acesso: MFA/TOTP, RBAC, Row Level Security, menor privilégio (aplicados no Portal CARB)',
+      },
+      { en: 'LGPD (Brazilian General Data Protection Law)', 'pt-BR': 'LGPD' },
+      { en: 'ISO/IEC 27001/27002, CIS Controls', 'pt-BR': 'ISO/IEC 27001/27002, CIS Controls' },
+      { en: 'Vulnerability management and phishing response', 'pt-BR': 'Gestão de vulnerabilidades e resposta a phishing' },
+      { en: 'Security awareness training', 'pt-BR': 'Conscientização em segurança' },
+    ],
+  },
+  {
     id: 'legal-data-quality',
     title: { en: 'Legal & data quality', 'pt-BR': 'Qualidade jurídica e de dados' },
     items: [
@@ -45,20 +59,6 @@ export const skillGroups: SkillGroup[] = [
       { en: 'Python', 'pt-BR': 'Python' },
       { en: 'TypeScript, React, Next.js, Vite', 'pt-BR': 'TypeScript, React, Next.js, Vite' },
       { en: 'PostgreSQL, Supabase', 'pt-BR': 'PostgreSQL, Supabase' },
-    ],
-  },
-  {
-    id: 'security',
-    title: { en: 'Information security, GRC & data protection', 'pt-BR': 'Segurança da informação, GRC e proteção de dados' },
-    items: [
-      {
-        en: 'Access control: MFA/TOTP, RBAC, Row Level Security, least privilege (applied in the CARB Portal)',
-        'pt-BR': 'Controle de acesso: MFA/TOTP, RBAC, Row Level Security, menor privilégio (aplicados no Portal CARB)',
-      },
-      { en: 'LGPD (Brazilian General Data Protection Law)', 'pt-BR': 'LGPD' },
-      { en: 'ISO/IEC 27001/27002, CIS Controls', 'pt-BR': 'ISO/IEC 27001/27002, CIS Controls' },
-      { en: 'Vulnerability management and phishing response', 'pt-BR': 'Gestão de vulnerabilidades e resposta a phishing' },
-      { en: 'Security awareness training', 'pt-BR': 'Conscientização em segurança' },
     ],
   },
   {

@@ -51,6 +51,7 @@ export const en = {
   },
   experience: {
     highlightsLabel: 'Highlights',
+    showDetails: 'Show details',
     present: 'Present',
   },
   projects: {

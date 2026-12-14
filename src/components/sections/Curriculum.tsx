@@ -1,8 +1,31 @@
+import { useEffect, useRef, type ReactNode } from 'react';
 import { certifications, degrees } from '../../content/education';
 import { experience } from '../../content/experience';
 import { skillGroups } from '../../content/skills';
 import { useI18n } from '../../i18n';
 import { Panel } from '../Panel';
+
+/** Entries that stay folded on small screens (the details are one tap away); always open from tablet width up. */
+const collapsibleOnMobile = new Set(['jusbrasil-intern', 'bahiana-apprentice']);
+
+function CollapsibleBody({ label, children }: { label: string; children: ReactNode }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 767.98px)');
+    const sync = () => {
+      if (ref.current) ref.current.open = !query.matches;
+    };
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
+  return (
+    <details ref={ref} className="exp__details" open>
+      <summary className="exp__toggle">{label}</summary>
+      {children}
+    </details>
+  );
+}
 
 function Experience() {
   const { t, tr } = useI18n();
@@ -21,14 +44,23 @@ function Experience() {
               <p className="meta">{tr(entry.period)}</p>
               {entry.path && <p className="exp__path">{tr(entry.path)}</p>}
             </div>
-            <div className="exp__body">
-              {entry.summary && <p className="item__text">{tr(entry.summary)}</p>}
-              <ul className="bullets" aria-label={t.experience.highlightsLabel}>
-                {entry.highlights.map((item, index) => (
-                  <li key={index}>{tr(item)}</li>
-                ))}
-              </ul>
-            </div>
+            {(() => {
+              const body = (
+                <div className="exp__body">
+                  {entry.summary && <p className="item__text">{tr(entry.summary)}</p>}
+                  <ul className="bullets" aria-label={t.experience.highlightsLabel}>
+                    {entry.highlights.map((item, index) => (
+                      <li key={index}>{tr(item)}</li>
+                    ))}
+                  </ul>
+                </div>
+              );
+              return collapsibleOnMobile.has(entry.id) ? (
+                <CollapsibleBody label={t.experience.showDetails}>{body}</CollapsibleBody>
+              ) : (
+                body
+              );
+            })()}
           </article>
         ))}
       </div>

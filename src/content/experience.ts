@@ -32,32 +32,24 @@ export const experience: ExperienceEntry[] = [
     },
     highlights: [
       {
-        en: 'Designed and documented a reproducible, auditable quality-assurance method: sampling, verification against official sources, defect categorization and standardized reporting with evidence.',
-        'pt-BR': 'Desenhei e documentei um método de garantia de qualidade reprodutível e auditável: amostragem, conferência contra fontes oficiais, categorização de defeitos e relatório padronizado com evidências.',
+        en: 'Designed the correctness QA method and audited completeness, correctness and recall against official sources, with reproducible SQL sampling, defect categorization and evidence-backed reports.',
+        'pt-BR': 'Desenhei o método de QA de corretude e auditei completude, corretude e revocação contra fontes oficiais, com amostragem reprodutível em SQL, categorização de defeitos e relatórios com evidências.',
       },
       {
-        en: 'Root-cause analysis of data defects, separating collection, indexing and source issues, and routing fixes to the responsible teams.',
-        'pt-BR': 'Análise de causa-raiz de defeitos de dados, distinguindo problemas de coleta, de indexação e de fonte, e encaminhamento das correções aos times responsáveis.',
+        en: 'Validation of automated crawlers and root-cause analysis (collection, indexing or source), escalated with evidence in Jira.',
+        'pt-BR': 'Validação de crawlers e análise de causa-raiz (coleta, indexação ou fonte), escalada com evidências no Jira.',
       },
       {
-        en: 'Automated triage of structural anomalies in legal texts to prioritize review, with documented coverage limits.',
-        'pt-BR': 'Triagem automatizada de anomalias estruturais em textos jurídicos para priorizar a revisão, com limites de cobertura documentados.',
+        en: 'Designed automated triage of structural anomalies in legal texts to prioritize review, and automated recurring QA routines with AI (Claude Code, skills, MCP connectors integrated with BigQuery, Jira and Slack).',
+        'pt-BR': 'Desenhei a triagem automatizada de anomalias estruturais em textos jurídicos para priorizar a revisão e automatizei rotinas recorrentes de QA com IA (Claude Code, skills, conectores MCP integrados a BigQuery, Jira e Slack).',
       },
       {
-        en: 'Validation of automated collection against official sources, distinguishing false positives from genuine failures and escalating with evidence.',
-        'pt-BR': 'Validação da coleta automatizada contra fontes oficiais, separando falsos positivos de falhas reais e escalando com evidências.',
+        en: 'Evaluation of AI and legal-search answers, and structuring of legal data for LLM consumption.',
+        'pt-BR': 'Avaliação de respostas de IA e de busca jurídica e estruturação de dados jurídicos para consumo por LLMs.',
       },
       {
-        en: 'Automation of recurring quality routines with AI-assisted tooling and SQL.',
-        'pt-BR': 'Automação de rotinas recorrentes de qualidade com ferramentas assistidas por IA e SQL.',
-      },
-      {
-        en: 'Evaluation of AI system responses, classifier outputs and search results in the legal domain for accuracy, adherence and quality.',
-        'pt-BR': 'Avaliação de respostas de sistemas de IA, de classificadores e de resultados de busca no domínio jurídico quanto a precisão, aderência e qualidade.',
-      },
-      {
-        en: 'Operating documentation and periodic reporting for management.',
-        'pt-BR': 'Documentação operacional e relatórios periódicos para a gestão.',
+        en: 'Documentation and weekly reports to management and leadership.',
+        'pt-BR': 'Documentação e relatórios semanais para gestão e liderança.',
       },
     ],
   },
@@ -120,8 +112,8 @@ export const experience: ExperienceEntry[] = [
         'pt-BR': 'Apoio à adequação de controles à ISO/IEC 27001 e às demandas de compliance junto ao setor jurídico.',
       },
       {
-        en: 'Administration of the OS image deployment server, monitoring of performance, storage and network, and user support for a fleet of 3,000 desktops and more than 400 notebooks.',
-        'pt-BR': 'Administração de servidor de deploy de imagens de SO, monitoramento de desempenho, armazenamento e rede, e suporte a usuários num parque de 3.000 desktops e mais de 400 notebooks.',
+        en: 'Administration of the OS image deployment server, monitoring of performance, storage and network, and user support, at an institution with a fleet of 3,000 desktops and more than 400 notebooks.',
+        'pt-BR': 'Administração de servidor de deploy de imagens de SO, monitoramento de desempenho, armazenamento e rede, e suporte a usuários, em instituição com parque de 3.000 desktops e mais de 400 notebooks.',
       },
     ],
   },
