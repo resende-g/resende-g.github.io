@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES, dictionaries, format, isLocale } from '../src/i18n';
+import { DEFAULT_LOCALE, FALLBACK_LOCALE, SUPPORTED_LOCALES, dictionaries, format, isLocale, pickLocale } from '../src/i18n';
 import { experience } from '../src/content/experience';
 import { projects } from '../src/content/projects';
 import { profile } from '../src/content/profile';
@@ -27,8 +27,35 @@ function emptyLeaves(tree: Tree, prefix = ''): string[] {
 }
 
 describe('i18n configuration', () => {
-  it('defaults to English', () => {
+  it('keeps the static HTML in English and falls back to Portuguese', () => {
     expect(DEFAULT_LOCALE).toBe('en');
+    expect(FALLBACK_LOCALE).toBe('pt-BR');
+  });
+
+  describe('pickLocale', () => {
+    it('lets a saved preference win over the browser language', () => {
+      expect(pickLocale('en', ['pt-BR'])).toBe('en');
+      expect(pickLocale('pt-BR', ['en-US'])).toBe('pt-BR');
+    });
+
+    it('ignores an invalid saved value', () => {
+      expect(pickLocale('fr', ['en-US'])).toBe('en');
+      expect(pickLocale(null, ['pt-PT'])).toBe('pt-BR');
+    });
+
+    it('maps en* to English and pt* to Portuguese, using the first matching language', () => {
+      expect(pickLocale(null, ['en-GB'])).toBe('en');
+      expect(pickLocale(null, ['EN'])).toBe('en');
+      expect(pickLocale(null, ['pt'])).toBe('pt-BR');
+      expect(pickLocale(null, ['fr-FR', 'en-US', 'pt-BR'])).toBe('en');
+    });
+
+    it('falls back to Portuguese for other or missing languages', () => {
+      expect(pickLocale(null, ['de-DE', 'ja'])).toBe('pt-BR');
+      expect(pickLocale(null, [])).toBe('pt-BR');
+      expect(pickLocale(null, undefined)).toBe('pt-BR');
+      expect(pickLocale(undefined, [''])).toBe('pt-BR');
+    });
   });
 
   it('has a dictionary for every supported locale', () => {
