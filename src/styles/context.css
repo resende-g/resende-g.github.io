@@ -1,35 +1,27 @@
 /*
- * Context section, right after the hero: a glass header with the statue, then four blocks
- * (figure → problem → where I come in → proof). Chart colors are fixed per entity in the collapsible comparison:
+ * Context section, at the end of the page: a glass panel with a strip of four figures and a "See more" details with
+ * the statue and four blocks (figure → problem → where I come in → proof). Chart colors are fixed per entity in the collapsible comparison:
  * Brazil in the blood-red accent, the EU in graphite; validated for color-vision deficiency on the light surface
  * (they also differ in lightness).
  */
 .context {
-  --series-brazil: #8f0f1c;
+  --series-brazil: var(--accent-text);
   --series-eu: #7a7e86;
   min-width: 0;
 }
 
 /* On glass like the panels (no text sits on the bare photograph). */
 .context__header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  align-items: center;
+  display: block;
   padding: clamp(1.1rem, 2vw, 1.6rem);
-}
-
-@media (min-width: 640px) {
-  .context__header {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
 }
 
 /* Same scale as .panel__title. */
 .context__title {
+  font-family: var(--font-display);
   font-size: clamp(1.3rem, 0.8vw + 1.05rem, 1.6rem);
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -38,6 +30,67 @@
   color: var(--text-muted);
   font-size: 0.98rem;
   max-width: 62ch;
+}
+
+/* The strip: four figures with what each one counts. */
+.ctx-strip {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .ctx-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .ctx-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ctx-strip__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ctx-strip__value {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 2.4vw + 1.4rem, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.ctx-strip__label {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.ctx-more {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--divider);
+}
+
+.ctx-more__summary {
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ctx-more[open] > .ctx-more__summary {
+  margin-bottom: var(--space-4);
 }
 
 .context__statue {
@@ -98,25 +151,19 @@
 
 /* The figure: large, tabular digits in the accent color (red stays in typography). */
 .ctx-block__value {
+  font-family: var(--font-display);
   font-size: clamp(2.1rem, 2.4vw + 1.4rem, 3rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 1;
-  color: var(--accent);
+  color: var(--accent-text);
   font-variant-numeric: tabular-nums;
-}
-
-.ctx-block__value-note {
-  margin-top: var(--space-2);
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  max-width: 60ch;
 }
 
 .ctx-block__problem {
   color: var(--text);
   font-size: 0.98rem;
-  font-weight: 550;
+  font-weight: 500;
   max-width: 62ch;
 }
 
@@ -129,11 +176,12 @@
 }
 
 .ctx-block__role-title {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .ctx-block__role p {
@@ -229,8 +277,9 @@
 }
 
 .cmp__label {
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
 .cmp__unit {
@@ -291,6 +340,7 @@
 .bar__fill--eu { background: var(--series-eu); }
 
 .bar__value {
+  font-family: var(--font-mono);
   text-align: right;
   font-variant-numeric: tabular-nums;
   color: var(--text);
@@ -315,7 +365,8 @@
 }
 
 .sources__title {
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-weight: 700;
 }
 
 @media (prefers-reduced-motion: reduce) {

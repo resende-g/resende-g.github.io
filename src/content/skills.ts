@@ -49,11 +49,11 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: 'security',
-    title: { en: 'Information security, IAM & data protection', 'pt-BR': 'Segurança da informação, IAM e proteção de dados' },
+    title: { en: 'Information security, GRC & data protection', 'pt-BR': 'Segurança da informação, GRC e proteção de dados' },
     items: [
       {
-        en: 'IAM and access control: MFA/TOTP, RBAC, Row Level Security, least privilege (applied in the CARB Portal)',
-        'pt-BR': 'IAM e controle de acesso: MFA/TOTP, RBAC, Row Level Security, menor privilégio (aplicados no Portal CARB)',
+        en: 'Access control: MFA/TOTP, RBAC, Row Level Security, least privilege (applied in the CARB Portal)',
+        'pt-BR': 'Controle de acesso: MFA/TOTP, RBAC, Row Level Security, menor privilégio (aplicados no Portal CARB)',
       },
       { en: 'LGPD (Brazilian General Data Protection Law)', 'pt-BR': 'LGPD' },
       { en: 'ISO/IEC 27001/27002, CIS Controls', 'pt-BR': 'ISO/IEC 27001/27002, CIS Controls' },

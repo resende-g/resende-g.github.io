@@ -40,6 +40,7 @@ export function Research() {
                 <br />
                 <span className="meta">{tr(group.period)}</span>
                 <p className="research__text">{tr(group.description)}</p>
+                {group.framework && <p className="research__text">{tr(group.framework)}</p>}
               </li>
             ))}
           </ul>

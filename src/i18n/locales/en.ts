@@ -4,9 +4,9 @@
  */
 export const en = {
   meta: {
-    title: 'Gabriel Almeida Resende — Legal Data & AI | Security & IAM | Law & Technology',
+    title: 'Gabriel Almeida Resende — Legal Data & AI | Security, GRC & Privacy | Law & Technology',
     description:
-      'Portfolio of Gabriel Almeida Resende: legal data quality, legal AI evaluation and information security with a focus on IAM and LGPD. Open to new opportunities and project-based work.',
+      'Portfolio of Gabriel Almeida Resende: information security with a focus on compliance, GRC and privacy (LGPD), at the intersection of law and technology, with legal data quality and legal AI evaluation as differentiators. Open to new opportunities and project-based work.',
   },
   nav: {
     label: 'Main navigation',
@@ -31,7 +31,7 @@ export const en = {
     profilesLabel: 'Professional and academic profiles',
   },
   panels: {
-    services: { title: 'Services', lead: 'What I can do for your team or project, based on the experience and projects shown on this page.' },
+    services: { title: 'Services', lead: 'Evidence, traceability and control run through the three pillars. This is what I can do for your team or project, based on the experience and projects shown on this page.' },
     projects: { title: 'Projects', lead: 'A case study from my professional work, then public repositories. Descriptions follow each project’s README; status reflects what is documented there.' },
     curriculum: { title: 'Curriculum', lead: 'Professional experience, academic background, and skills.' },
     research: { title: 'Research', lead: 'Academic activities, research interests, and identifiers.' },
@@ -60,7 +60,7 @@ export const en = {
     status: 'Status',
     role: 'Contribution',
     architecture: 'Architecture',
-    architectureToggle: 'Architecture ({n} modules)',
+    plannedModulesToggle: 'Planned modules ({n})',
     pillars: 'Pillars',
     connection: 'Connection with my work',
     caseStudy: {
@@ -96,12 +96,13 @@ export const en = {
   pillars: {
     legalData: 'Legal data',
     aiEvaluation: 'AI evaluation',
-    securityIam: 'Security & IAM',
+    securityGrc: 'Security, GRC & Privacy',
   },
   context: {
     title: 'Context: Brazilian justice runs on data',
     lead: 'Four public figures show where court data, and the AI that reads it, can fail, and where my work comes in.',
     statueAlt: 'Stylized illustration of the statue “A Justiça” by Alfredo Ceschiatti, in front of the Supreme Federal Court in Brasília: a seated, blindfolded figure with a sword across her lap.',
+    seeMore: 'See more',
     myRole: 'Where I come in',
     evidence: 'Proof on this page',
     sources: 'Sources',

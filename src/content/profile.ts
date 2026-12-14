@@ -26,12 +26,12 @@ export const profile: Profile = {
   name: 'Gabriel Almeida Resende',
   tagline: [
     { en: 'Legal data & AI', 'pt-BR': 'Dados jurídicos e IA' },
-    { en: 'Security & IAM', 'pt-BR': 'Segurança e IAM' },
+    { en: 'Security, GRC & Privacy', 'pt-BR': 'Segurança, GRC e Privacidade' },
     { en: 'Law & Technology', 'pt-BR': 'Direito e Tecnologia' },
   ],
   summary: {
-    en: 'Brazilian justice has become a data system. I make sure that data, and the AI that reads it, is correct, complete and protected.',
-    'pt-BR': 'A Justiça brasileira virou um sistema de dados. Eu garanto que esses dados, e as IAs que os leem, estejam corretos, completos e protegidos.',
+    en: 'Brazilian justice has become a data system. I audit legal data and systems against official sources and security controls, with evidence and traceability.',
+    'pt-BR': 'A Justiça brasileira virou um sistema de dados. Audito dados e sistemas jurídicos contra fontes oficiais e controles de segurança, com evidência e rastreabilidade.',
   },
   credentials: [
     { en: 'Legal Quality Analyst (Jusbrasil, 2026)', 'pt-BR': 'Analista de Qualidade Jurídica (Jusbrasil, 2026)' },
@@ -43,7 +43,10 @@ export const profile: Profile = {
       en: 'Legislation, case law and legal treatises audited against official sources',
       'pt-BR': 'Legislação, jurisprudência e doutrina auditadas contra fontes oficiais',
     },
-    { en: '5 years in IT and information security', 'pt-BR': '5 anos em TI e segurança da informação' },
+    {
+      en: 'Defender, Intune and Cloudflare WAF at a large healthcare institution',
+      'pt-BR': 'Defender, Intune e Cloudflare WAF em instituição de saúde de grande porte',
+    },
     { en: 'Portal with mandatory TOTP, RBAC and RLS', 'pt-BR': 'Portal com TOTP obrigatório, RBAC e RLS' },
     { en: 'LGPD and platforms research (GEDEP/UFBA)', 'pt-BR': 'Pesquisa em LGPD e plataformas (GEDEP/UFBA)' },
   ],

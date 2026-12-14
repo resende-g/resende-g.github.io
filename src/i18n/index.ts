@@ -8,7 +8,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
 };
 
 export type { Dictionary };
-export { SUPPORTED_LOCALES, DEFAULT_LOCALE, LOCALE_LABELS, isLocale } from './locales';
+export { SUPPORTED_LOCALES, DEFAULT_LOCALE, FALLBACK_LOCALE, LOCALE_LABELS, isLocale, pickLocale } from './locales';
 export type { Locale, Localized } from './locales';
 export { LanguageProvider, useI18n } from './LanguageProvider';
 

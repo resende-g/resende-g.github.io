@@ -185,7 +185,7 @@ export const contextBlocks: ContextBlock[] = [
   },
   {
     id: 'court-security',
-    pillar: 'securityIam',
+    pillar: 'securityGrc',
     value: { en: '60 bn', 'pt-BR': '60 bi' },
     valueNote: {
       en: 'attack attempts against Brazil in 2023 (Brasscom, 2025 cybersecurity report).',

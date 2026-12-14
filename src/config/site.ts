@@ -9,8 +9,8 @@ import type { Locale } from '../i18n/locales';
 export const PANEL_IDS = ['curriculum', 'projects', 'services', 'research'] as const;
 export type PanelId = (typeof PANEL_IDS)[number];
 
-/** Header navigation order, following the page: the Context section (right after the hero), then the panels. */
-export const NAV_IDS = ['context', 'curriculum', 'projects', 'services', 'research'] as const;
+/** Header navigation order, following the page: the panels, then the Context section at the end. */
+export const NAV_IDS = ['curriculum', 'projects', 'services', 'research', 'context'] as const;
 export type NavId = (typeof NAV_IDS)[number];
 
 /**

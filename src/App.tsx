@@ -20,11 +20,11 @@ export function App() {
       <main id="main" className="container page">
         <Hero />
         <ProofStrip />
-        <ContextSection />
         <Curriculum />
         <Projects />
         <Services />
         <Research />
+        <ContextSection />
       </main>
       <Footer />
     </>

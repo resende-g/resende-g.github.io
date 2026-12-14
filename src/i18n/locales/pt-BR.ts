@@ -2,9 +2,9 @@ import type { Dictionary } from './en';
 
 export const ptBR: Dictionary = {
   meta: {
-    title: 'Gabriel Almeida Resende — Dados jurídicos e IA | Segurança e IAM | Direito e Tecnologia',
+    title: 'Gabriel Almeida Resende — Dados jurídicos e IA | Segurança, GRC e Privacidade | Direito e Tecnologia',
     description:
-      'Portfólio de Gabriel Almeida Resende: qualidade de dados jurídicos, avaliação de IA jurídica e segurança da informação com foco em IAM e LGPD. Disponível para novas oportunidades e projetos sob demanda.',
+      'Portfólio de Gabriel Almeida Resende: segurança da informação com foco em compliance, GRC e privacidade (LGPD), na interseção entre Direito e tecnologia, com qualidade de dados jurídicos e avaliação de IA jurídica como diferencial. Disponível para novas oportunidades e projetos sob demanda.',
   },
   nav: {
     label: 'Navegação principal',
@@ -29,7 +29,7 @@ export const ptBR: Dictionary = {
     profilesLabel: 'Perfis profissionais e acadêmicos',
   },
   panels: {
-    services: { title: 'Serviços', lead: 'O que posso fazer pela sua equipe ou projeto, com base na experiência e nos projetos apresentados nesta página.' },
+    services: { title: 'Serviços', lead: 'Evidência, rastreabilidade e controle ligam os três pilares. Isto é o que posso fazer pela sua equipe ou projeto, com base na experiência e nos projetos apresentados nesta página.' },
     projects: { title: 'Projetos', lead: 'Um estudo de caso da minha atuação profissional e, depois, repositórios públicos. As descrições seguem o README de cada projeto; a situação reflete o que está documentado ali.' },
     curriculum: { title: 'Currículo', lead: 'Experiência profissional, formação acadêmica e competências.' },
     research: { title: 'Pesquisa', lead: 'Atividades acadêmicas, interesses de pesquisa e identificadores.' },
@@ -58,7 +58,7 @@ export const ptBR: Dictionary = {
     status: 'Situação',
     role: 'Contribuição',
     architecture: 'Arquitetura',
-    architectureToggle: 'Arquitetura ({n} módulos)',
+    plannedModulesToggle: 'Módulos em planejamento ({n})',
     pillars: 'Pilares',
     connection: 'Conexão com minha atuação',
     caseStudy: {
@@ -94,12 +94,13 @@ export const ptBR: Dictionary = {
   pillars: {
     legalData: 'Dados jurídicos',
     aiEvaluation: 'Avaliação de IA',
-    securityIam: 'Segurança e IAM',
+    securityGrc: 'Segurança, GRC e Privacidade',
   },
   context: {
     title: 'Contexto: a Justiça brasileira é um sistema de dados',
     lead: 'Quatro números públicos mostram onde os dados da Justiça, e as IAs que os leem, podem falhar, e onde o meu trabalho entra.',
     statueAlt: 'Ilustração estilizada da estátua “A Justiça”, de Alfredo Ceschiatti, em frente ao Supremo Tribunal Federal, em Brasília: figura sentada, com os olhos vendados e uma espada sobre o colo.',
+    seeMore: 'Ver mais',
     myRole: 'Onde eu entro',
     evidence: 'Prova nesta página',
     sources: 'Fontes',

@@ -96,7 +96,7 @@ export const projects: Project[] = [
     },
     technologies: ['Google Gemini API', 'Next.js', 'TypeScript', 'Supabase', 'Lovable'],
     status: 'prototype',
-    pillars: ['aiEvaluation', 'securityIam'],
+    pillars: ['aiEvaluation', 'securityGrc'],
     contribution: {
       en: 'Team project. I designed the project’s architecture and presented the pitch to the TJBA judges.',
       'pt-BR': 'Projeto em equipe. Formulei a arquitetura do projeto e apresentei o pitch aos jurados do TJBA.',
@@ -115,12 +115,13 @@ export const projects: Project[] = [
       'pt-BR': 'Portal full-stack do Centro Acadêmico da Faculdade de Direito da UFBA (v1.0.0): Supabase Auth com TOTP obrigatório, RBAC/RLS, fluxo editorial, armazenamento privado de documentos e logs de auditoria. Protótipo público com dados sintéticos, não homologado pela UFBA.',
     },
     icon: 'projects/carb.png',
+    iconTone: 'dark',
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'pgTAP', 'Cloudflare Workers'],
     status: 'firstRelease',
-    pillars: ['securityIam'],
+    pillars: ['securityGrc'],
     connection: {
-      en: 'Access control in practice: mandatory TOTP, RBAC, deny-by-default Row Level Security and audit logs. It is the base of my path into IAM, applied to a student association’s data, with its processing mapped to the LGPD.',
-      'pt-BR': 'Controle de acesso na prática: TOTP obrigatório, RBAC, Row Level Security deny-by-default e logs de auditoria. É a base do meu caminho em IAM, aplicada a dados de uma entidade estudantil, com o tratamento mapeado para a LGPD.',
+      en: 'Access control in practice: mandatory TOTP, RBAC, deny-by-default Row Level Security and audit logs for traceability. Applied to a student association’s data, with its processing mapped to the LGPD.',
+      'pt-BR': 'Controle de acesso na prática: TOTP obrigatório, RBAC, Row Level Security deny-by-default e logs de auditoria para rastreabilidade. Aplicado a dados de uma entidade estudantil, com o tratamento mapeado para a LGPD.',
     },
     contribution: {
       en: 'Developed alongside the technology directorship at CARB (Dec 2024 – Nov 2026), where I maintained the association’s IT infrastructure and website.',
@@ -128,6 +129,43 @@ export const projects: Project[] = [
     },
     repositoryUrl: 'https://github.com/resende-g/carb',
     demoUrl: 'https://carb.portal-carb-prototipo.workers.dev',
+  },
+  {
+    id: 'prometeu',
+    name: 'Prometeu',
+    description: {
+      en: 'Local converter from text-based PDF to reflowable EPUB 3, with no account, remote service or telemetry. Since version 0.2 it also ingests PDF, EPUB and DOCX as Markdown notes in an Obsidian vault, with provenance (hash, origin and per-paragraph anchors); a hand-edited note is never overwritten, and --force keeps a backup first. In version 0.2.1 the test suite runs in CI on Linux, macOS and Windows; a desktop app is in alpha.',
+      'pt-BR': 'Conversor local de PDF textual para EPUB 3 reflowable, sem conta, serviço remoto ou telemetria. Desde a versão 0.2, também ingere PDF, EPUB e DOCX como notas Markdown num vault do Obsidian, com proveniência (hash, origem e âncoras por parágrafo); nota editada à mão não é sobrescrita, e o --force guarda backup antes. Na versão 0.2.1, a suíte de testes roda na CI em Linux, macOS e Windows; o aplicativo desktop está em alpha.',
+    },
+    icon: 'projects/prometeu.png',
+    iconTone: 'dark',
+    technologies: ['Python', 'EPUB 3', 'Markdown', 'Obsidian', 'pytest', 'Ruff', 'mypy', 'EPUBCheck'],
+    status: 'mvp',
+    pillars: ['legalData'],
+    connection: {
+      en: 'The same problem I handled in QA of legal treatises: turning PDF into structured text without losing notes, tables and hierarchy. Conversion to Markdown already works; the next step, with an approved design, is a graph extracted by rules, with no language model, that external AIs query through MCP. The AI stays outside.',
+      'pt-BR': 'Mesmo problema que tratei no QA de doutrina: transformar PDF em texto estruturado sem perder notas, tabelas e hierarquia. A conversão para Markdown já funciona; o próximo passo, com design aprovado, é um grafo extraído por regras, sem modelo de linguagem, que IAs externas consultam via MCP. A IA fica do lado de fora.',
+    },
+    repositoryUrl: 'https://github.com/resende-g/prometeu',
+  },
+  {
+    id: 'gedep',
+    name: 'GEDEP — Grupo de Estudos em Direito e Economia Política',
+    description: {
+      en: 'Public website of a UFBA School of Law study group on law and political economy: principles, meeting calendar (linked to Google Calendar), records and academic production.',
+      'pt-BR': 'Site público de grupo de estudos da Faculdade de Direito da UFBA sobre Direito e Economia Política: carta de princípios, agenda de encontros (integrada ao Google Agenda), registros e produção acadêmica.',
+    },
+    icon: 'projects/gedep.png',
+    iconTone: 'dark',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages', 'Google Calendar'],
+    status: 'firstRelease',
+    pillars: [],
+    connection: {
+      en: 'Website of the study group where I research data protection, the LGPD and the political economy of digital platforms.',
+      'pt-BR': 'Site do grupo de estudos em que pesquiso proteção de dados, LGPD e economia política das plataformas digitais.',
+    },
+    repositoryUrl: 'https://github.com/gedep-marx/gedep-marx.github.io',
+    demoUrl: 'https://gedep-marx.github.io/',
   },
   {
     id: 'd-bmo',
@@ -139,10 +177,10 @@ export const projects: Project[] = [
     icon: 'projects/d-bmo.jpg',
     technologies: ['ESP32-S3', 'C++17', 'PlatformIO', 'Ollama', 'RAG', 'QLoRA', 'Hermes (experimental)'],
     status: 'experimental',
-    pillars: ['aiEvaluation', 'securityIam'],
+    pillars: ['aiEvaluation', 'securityGrc'],
     connection: {
-      en: 'AI governance applied: personal memory with provenance and deletion, scoped permissions with human approval for sensitive actions, and reproducible model evaluation.',
-      'pt-BR': 'Governança de IA aplicada: memória pessoal com proveniência e exclusão, permissões com escopo e aprovação humana para ações sensíveis, e avaliação reproduzível de modelos.',
+      en: 'AI governance applied, with traceability and control: personal memory with provenance and deletion, scoped permissions with human approval for sensitive actions, and reproducible model evaluation.',
+      'pt-BR': 'Governança de IA aplicada, com rastreabilidade e controle: memória pessoal com proveniência e exclusão, permissões com escopo e aprovação humana para ações sensíveis, e avaliação reproduzível de modelos.',
     },
     modules: [
       {
@@ -208,42 +246,5 @@ export const projects: Project[] = [
       },
     ],
     repositoryUrl: 'https://github.com/resende-g/d-BMO',
-  },
-  {
-    id: 'prometeu',
-    name: 'Prometeu',
-    description: {
-      en: 'Local converter from text-based PDF to reflowable EPUB 3, with no account, remote service or telemetry. Since version 0.2 it also ingests PDF, EPUB and DOCX as Markdown notes in an Obsidian vault, with provenance (hash, origin and per-paragraph anchors); a hand-edited note is never overwritten, and --force keeps a backup first. In version 0.2.1 the test suite runs in CI on Linux, macOS and Windows; a desktop app is in alpha.',
-      'pt-BR': 'Conversor local de PDF textual para EPUB 3 reflowable, sem conta, serviço remoto ou telemetria. Desde a versão 0.2, também ingere PDF, EPUB e DOCX como notas Markdown num vault do Obsidian, com proveniência (hash, origem e âncoras por parágrafo); nota editada à mão não é sobrescrita, e o --force guarda backup antes. Na versão 0.2.1, a suíte de testes roda na CI em Linux, macOS e Windows; o aplicativo desktop está em alpha.',
-    },
-    icon: 'projects/prometeu.png',
-    iconTone: 'dark',
-    technologies: ['Python', 'EPUB 3', 'Markdown', 'Obsidian', 'pytest', 'Ruff', 'mypy', 'EPUBCheck'],
-    status: 'mvp',
-    pillars: ['legalData'],
-    connection: {
-      en: 'The same problem I handled in QA of legal treatises: turning PDF into structured text without losing notes, tables and hierarchy. Conversion to Markdown already works; the next step, with an approved design, is a graph extracted by rules, with no language model, that external AIs query through MCP. The AI stays outside.',
-      'pt-BR': 'Mesmo problema que tratei no QA de doutrina: transformar PDF em texto estruturado sem perder notas, tabelas e hierarquia. A conversão para Markdown já funciona; o próximo passo, com design aprovado, é um grafo extraído por regras, sem modelo de linguagem, que IAs externas consultam via MCP. A IA fica do lado de fora.',
-    },
-    repositoryUrl: 'https://github.com/resende-g/prometeu',
-  },
-  {
-    id: 'gedep',
-    name: 'GEDEP — Grupo de Estudos em Direito e Economia Política',
-    description: {
-      en: 'Public website of a UFBA School of Law study group on law and political economy: principles, meeting calendar (linked to Google Calendar), records and academic production.',
-      'pt-BR': 'Site público de grupo de estudos da Faculdade de Direito da UFBA sobre Direito e Economia Política: carta de princípios, agenda de encontros (integrada ao Google Agenda), registros e produção acadêmica.',
-    },
-    icon: 'projects/gedep.png',
-    iconTone: 'dark',
-    technologies: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages', 'Google Calendar'],
-    status: 'firstRelease',
-    pillars: [],
-    connection: {
-      en: 'Website of the study group where I research data protection, the LGPD and the political economy of digital platforms.',
-      'pt-BR': 'Site do grupo de estudos em que pesquiso proteção de dados, LGPD e economia política das plataformas digitais.',
-    },
-    repositoryUrl: 'https://github.com/gedep-marx/gedep-marx.github.io',
-    demoUrl: 'https://gedep-marx.github.io/',
   },
 ];

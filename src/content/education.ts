@@ -55,8 +55,8 @@ export const certifications: Certification[] = [
   { id: 'claude-101', title: { en: 'Claude 101', 'pt-BR': 'Claude 101' }, issuer: 'Anthropic' },
   {
     id: 'exin-pdpe',
-    title: { en: 'PDPE Essentials – Brazilian General Data Protection Law (LGPD)', 'pt-BR': 'PDPE Essentials – Lei Geral de Proteção de Dados (LGPD)' },
-    issuer: 'EXIN',
+    title: { en: 'EXIN PDPE Essentials: LGPD (preparatory course)', 'pt-BR': 'EXIN PDPE Essentials: LGPD (curso preparatório)' },
+    issuer: 'Udemy',
   },
   {
     id: 'hackers-do-bem',
@@ -66,6 +66,6 @@ export const certifications: Certification[] = [
   {
     id: 'cis-controls',
     title: { en: 'Cybersecurity Fundamentals – Introduction to CIS Controls', 'pt-BR': 'Fundamentos da Segurança Cibernética – Introdução ao CIS Controls' },
-    issuer: 'CIS',
+    issuer: 'Enap',
   },
 ];
