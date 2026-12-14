@@ -66,7 +66,7 @@ describe('localized content', () => {
   const samples = [
     ...profile.tagline,
     profile.summary,
-    ...experience.flatMap((entry) => [entry.role, entry.period, ...entry.highlights]),
+    ...experience.flatMap((entry) => [entry.role, entry.period, ...entry.highlights, ...(entry.path ? [entry.path] : [])]),
     ...projects.flatMap((project) => [
       ...(typeof project.name === 'string' ? [] : [project.name]),
       project.description,

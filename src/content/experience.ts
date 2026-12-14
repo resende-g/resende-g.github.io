@@ -9,6 +9,8 @@ export interface ExperienceEntry {
   /** Display string, e.g. "Jul 2026 – Present". Kept as text to avoid locale-specific date logic. */
   period: Localized;
   summary?: Localized;
+  /** Career path across positions at the same organization, shown right under the role (e.g. promotion after an internship). */
+  path?: Localized;
   highlights: Localized[];
 }
 
@@ -23,6 +25,7 @@ export const experience: ExperienceEntry[] = [
     organization: 'Jusbrasil',
     location: { en: 'Salvador, Brazil', 'pt-BR': 'Salvador, BA' },
     period: { en: 'Jul 2026 – Dec 2026', 'pt-BR': 'jul. 2026 – dez. 2026' },
+    path: { en: 'Promoted after the internship (Nov 2025 – Jun 2026)', 'pt-BR': 'Efetivado após o estágio (nov. 2025 – jun. 2026)' },
     summary: {
       en: 'Quality assurance of legal content datasets: completeness, correctness and recall, validation of automated collection, and evaluation of AI and search outputs in the legal domain. A bridge between the legal and data teams: I turned legal criteria into reproducible checks.',
       'pt-BR': 'Garantia de qualidade de acervos de conteúdo jurídico: completude, corretude e revocação, validação da coleta automatizada e avaliação de saídas de IA e de busca no domínio jurídico. Ponte entre o time jurídico e o de dados: traduzi critérios jurídicos em verificações reproduzíveis.',
@@ -64,6 +67,10 @@ export const experience: ExperienceEntry[] = [
     organization: 'Jusbrasil',
     location: { en: 'Salvador, Brazil', 'pt-BR': 'Salvador, BA' },
     period: { en: 'Nov 2025 – Jun 2026', 'pt-BR': 'nov. 2025 – jun. 2026' },
+    path: {
+      en: 'Followed by promotion to Legal Quality Analyst I (Jul 2026 – Dec 2026)',
+      'pt-BR': 'Seguido de efetivação como Analista de Qualidade Jurídica I (jul. 2026 – dez. 2026)',
+    },
     highlights: [
       {
         en: 'Structural validation of converted legal publications (notes, tables, section hierarchy, metadata) before ingestion, reporting systematic defects with evidence.',

@@ -79,9 +79,10 @@
   padding: 0 0.875rem;
   border-radius: var(--radius-pill);
   color: var(--text);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
   transition:
@@ -105,6 +106,7 @@
 }
 
 .lang-switch__option {
+  font-family: var(--font-mono);
   min-width: 2.375rem;
   min-height: 1.625rem;
   padding: 0 var(--space-2);
@@ -209,9 +211,10 @@
 
 /* Section titles share one scale (impact.css uses the same for its title). */
 .panel__title {
+  font-family: var(--font-display);
   font-size: clamp(1.3rem, 0.8vw + 1.05rem, 1.6rem);
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 .panel__lead {
@@ -291,9 +294,10 @@
 }
 
 .hero__name {
+  font-family: var(--font-display);
   font-size: clamp(2rem, 3vw + 1.25rem, 4rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 1.02;
   text-wrap: balance;
 }
@@ -304,7 +308,7 @@
   flex-wrap: wrap;
   margin-top: calc(-1 * var(--space-2));
   font-size: clamp(1.0625rem, 0.4vw + 0.95rem, 1.25rem);
-  font-weight: 550;
+  font-weight: 500;
   line-height: 1.45;
   color: var(--text);
 }
@@ -355,7 +359,7 @@
   margin-top: calc(-1 * var(--space-2));
   color: var(--text);
   font-size: 0.93rem;
-  font-weight: 550;
+  font-weight: 500;
 }
 
 /* Proof strip right below the hero: short items in a row, wrapping on narrow screens. */
@@ -372,7 +376,7 @@
   padding-left: 1rem;
   color: var(--text);
   font-size: 0.9rem;
-  font-weight: 550;
+  font-weight: 500;
 }
 
 .proof__item::before {
@@ -450,8 +454,9 @@
 }
 
 .item__label {
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
   color: var(--text);
   margin-bottom: var(--space-2);
 }
@@ -464,6 +469,7 @@
 }
 
 .meta {
+  font-family: var(--font-mono);
   color: var(--text-subtle);
   font-size: 0.85rem;
 }
@@ -476,6 +482,12 @@
 
 .exp__meta p + p {
   margin-top: 0.15rem;
+}
+
+.exp__path {
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .exp__body {
@@ -552,9 +564,10 @@
 }
 
 .subheading {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-subtle);
   margin-bottom: var(--space-3);
@@ -700,7 +713,7 @@
 .project-architecture__head strong {
   color: var(--text);
   font-size: 0.9rem;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .project-architecture__module > p {
@@ -747,7 +760,7 @@
 
 .service__title {
   font-size: 1.05rem;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--text);
 }
 
@@ -775,7 +788,7 @@
 
 .services-cta__title {
   font-size: 1.15rem;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .services-cta__text {
@@ -793,8 +806,9 @@
   border: 1px solid var(--divider);
   border-radius: 999px;
   background: var(--surface);
-  font-size: 0.85rem;
-  font-weight: 550;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 400;
   color: var(--text);
 }
 
@@ -831,10 +845,11 @@
   padding: 0.1rem 0.65rem;
   border: 1px solid var(--accent);
   border-radius: var(--radius-pill);
-  color: var(--accent);
-  font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.06em;
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -859,11 +874,12 @@
 }
 
 .project-connection__title {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .project-connection p {
@@ -916,7 +932,8 @@
 
 .case-study__steps li::before {
   content: counter(step);
-  color: var(--accent);
+  font-family: var(--font-mono);
+  color: var(--accent-text);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }

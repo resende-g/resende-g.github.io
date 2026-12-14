@@ -19,6 +19,7 @@ function Experience() {
                 {entry.unit ? ` · ${tr(entry.unit)}` : ''} · {tr(entry.location)}
               </p>
               <p className="meta">{tr(entry.period)}</p>
+              {entry.path && <p className="exp__path">{tr(entry.path)}</p>}
             </div>
             <div className="exp__body">
               {entry.summary && <p className="item__text">{tr(entry.summary)}</p>}
