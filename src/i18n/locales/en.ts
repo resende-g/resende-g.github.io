@@ -4,9 +4,9 @@
  */
 export const en = {
   meta: {
-    title: 'Gabriel Almeida Resende — Data Quality & AI Evaluation | Information Security | Law & Technology',
+    title: 'Gabriel Almeida Resende — Legal Data & AI | Security & IAM | Law & Technology',
     description:
-      'Portfolio of Gabriel Almeida Resende: legal data quality, evaluation of AI systems and legal search, information security and secure web development. Open to new opportunities and project-based work.',
+      'Portfolio of Gabriel Almeida Resende: legal data quality, legal AI evaluation and information security with a focus on IAM and LGPD. Open to new opportunities and project-based work.',
   },
   nav: {
     label: 'Main navigation',
@@ -15,7 +15,7 @@ export const en = {
     curriculum: 'Curriculum',
     projects: 'Projects',
     research: 'Research',
-    impact: 'Data',
+    context: 'Context',
     skipToContent: 'Skip to content',
   },
   language: {
@@ -26,12 +26,13 @@ export const en = {
     servicesCta: 'Services',
     projectsCta: 'Projects',
     downloadCv: 'Download CV',
-    photoAlt: 'Photo of Gabriel Almeida Resende in a white shirt and black tie',
+    photoAlt: 'Photo of Gabriel Almeida Resende, wearing glasses, a white shirt and a black tie, in front of a brick wall',
+    proofLabel: 'Highlights',
     profilesLabel: 'Professional and academic profiles',
   },
   panels: {
     services: { title: 'Services', lead: 'What I can do for your team or project, based on the experience and projects shown on this page.' },
-    projects: { title: 'Projects', lead: 'Public repositories. Descriptions follow each project’s README; status reflects what is documented there.' },
+    projects: { title: 'Projects', lead: 'A case study from my professional work, then public repositories. Descriptions follow each project’s README; status reflects what is documented there.' },
     curriculum: { title: 'Curriculum', lead: 'Professional experience, academic background, and skills.' },
     research: { title: 'Research', lead: 'Academic activities, research interests, and identifiers.' },
   },
@@ -60,12 +61,20 @@ export const en = {
     role: 'Contribution',
     architecture: 'Architecture',
     architectureToggle: 'Architecture ({n} modules)',
+    pillars: 'Pillars',
+    connection: 'Connection with my work',
+    caseStudy: {
+      method: 'Method',
+      automated: 'What I automated',
+      skills: 'Transferable skills',
+    },
     statusValues: {
       planning: 'Planning',
       experimental: 'Experimental',
       prototype: 'Prototype',
       mvp: 'MVP',
       firstRelease: 'First public release',
+      professional: 'Professional experience',
     },
   },
   education: {
@@ -84,30 +93,25 @@ export const en = {
   contact: {
     email: 'Email',
   },
-  impact: {
-    title: 'Context: justice and cybersecurity in data',
-    lead: 'Two public data snapshots from the fields I work in.',
-    brazil: 'Brazil',
-    eu: 'European Union',
+  pillars: {
+    legalData: 'Legal data',
+    aiEvaluation: 'AI evaluation',
+    securityIam: 'Security & IAM',
+  },
+  context: {
+    title: 'Context: Brazilian justice runs on data',
+    lead: 'Four public figures show where court data, and the AI that reads it, can fail, and where my work comes in.',
+    statueAlt: 'Stylized illustration of the statue “A Justiça” by Alfredo Ceschiatti, in front of the Supreme Federal Court in Brasília: a seated, blindfolded figure with a sword across her lap.',
+    myRole: 'Where I come in',
+    evidence: 'Proof on this page',
     sources: 'Sources',
-    justice: {
-      title: 'Justice in Brazil, compared with the European Union',
-      lead: 'Judicial demand in 2024, from CNJ data compared with CEPEJ data.',
-      statueAlt: 'Stylized illustration of the statue “A Justiça” by Alfredo Ceschiatti, in front of the Supreme Federal Court in Brasília: a seated, blindfolded figure with a sword across her lap.',
+    comparison: {
+      toggle: 'International comparison, 2024',
+      brazil: 'Brazil',
+      eu: 'European Union',
       ratio: '{n}× in Brazil',
       chartLabel: 'Comparison of judicial indicators between Brazil and the European Union, 2024',
-      periodNote: 'Reference year 2024, released with the 2025 reports. Comparison with the EU only; not a world ranking.',
-    },
-    cyber: {
-      title: 'Cybersecurity in Brazil',
-      lead: 'A demonstrative map and figures from Brasscom’s 2025 report.',
-      simulationNotice: 'The map shows synthetic events drawn in your browser, not real attacks or real-time data.',
-      mapLabel: 'Glass map of Brazil with animated silver streaks representing simulated cyber events',
-      staticMapLabel: 'Glass map of Brazil with example silver streaks representing simulated cyber events (static version)',
-      pause: 'Pause animation',
-      resume: 'Resume animation',
-      reducedMotion: 'Static version: your system prefers reduced motion.',
-      noCanvas: 'Static version: the browser could not draw the animation.',
+      periodNote: 'Reference year 2024, released with the 2025 reports (CNJ with CEPEJ data). Comparison with the EU only; not a world ranking.',
     },
   },
   footer: {

@@ -1,14 +1,59 @@
 import { describe, expect, it } from 'vitest';
 import { SUPPORTED_LOCALES } from '../src/i18n';
+import { contextBlocks } from '../src/content/impact/context';
 import { JUSTICE_REFERENCE_YEAR, justiceIndicators, justiceSources } from '../src/content/impact/justice';
-import { cyberSources, cyberStats } from '../src/content/impact/cyber';
+import { PILLAR_IDS } from '../src/content/pillars';
 import { BRAZIL_OUTLINE } from '../src/content/impact/brazilOutline';
 import { profile } from '../src/content/profile';
-import { BRAZIL_ASPECT, createSimulation, lonLatToPoint, mulberry32, outlinePoints, pointInPolygon } from '../src/components/impact/brazilMap';
+import { BRAZIL_ASPECT, lonLatToPoint, outlinePoints, pointInPolygon } from '../src/components/impact/brazilMap';
 
 const nonEmpty = (value: Record<string, string>) => SUPPORTED_LOCALES.every((locale) => (value[locale] ?? '').trim().length > 0);
 
-describe('justice module data', () => {
+describe('context blocks', () => {
+  it('has four blocks, each with figure, note, problem, role, proof and https sources in every locale', () => {
+    expect(contextBlocks).toHaveLength(4);
+    for (const block of contextBlocks) {
+      for (const field of [block.value, block.valueNote, block.problem, block.myRole]) expect(nonEmpty(field)).toBe(true);
+      if (block.note) expect(nonEmpty(block.note)).toBe(true);
+      expect(block.evidence.length).toBeGreaterThan(0);
+      for (const link of block.evidence) {
+        expect(link.href.startsWith('#')).toBe(true);
+        expect(nonEmpty(link.label)).toBe(true);
+      }
+      expect(block.sources.length).toBeGreaterThan(0);
+      for (const source of block.sources) {
+        expect(source.url.startsWith('https://')).toBe(true);
+        expect(nonEmpty(source.label)).toBe(true);
+      }
+    }
+    expect(new Set(contextBlocks.map((block) => block.id)).size).toBe(contextBlocks.length);
+  });
+
+  it('follows the pillar order (legal data → AI evaluation → security and IAM) and covers all three', () => {
+    const order = contextBlocks.map((block) => PILLAR_IDS.indexOf(block.pillar));
+    expect(order.every((value, index) => index === 0 || value >= order[index - 1]!)).toBe(true);
+    expect(new Set(contextBlocks.map((block) => block.pillar))).toEqual(new Set(PILLAR_IDS));
+  });
+
+  it('uses Justiça em Números 2026 (base year 2025) and the 2026 IBPT count', () => {
+    const byId = Object.fromEntries(contextBlocks.map((block) => [block.id, block]));
+    expect(byId['digital-justice']!.value['pt-BR']).toBe('75,5 mi');
+    expect(byId['digital-justice']!.valueNote['pt-BR']).toContain('40,9 milhões');
+    expect(byId['digital-justice']!.valueNote['pt-BR']).toContain('99,7%');
+    expect(byId['digital-justice']!.valueNote['pt-BR']).toContain('Justiça em Números 2026');
+    expect(byId['norms']!.value['pt-BR']).toBe('8,62 mi');
+    expect(byId['norms']!.valueNote['pt-BR']).toContain('setembro de 2026');
+    expect(byId['court-security']!.sources.some((source) => source.url.startsWith('https://brasscom.org.br/'))).toBe(true);
+  });
+
+  it('keeps discarded, unverified figures off the page', () => {
+    const text = contextBlocks.flatMap((block) => [block.valueNote.en, block.problem.en, block.note?.en ?? '']).join(' ');
+    expect(text).not.toMatch(/157/);
+    expect(text).not.toMatch(/13 attacks/);
+  });
+});
+
+describe('international comparison (detail of the first block)', () => {
   it('keeps the reference year and the headline ratio reported by the CNJ comparison', () => {
     expect(JUSTICE_REFERENCE_YEAR).toBe(2024);
     const byId = Object.fromEntries(justiceIndicators.map((indicator) => [indicator.id, indicator]));
@@ -38,31 +83,8 @@ describe('justice module data', () => {
   });
 });
 
-describe('cyber module data', () => {
-  it('gives every figure a label and a period, and links the Brasscom report over https', () => {
-    expect(cyberStats.length).toBeLessThanOrEqual(6);
-    for (const stat of cyberStats) {
-      expect(nonEmpty(stat.value)).toBe(true);
-      expect(nonEmpty(stat.label)).toBe(true);
-      expect(nonEmpty(stat.period)).toBe(true);
-    }
-    expect(cyberSources.length).toBeGreaterThan(0);
-    for (const source of cyberSources) expect(source.url.startsWith('https://brasscom.org.br/')).toBe(true);
-  });
-
-  it('keeps the figures of the Brasscom 2025 executive summary', () => {
-    const byId = Object.fromEntries(cyberStats.map((stat) => [stat.id, stat]));
-    expect(byId['investment']!.value['pt-BR']).toBe('R$ 104,6 bi');
-    expect(byId['investment']!.period['pt-BR']).toContain('2025–2028');
-    expect(byId['attack-attempts']!.value['pt-BR']).toBe('60 bi');
-    expect(byId['attack-attempts']!.period.en).toContain('2023');
-    expect(byId['breach-cost']!.value['pt-BR']).toBe('US$ 1,36 mi');
-    expect(byId['breach-cost']!.period.en).toContain('2024');
-  });
-});
-
-describe('Brazil outline and simulation', () => {
-  it('has a plausible outline: hundreds of points inside Brazil’s bounding box, taller than wide', () => {
+describe('Brazil outline', () => {
+  it('has a plausible outline: hundreds of points inside Brazil’s bounding box, about as tall as wide', () => {
     expect(BRAZIL_OUTLINE.length).toBeGreaterThan(150);
     for (const [lon, lat] of BRAZIL_OUTLINE) {
       expect(lon).toBeGreaterThanOrEqual(-74.1);
@@ -78,24 +100,6 @@ describe('Brazil outline and simulation', () => {
     const polygon = outlinePoints(600, 600);
     expect(pointInPolygon(lonLatToPoint(-47.9, -15.8, 600, 600), polygon)).toBe(true);
     expect(pointInPolygon(lonLatToPoint(-35, -25, 600, 600), polygon)).toBe(false);
-  });
-
-  it('is deterministic, bounded and lands every strike inside the outline', () => {
-    const polygon = outlinePoints(600, 600);
-    const a = createSimulation(polygon, 600, 600, 11, 6);
-    const b = createSimulation(polygon, 600, 600, 11, 6);
-    for (let now = 0; now < 15_000; now += 100) {
-      const strikesA = a.update(now);
-      expect(strikesA.length).toBeLessThanOrEqual(6);
-      expect(strikesA.map((s) => s.id)).toEqual(b.update(now).map((s) => s.id));
-      for (const strike of strikesA) expect(pointInPolygon(strike.target, polygon)).toBe(true);
-    }
-    expect(a.update(15_000).length).toBeGreaterThan(0);
-    const rand = mulberry32(1);
-    for (let i = 0; i < 3; i++) {
-      const value = rand();
-      expect(value >= 0 && value < 1).toBe(true);
-    }
   });
 });
 

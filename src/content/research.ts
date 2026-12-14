@@ -66,10 +66,10 @@ export const researchGroups: ResearchGroup[] = [
     name: 'Centro Acadêmico Ruy Barbosa (CARB)',
     institution: { en: 'UFBA School of Law', 'pt-BR': 'Faculdade de Direito da UFBA' },
     role: { en: 'Director of Technological Innovation', 'pt-BR': 'Diretor de Inovação Tecnológica' },
-    period: { en: 'Dec 2024 – Present', 'pt-BR': 'dez. 2024 – presente' },
+    period: { en: 'Dec 2024 – Nov 2026', 'pt-BR': 'dez. 2024 – nov. 2026' },
     description: {
-      en: 'Director of Technological Innovation since Nov 2025, with a focus on technology and digital rights; previously Vice Director of Technological Innovation and Marketing (Dec 2024 – Oct 2025), maintaining the association’s IT infrastructure and website and enabling HTTPS in coordination with the university’s IT department.',
-      'pt-BR': 'Diretor de Inovação Tecnológica desde nov. 2025, com foco em tecnologia e direitos digitais; antes, Vice-Diretor de Inovação Tecnológica e Marketing (dez. 2024 – out. 2025), com manutenção da infraestrutura de TI e do site institucional e ativação do certificado de segurança junto à STI/UFBA.',
+      en: 'Director of Technological Innovation (Nov 2025 – Nov 2026), with a focus on technology and digital rights; previously Vice Director of Technological Innovation and Marketing (Dec 2024 – Oct 2025). Maintained the association’s IT infrastructure and website and enabled HTTPS in coordination with the university’s IT department.',
+      'pt-BR': 'Diretor de Inovação Tecnológica (nov. 2025 – nov. 2026), com foco em tecnologia e direitos digitais; antes, Vice-Diretor de Inovação Tecnológica e Marketing (dez. 2024 – out. 2025). Manteve a infraestrutura de TI e o site institucional e ativou o certificado de segurança junto à STI/UFBA.',
     },
   },
 ];

@@ -10,8 +10,12 @@ export interface Profile {
   name: string;
   /** Short professional identification shown under the name, one item per role or field. */
   tagline: Localized[];
-  /** Brief integrated presentation (professional, technological, academic), kept generic about the employer's operations. */
+  /** The pitch, in one or two sentences. */
   summary: Localized;
+  /** Credentials shown on one line under the pitch, joined by " · ". */
+  credentials: Localized[];
+  /** Proof strip right below the hero: short items, no internal numbers. */
+  proofs: Localized[];
   /** Availability line shown above the name in the hero. Set to `null` to hide it. */
   availability: Localized | null;
   location: Localized;
@@ -21,14 +25,28 @@ export interface Profile {
 export const profile: Profile = {
   name: 'Gabriel Almeida Resende',
   tagline: [
-    { en: 'Data Quality & AI', 'pt-BR': 'Dados e IA' },
-    { en: 'Information Security', 'pt-BR': 'Segurança da Informação' },
+    { en: 'Legal data & AI', 'pt-BR': 'Dados jurídicos e IA' },
+    { en: 'Security & IAM', 'pt-BR': 'Segurança e IAM' },
     { en: 'Law & Technology', 'pt-BR': 'Direito e Tecnologia' },
   ],
   summary: {
-    en: 'I work where law, data and technology meet: quality assurance of legal data, evaluation of AI systems and legal search, information security, and secure web development. Experience as a Legal Quality Analyst at a legal technology company and in IT infrastructure and security at a healthcare institution. Information Security technologist (degree completed) and law student at the Federal University of Bahia (UFBA).',
-    'pt-BR': 'Atuo na interseção entre Direito, dados e tecnologia: garantia de qualidade de dados jurídicos, avaliação de sistemas de IA e de busca jurídica, segurança da informação e desenvolvimento web seguro. Experiência como Analista de Qualidade Jurídica em uma legaltech e em infraestrutura e segurança de TI em instituição de saúde. Tecnólogo em Segurança da Informação e graduando em Direito na UFBA.',
+    en: 'Brazilian justice has become a data system. I make sure that data, and the AI that reads it, is correct, complete and protected.',
+    'pt-BR': 'A Justiça brasileira virou um sistema de dados. Eu garanto que esses dados, e as IAs que os leem, estejam corretos, completos e protegidos.',
   },
+  credentials: [
+    { en: 'Legal Quality Analyst (Jusbrasil, 2026)', 'pt-BR': 'Analista de Qualidade Jurídica (Jusbrasil, 2026)' },
+    { en: 'Information Security technologist', 'pt-BR': 'Tecnólogo em Segurança da Informação' },
+    { en: 'Law at UFBA', 'pt-BR': 'Direito/UFBA' },
+  ],
+  proofs: [
+    {
+      en: 'Legislation, case law and legal treatises audited against official sources',
+      'pt-BR': 'Legislação, jurisprudência e doutrina auditadas contra fontes oficiais',
+    },
+    { en: '5 years in IT and information security', 'pt-BR': '5 anos em TI e segurança da informação' },
+    { en: 'Portal with mandatory TOTP, RBAC and RLS', 'pt-BR': 'Portal com TOTP obrigatório, RBAC e RLS' },
+    { en: 'LGPD and platforms research (GEDEP/UFBA)', 'pt-BR': 'Pesquisa em LGPD e plataformas (GEDEP/UFBA)' },
+  ],
   availability: {
     en: 'Open to new opportunities and project-based work',
     'pt-BR': 'Disponível para novas oportunidades e projetos sob demanda',

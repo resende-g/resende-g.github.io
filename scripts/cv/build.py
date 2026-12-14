@@ -6,7 +6,7 @@ CV = {
  headline='Qualidade de Dados Jurídicos • Avaliação de IA • Segurança da Informação',
  location='Salvador, BA, Brasil',
  sections=dict(summary='Resumo profissional', exp='Experiência profissional', proj='Projetos', edu='Formação acadêmica', skills='Competências', cert='Certificações', acad='Atividades acadêmicas'),
- summary='Profissional na interseção entre Direito, dados e tecnologia. Atuei como Analista de Qualidade Jurídica em uma legaltech, responsável pela qualidade de um acervo de legislação: completude, corretude e revocação, validação de coleta automatizada, diagnóstico de falhas entre fonte oficial, coleta e indexação, e avaliação de respostas de IA e de busca jurídica. Antes, mais de 3 anos em suporte técnico, gestão de vulnerabilidades e conscientização em segurança da informação. Tecnólogo em Segurança da Informação (UNIFACS) e graduando em Direito (UFBA). Uso IA generativa e automação (Claude Code, skills e conectores MCP) para tornar rotinas de QA reproduzíveis, rastreáveis e auditáveis. Disponível para novas oportunidades e projetos sob demanda.',
+ summary='Profissional na interseção entre Direito, dados e tecnologia. Atuei como Analista de Qualidade Jurídica em uma legaltech, responsável pela qualidade de um acervo de legislação: completude, corretude e revocação, validação de coleta automatizada, diagnóstico de falhas entre fonte oficial, coleta e indexação, e avaliação de respostas de IA e de busca jurídica. Antes, 5 anos em TI e segurança da informação: suporte técnico, gestão de vulnerabilidades e conscientização. Tecnólogo em Segurança da Informação (UNIFACS) e graduando em Direito (UFBA). Uso IA generativa e automação (Claude Code, skills e conectores MCP) para tornar rotinas de QA reproduzíveis, rastreáveis e auditáveis. Disponível para novas oportunidades e projetos sob demanda.',
  exp=[
   ('Analista de Qualidade Jurídica I','Jusbrasil • Salvador, BA','jul. 2026 – dez. 2026',[
    'Responsável pelas métricas de completude, corretude e revocação do acervo de legislação, pela validação de crawlers e pelo plantão semanal de monitoramento das coletas.',
@@ -47,14 +47,14 @@ CV = {
   ('Idiomas','Português (nativo); Inglês (intermediário)'),
  ],
  cert=['STF Educa – Aplicação da Inteligência Artificial ao Direito','Anthropic – Claude 101','EXIN – PDPE Essentials (LGPD)','Hackers do Bem – Formação em Cibersegurança (Módulo Básico)','Fundamentos da Segurança Cibernética – Introdução ao CIS Controls'],
- acad=['Diretor de Inovação Tecnológica, Centro Acadêmico Ruy Barbosa (UFBA), desde nov. 2025; antes Vice-Diretor de Inovação Tecnológica e Marketing (dez. 2024 – out. 2025).','Integrante do GEDEP – Grupo de Estudos Direito e Economia Política (UFBA), desde 2025.','Integrante do Labid² – Laboratório de Inovação e Direitos Digitais (UFBA), jun. 2025 – fev. 2026.'],
+ acad=['Diretor de Inovação Tecnológica, Centro Acadêmico Ruy Barbosa (UFBA), nov. 2025 – nov. 2026; antes Vice-Diretor de Inovação Tecnológica e Marketing (dez. 2024 – out. 2025).','Integrante do GEDEP – Grupo de Estudos Direito e Economia Política (UFBA), desde 2025.','Integrante do Labid² – Laboratório de Inovação e Direitos Digitais (UFBA), jun. 2025 – fev. 2026.'],
 ),
 'en': dict(
  lang='en', file='Gabriel_Resende_CV_EN.pdf',
  headline='Legal Data Quality • AI Evaluation • Information Security',
  location='Salvador, Bahia, Brazil',
  sections=dict(summary='Summary', exp='Experience', proj='Projects', edu='Education', skills='Skills', cert='Certifications', acad='Academic activities'),
- summary='Professional working where law, data and technology meet. As a Legal Quality Analyst at a Brazilian legal technology company, I was responsible for the quality of a legislation collection: completeness, correctness and recall, validation of automated collection, diagnosis of failures between official source, collection and indexing, and evaluation of AI and legal search outputs. Previously, 3+ years in IT support, vulnerability management and security awareness. Information Security technologist (UNIFACS, completed) and law student (Federal University of Bahia, UFBA). I use generative AI and automation (Claude Code, skills and MCP connectors) to make QA routines reproducible, traceable and auditable. Open to new opportunities and project-based work.',
+ summary='Professional working where law, data and technology meet. As a Legal Quality Analyst at a Brazilian legal technology company, I was responsible for the quality of a legislation collection: completeness, correctness and recall, validation of automated collection, diagnosis of failures between official source, collection and indexing, and evaluation of AI and legal search outputs. Previously, 5 years in IT and information security: technical support, vulnerability management and security awareness. Information Security technologist (UNIFACS, completed) and law student (Federal University of Bahia, UFBA). I use generative AI and automation (Claude Code, skills and MCP connectors) to make QA routines reproducible, traceable and auditable. Open to new opportunities and project-based work.',
  exp=[
   ('Legal Quality Analyst I','Jusbrasil • Salvador, Brazil','Jul 2026 – Dec 2026',[
    'Owned completeness, correctness and recall metrics for the legislation collection, crawler validation and the weekly collection-monitoring on-call.',
@@ -95,7 +95,7 @@ CV = {
   ('Languages','Portuguese (native); English (intermediate)'),
  ],
  cert=['STF Educa – Applying Artificial Intelligence to Law','Anthropic – Claude 101','EXIN – PDPE Essentials (LGPD)','Hackers do Bem – Cybersecurity Training (Basic Module)','Cybersecurity Fundamentals – Introduction to CIS Controls'],
- acad=['Director of Technological Innovation, Centro Acadêmico Ruy Barbosa (UFBA student association), since Nov 2025; previously Vice Director of Technological Innovation and Marketing (Dec 2024 – Oct 2025).','Member of GEDEP – Law and Political Economy Study Group (UFBA), since 2025.','Member of Labid² – Innovation and Digital Rights Lab (UFBA), Jun 2025 – Feb 2026.'],
+ acad=['Director of Technological Innovation, Centro Acadêmico Ruy Barbosa (UFBA student association), Nov 2025 – Nov 2026; previously Vice Director of Technological Innovation and Marketing (Dec 2024 – Oct 2025).','Member of GEDEP – Law and Political Economy Study Group (UFBA), since 2025.','Member of Labid² – Innovation and Digital Rights Lab (UFBA), Jun 2025 – Feb 2026.'],
 )}
 CSS = """
 @page { size: A4; margin: 14mm 15mm 14mm; }
@@ -136,4 +136,4 @@ def render(d):
     return ''.join(o)
 out=sys.argv[1]
 for k,d in CV.items():
-    open(f"{out}/{d['file'].replace('.pdf','.html')}",'w').write(render(d))
+    open(f"{out}/{d['file'].replace('.pdf','.html')}",'w',encoding='utf-8').write(render(d))

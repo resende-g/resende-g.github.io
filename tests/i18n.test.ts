@@ -5,6 +5,9 @@ import { projects } from '../src/content/projects';
 import { profile } from '../src/content/profile';
 import { researchGroups } from '../src/content/research';
 import { CV_FILES } from '../src/config/site';
+import { PILLAR_IDS } from '../src/content/pillars';
+import { services } from '../src/content/services';
+import { contextBlocks } from '../src/content/impact/context';
 
 type Tree = { [key: string]: string | Tree };
 
@@ -65,7 +68,13 @@ describe('localized content', () => {
     profile.summary,
     ...experience.flatMap((entry) => [entry.role, entry.period, ...entry.highlights]),
     ...projects.flatMap((project) => [
+      ...(typeof project.name === 'string' ? [] : [project.name]),
       project.description,
+      ...(project.connection ? [project.connection] : []),
+      ...(project.contribution ? [project.contribution] : []),
+      ...(project.caseStudy
+        ? [...project.caseStudy.method, project.caseStudy.automated, ...project.caseStudy.skills]
+        : []),
       ...(project.modules?.map((module) => module.description) ?? []),
     ]),
   ];
@@ -78,7 +87,29 @@ describe('localized content', () => {
     expect(dbmo.modules?.map((module) => module.name)).toContain('BMO Heart');
     expect(dbmo.modules?.map((module) => module.name)).toContain('BMO Brain');
     expect(projects.some((project) => project.id === 'd-bmo-body')).toBe(false);
-    expect(projects.some((project) => project.id === 'esperanca')).toBe(false);
+  });
+
+  it('opens Projects with the anonymized case study, which has no repository', () => {
+    const [first] = projects;
+    expect(first?.id).toBe('qa-case-study');
+    expect(first?.status).toBe('professional');
+    expect(first?.repositoryUrl).toBeUndefined();
+    expect(first?.caseStudy?.method.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('gives every public project a repository and valid pillars in canonical order', () => {
+    for (const project of projects) {
+      if (project.status !== 'professional') expect(project.repositoryUrl).toBeTruthy();
+      const order = project.pillars.map((pillar) => PILLAR_IDS.indexOf(pillar));
+      expect(order.every((value) => value >= 0)).toBe(true);
+      expect(order.every((value, index) => index === 0 || value > order[index - 1]!)).toBe(true);
+    }
+  });
+
+  it('includes Esperança (Hackathon+ TJBA 2025) with the owner’s stated contribution', () => {
+    const esperanca = projects.find((project) => project.id === 'esperanca');
+    expect(esperanca?.repositoryUrl).toBe('https://github.com/resende-g/Hackthon-TjBa');
+    expect(esperanca?.contribution?.['pt-BR']).toContain('arquitetura');
   });
 
   it('includes the published GEDEP site', () => {
@@ -96,13 +127,28 @@ describe('localized content', () => {
 
   it('only links to https URLs or the Lattes platform', () => {
     const urls = [...profile.links.map((link) => link.url), ...projects.flatMap((project) => [
-      project.repositoryUrl,
+      project.repositoryUrl ?? '',
       project.demoUrl ?? '',
       ...(project.modules?.map((module) => module.repositoryUrl ?? '') ?? []),
     ]), ...researchGroups.map((g) => g.url ?? '')];
     for (const url of urls.filter(Boolean)) {
       expect(url.startsWith('https://') || url.startsWith('http://lattes.cnpq.br/')).toBe(true);
     }
+  });
+
+  it('points every Context proof link at an anchor that exists on the page', () => {
+    const anchors = new Set([
+      ...experience.map((entry) => `#exp-${entry.id}`),
+      ...services.map((service) => `#service-${service.id}`),
+      ...projects.map((project) => `#project-${project.id}`),
+    ]);
+    for (const block of contextBlocks) {
+      for (const link of block.evidence) expect(anchors.has(link.href), link.href).toBe(true);
+    }
+  });
+
+  it('groups services by pillar: one per pillar, in canonical order', () => {
+    expect(services.map((service) => service.pillar)).toEqual([...PILLAR_IDS]);
   });
 
   it('declares CV files for every locale (null allowed)', () => {

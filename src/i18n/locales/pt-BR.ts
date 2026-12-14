@@ -2,9 +2,9 @@ import type { Dictionary } from './en';
 
 export const ptBR: Dictionary = {
   meta: {
-    title: 'Gabriel Almeida Resende — Qualidade de Dados e Avaliação de IA | Segurança da Informação | Direito e Tecnologia',
+    title: 'Gabriel Almeida Resende — Dados jurídicos e IA | Segurança e IAM | Direito e Tecnologia',
     description:
-      'Portfólio de Gabriel Almeida Resende: qualidade de dados jurídicos, avaliação de sistemas de IA e busca jurídica, segurança da informação e desenvolvimento web seguro. Disponível para novas oportunidades e projetos sob demanda.',
+      'Portfólio de Gabriel Almeida Resende: qualidade de dados jurídicos, avaliação de IA jurídica e segurança da informação com foco em IAM e LGPD. Disponível para novas oportunidades e projetos sob demanda.',
   },
   nav: {
     label: 'Navegação principal',
@@ -13,7 +13,7 @@ export const ptBR: Dictionary = {
     curriculum: 'Currículo',
     projects: 'Projetos',
     research: 'Pesquisa',
-    impact: 'Dados',
+    context: 'Contexto',
     skipToContent: 'Ir para o conteúdo',
   },
   language: {
@@ -24,12 +24,13 @@ export const ptBR: Dictionary = {
     servicesCta: 'Serviços',
     projectsCta: 'Projetos',
     downloadCv: 'Baixar currículo',
-    photoAlt: 'Foto de Gabriel Almeida Resende de camisa branca e gravata preta',
+    photoAlt: 'Foto de Gabriel Almeida Resende, de óculos, camisa branca e gravata preta, diante de uma parede de tijolos',
+    proofLabel: 'Destaques',
     profilesLabel: 'Perfis profissionais e acadêmicos',
   },
   panels: {
     services: { title: 'Serviços', lead: 'O que posso fazer pela sua equipe ou projeto, com base na experiência e nos projetos apresentados nesta página.' },
-    projects: { title: 'Projetos', lead: 'Repositórios públicos. As descrições seguem o README de cada projeto; a situação reflete o que está documentado ali.' },
+    projects: { title: 'Projetos', lead: 'Um estudo de caso da minha atuação profissional e, depois, repositórios públicos. As descrições seguem o README de cada projeto; a situação reflete o que está documentado ali.' },
     curriculum: { title: 'Currículo', lead: 'Experiência profissional, formação acadêmica e competências.' },
     research: { title: 'Pesquisa', lead: 'Atividades acadêmicas, interesses de pesquisa e identificadores.' },
   },
@@ -58,12 +59,20 @@ export const ptBR: Dictionary = {
     role: 'Contribuição',
     architecture: 'Arquitetura',
     architectureToggle: 'Arquitetura ({n} módulos)',
+    pillars: 'Pilares',
+    connection: 'Conexão com minha atuação',
+    caseStudy: {
+      method: 'Método',
+      automated: 'O que automatizei',
+      skills: 'Competências transferíveis',
+    },
     statusValues: {
       planning: 'Em planejamento',
       experimental: 'Experimental',
       prototype: 'Protótipo',
       mvp: 'MVP',
       firstRelease: 'Primeira versão pública',
+      professional: 'Experiência profissional',
     },
   },
   education: {
@@ -82,30 +91,25 @@ export const ptBR: Dictionary = {
   contact: {
     email: 'E-mail',
   },
-  impact: {
-    title: 'Contexto: Justiça e cibersegurança em dados',
-    lead: 'Dois recortes de dados públicos dos campos em que atuo.',
-    brazil: 'Brasil',
-    eu: 'União Europeia',
+  pillars: {
+    legalData: 'Dados jurídicos',
+    aiEvaluation: 'Avaliação de IA',
+    securityIam: 'Segurança e IAM',
+  },
+  context: {
+    title: 'Contexto: a Justiça brasileira é um sistema de dados',
+    lead: 'Quatro números públicos mostram onde os dados da Justiça, e as IAs que os leem, podem falhar, e onde o meu trabalho entra.',
+    statueAlt: 'Ilustração estilizada da estátua “A Justiça”, de Alfredo Ceschiatti, em frente ao Supremo Tribunal Federal, em Brasília: figura sentada, com os olhos vendados e uma espada sobre o colo.',
+    myRole: 'Onde eu entro',
+    evidence: 'Prova nesta página',
     sources: 'Fontes',
-    justice: {
-      title: 'Justiça no Brasil, comparada com a União Europeia',
-      lead: 'Demanda judicial em 2024, com dados do CNJ comparados a dados da CEPEJ.',
-      statueAlt: 'Ilustração estilizada da estátua “A Justiça”, de Alfredo Ceschiatti, em frente ao Supremo Tribunal Federal, em Brasília: figura sentada, com os olhos vendados e uma espada sobre o colo.',
+    comparison: {
+      toggle: 'Comparação internacional, 2024',
+      brazil: 'Brasil',
+      eu: 'União Europeia',
       ratio: '{n}× no Brasil',
       chartLabel: 'Comparação de indicadores judiciais entre Brasil e União Europeia, 2024',
-      periodNote: 'Ano de referência 2024, divulgado com os relatórios de 2025. Comparação apenas com a UE; não é um ranking mundial.',
-    },
-    cyber: {
-      title: 'Cibersegurança no Brasil',
-      lead: 'Um mapa demonstrativo e números do relatório de 2025 da Brasscom.',
-      simulationNotice: 'O mapa mostra eventos sintéticos desenhados no seu navegador, não ataques reais nem dados em tempo real.',
-      mapLabel: 'Mapa de vidro do Brasil com rastros prateados animados representando eventos cibernéticos simulados',
-      staticMapLabel: 'Mapa de vidro do Brasil com rastros prateados de exemplo representando eventos cibernéticos simulados (versão estática)',
-      pause: 'Pausar animação',
-      resume: 'Retomar animação',
-      reducedMotion: 'Versão estática: seu sistema prefere movimento reduzido.',
-      noCanvas: 'Versão estática: o navegador não conseguiu desenhar a animação.',
+      periodNote: 'Ano de referência 2024, divulgado com os relatórios de 2025 (CNJ com dados da CEPEJ). Comparação apenas com a UE; não é um ranking mundial.',
     },
   },
   footer: {

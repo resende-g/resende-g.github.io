@@ -4,6 +4,7 @@ import { services } from '../../content/services';
 import { useI18n } from '../../i18n';
 import { ExternalLink } from '../ExternalLink';
 import { Panel } from '../Panel';
+import { PillarChip } from '../PillarChip';
 
 /** What recruiters and clients can hire for, followed by a direct contact call to action. */
 export function Services() {
@@ -14,7 +15,8 @@ export function Services() {
     <Panel id="services">
       <ul className="services-grid">
         {services.map((service) => (
-          <li key={service.id} className="item service">
+          <li key={service.id} className="item service" id={`service-${service.id}`}>
+            <PillarChip pillar={service.pillar} />
             <h3 className="service__title">{tr(service.title)}</h3>
             <p className="service__text">{tr(service.description)}</p>
             <h4 className="item__label">{t.services.deliverables}</h4>

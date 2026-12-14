@@ -1,4 +1,4 @@
-import type { SourceLink } from '../../content/impact/justice';
+import type { SourceLink } from '../../content/impact/sources';
 import { useI18n } from '../../i18n';
 import { ExternalLink } from '../ExternalLink';
 
@@ -7,7 +7,7 @@ export function SourceList({ sources }: { sources: SourceLink[] }) {
   const { t, tr } = useI18n();
   return (
     <p className="sources">
-      <span className="sources__title">{t.impact.sources}: </span>
+      <span className="sources__title">{t.context.sources}: </span>
       {sources.map((source, index) => (
         <span key={source.id}>
           {index > 0 && ' · '}

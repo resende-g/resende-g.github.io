@@ -1,7 +1,10 @@
 import type { Localized } from '../../i18n/locales';
+import type { SourceLink } from './sources';
 
 /**
- * Judicial demand: Brazil vs. the European Union, reference year 2024.
+ * International comparison, shown as a collapsible detail inside the first Context block: judicial demand in Brazil
+ * vs. the European Union, reference year 2024. The headline figures of that block (context.ts) come from the newer
+ * edition, Justiça em Números 2026 (base year 2025).
  *
  * Primary source: CNJ, Justiça em Números 2025 (ano-base 2024), published 23 Sep 2025, whose international comparison
  * uses CEPEJ data (Commission européenne pour l'efficacité de la justice). Starting point: ConJur, Danilo Vital,
@@ -14,7 +17,10 @@ import type { Localized } from '../../i18n/locales';
  * - Unit: the report prints "por cem mil habitantes", but the CNJ executive summary says "por cem habitantes" and
  *   the arithmetic only works per 100 inhabitants (39.4 million new cases over ~212 million inhabitants ≈ 18.5).
  * - The reference year of the European figures inside the comparison was not verified.
- * - A newer edition exists (Justiça em Números 2026, base year 2025). This module keeps 2024 on purpose.
+ * - 2026-12-13: the coverage of Justiça em Números 2026 read for context.ts (Projuris, Judit) gives no EU figure for new
+ *   cases per 100 inhabitants or per judge, only "8.9 judges per 100,000 inhabitants, under half the European average"
+ *   and an EU "252 cases per judge" without a stated year or metric. The comparison therefore stays on 2024, labelled
+ *   as such, until the 2026 report's own comparison can be read (cnj.jus.br refused automated reading, HTTP 403).
  */
 
 export interface JusticeIndicator {
@@ -46,12 +52,6 @@ export const justiceIndicators: JusticeIndicator[] = [
     decimals: 0,
   },
 ];
-
-export interface SourceLink {
-  id: string;
-  label: Localized;
-  url: string;
-}
 
 export const justiceSources: SourceLink[] = [
   {
