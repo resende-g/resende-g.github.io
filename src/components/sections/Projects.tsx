@@ -1,82 +1,136 @@
 import { publicPath } from '../../config/site';
-import { projects } from '../../content/projects';
+import { projects, type Project } from '../../content/projects';
 import { format, useI18n } from '../../i18n';
 import { ExternalLink } from '../ExternalLink';
 import { Panel } from '../Panel';
+import { PillarChip } from '../PillarChip';
+
+function CaseStudyBody({ project }: { project: Project }) {
+  const { t, tr } = useI18n();
+  const study = project.caseStudy;
+  if (!study) return null;
+  return (
+    <div className="case-study">
+      <h4 className="item__label">{t.projects.caseStudy.method}</h4>
+      <ol className="case-study__steps">
+        {study.method.map((step, index) => (
+          <li key={index}>{tr(step)}</li>
+        ))}
+      </ol>
+      <h4 className="item__label">{t.projects.caseStudy.automated}</h4>
+      <p className="item__text case-study__text">{tr(study.automated)}</p>
+      <h4 className="item__label">{t.projects.caseStudy.skills}</h4>
+      <ul className="chips">
+        {study.skills.map((skill, index) => (
+          <li key={index} className="chip">
+            {tr(skill)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function Projects() {
   const { t, tr } = useI18n();
   return (
     <Panel id="projects">
       <div className="stack stack--grid">
-        {projects.map((project) => (
-          <article key={project.id} className="item" aria-labelledby={`project-${project.id}`}>
-            <div className="item__head">
-              <div className="project-card__heading">
-                <img
-                  className={`project-card__icon${project.iconTone === 'dark' ? ' project-card__icon--dark' : ''}`}
-                  src={publicPath(project.icon)}
-                  alt={`${project.name} icon`}
-                  width="64"
-                  height="64"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <h3 id={`project-${project.id}`}>{project.name}</h3>
+        {projects.map((project) => {
+          const name = typeof project.name === 'string' ? project.name : tr(project.name);
+          return (
+            <article
+              key={project.id}
+              className={`item${project.caseStudy ? ' item--case-study' : ''}`}
+              aria-labelledby={`project-${project.id}`}
+            >
+              <div className="item__head">
+                <div className="project-card__heading">
+                  {project.icon && (
+                    <img
+                      className={`project-card__icon${project.iconTone === 'dark' ? ' project-card__icon--dark' : ''}`}
+                      src={publicPath(project.icon)}
+                      alt={`${name} icon`}
+                      width="64"
+                      height="64"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                  <h3 id={`project-${project.id}`}>{name}</h3>
+                </div>
+                <span className="status">{t.projects.statusValues[project.status]}</span>
               </div>
-              <span className="status">{t.projects.statusValues[project.status]}</span>
-            </div>
-            <p className="item__text">{tr(project.description)}</p>
-            {project.contribution && (
-              <dl className="kv">
-                <dt>{t.projects.role}</dt>
-                <dd>{tr(project.contribution)}</dd>
-              </dl>
-            )}
-            {project.modules && project.modules.length > 0 && (
-              <details className="project-architecture">
-                <summary className="item__label">
-                  {format(t.projects.architectureToggle, { n: String(project.modules.length) })}
-                </summary>
-                <ul className="project-architecture__list">
-                  {project.modules.map((module) => (
-                    <li key={module.name} className="project-architecture__module">
-                      <div className="project-architecture__head">
-                        <strong>{module.name}</strong>
-                        <span className="status">{t.projects.statusValues[module.status]}</span>
-                      </div>
-                      <p>{tr(module.description)}</p>
-                      {module.repositoryUrl && module.repositoryLabel && (
-                        <div className="project-architecture__actions">
-                          <ExternalLink className="link-pill" href={module.repositoryUrl}>
-                            {tr(module.repositoryLabel)}
-                          </ExternalLink>
-                        </div>
-                      )}
-                    </li>
+              {project.pillars.length > 0 && (
+                <div className="pillars project-card__pillars" aria-label={t.projects.pillars}>
+                  {project.pillars.map((pillar) => (
+                    <PillarChip key={pillar} pillar={pillar} />
                   ))}
-                </ul>
-              </details>
-            )}
-            <ul className="chips" aria-label={t.projects.technologies}>
-              {project.technologies.map((tech) => (
-                <li key={tech} className="chip">
-                  {tech}
-                </li>
-              ))}
-            </ul>
-            <div className="item__actions">
-              <ExternalLink className="link-pill" href={project.repositoryUrl}>
-                {t.projects.repository}
-              </ExternalLink>
-              {project.demoUrl && (
-                <ExternalLink className="link-pill" href={project.demoUrl}>
-                  {t.projects.demo}
-                </ExternalLink>
+                </div>
               )}
-            </div>
-          </article>
-        ))}
+              <p className="item__text">{tr(project.description)}</p>
+              {project.connection && (
+                <div className="project-connection">
+                  <h4 className="project-connection__title">{t.projects.connection}</h4>
+                  <p>{tr(project.connection)}</p>
+                </div>
+              )}
+              <CaseStudyBody project={project} />
+              {project.contribution && (
+                <dl className="kv">
+                  <dt>{t.projects.role}</dt>
+                  <dd>{tr(project.contribution)}</dd>
+                </dl>
+              )}
+              {project.modules && project.modules.length > 0 && (
+                <details className="project-architecture">
+                  <summary className="item__label">
+                    {format(t.projects.architectureToggle, { n: String(project.modules.length) })}
+                  </summary>
+                  <ul className="project-architecture__list">
+                    {project.modules.map((module) => (
+                      <li key={module.name} className="project-architecture__module">
+                        <div className="project-architecture__head">
+                          <strong>{module.name}</strong>
+                          <span className="status">{t.projects.statusValues[module.status]}</span>
+                        </div>
+                        <p>{tr(module.description)}</p>
+                        {module.repositoryUrl && module.repositoryLabel && (
+                          <div className="project-architecture__actions">
+                            <ExternalLink className="link-pill" href={module.repositoryUrl}>
+                              {tr(module.repositoryLabel)}
+                            </ExternalLink>
+                          </div>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+              <ul className="chips" aria-label={t.projects.technologies}>
+                {project.technologies.map((tech) => (
+                  <li key={tech} className="chip">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+              {(project.repositoryUrl || project.demoUrl) && (
+                <div className="item__actions">
+                  {project.repositoryUrl && (
+                    <ExternalLink className="link-pill" href={project.repositoryUrl}>
+                      {t.projects.repository}
+                    </ExternalLink>
+                  )}
+                  {project.demoUrl && (
+                    <ExternalLink className="link-pill" href={project.demoUrl}>
+                      {t.projects.demo}
+                    </ExternalLink>
+                  )}
+                </div>
+              )}
+            </article>
+          );
+        })}
       </div>
     </Panel>
   );

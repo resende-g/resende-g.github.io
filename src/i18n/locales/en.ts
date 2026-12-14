@@ -31,7 +31,7 @@ export const en = {
   },
   panels: {
     services: { title: 'Services', lead: 'What I can do for your team or project, based on the experience and projects shown on this page.' },
-    projects: { title: 'Projects', lead: 'Public repositories. Descriptions follow each project’s README; status reflects what is documented there.' },
+    projects: { title: 'Projects', lead: 'A case study from my professional work, then public repositories. Descriptions follow each project’s README; status reflects what is documented there.' },
     curriculum: { title: 'Curriculum', lead: 'Professional experience, academic background, and skills.' },
     research: { title: 'Research', lead: 'Academic activities, research interests, and identifiers.' },
   },
@@ -60,12 +60,20 @@ export const en = {
     role: 'Contribution',
     architecture: 'Architecture',
     architectureToggle: 'Architecture ({n} modules)',
+    pillars: 'Pillars',
+    connection: 'Connection with my work',
+    caseStudy: {
+      method: 'Method',
+      automated: 'What I automated',
+      skills: 'Transferable skills',
+    },
     statusValues: {
       planning: 'Planning',
       experimental: 'Experimental',
       prototype: 'Prototype',
       mvp: 'MVP',
       firstRelease: 'First public release',
+      professional: 'Professional experience',
     },
   },
   education: {

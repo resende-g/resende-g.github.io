@@ -1,6 +1,8 @@
 import type { Localized } from '../i18n/locales';
+import type { PillarId } from './pillars';
 
-export type ProjectStatus = 'planning' | 'experimental' | 'prototype' | 'mvp' | 'firstRelease';
+/** `professional` marks work done for an employer, described as method only (no repository). */
+export type ProjectStatus = 'planning' | 'experimental' | 'prototype' | 'mvp' | 'firstRelease' | 'professional';
 
 export interface ProjectModule {
   name: string;
@@ -11,29 +13,100 @@ export interface ProjectModule {
   repositoryLabel?: Localized;
 }
 
+/** Anonymized case study from professional experience: no internal names, numbers or screenshots. */
+export interface CaseStudy {
+  /** Method, in order. */
+  method: Localized[];
+  /** What was automated, with its limits. */
+  automated: Localized;
+  /** Transferable skills. */
+  skills: Localized[];
+}
+
 export interface Project {
   id: string;
-  name: string;
+  /** Proper names stay plain strings; descriptive titles are localized. */
+  name: string | Localized;
   description: Localized;
-  icon: string;
+  /** Local mark under public/; omitted for entries without one (the case study, Esperança). */
+  icon?: string;
   /** Background behind the icon: 'dark' for light marks on a transparent background. Default is light. */
   iconTone?: 'light' | 'dark';
   technologies: string[];
   status: ProjectStatus;
   /** Individual contribution, when it can be stated from the available record. */
   contribution?: Localized;
+  /** Pillars this project shows, in canonical order (see pillars.ts). */
+  pillars: PillarId[];
+  /** "Connection with my work": how the project ties to the professional profile, shown in a highlighted box. */
+  connection?: Localized;
+  caseStudy?: CaseStudy;
   /** Internal architecture, rendered inside the same project card. */
   modules?: ProjectModule[];
-  repositoryUrl: string;
+  /** Omitted only for professional work, which has no public repository. */
+  repositoryUrl?: string;
   /** Only link deployments that the project's own README documents. */
   demoUrl?: string;
 }
 
 /**
- * Descriptions are summarized from each repository's README (checked on 2026-11-12).
- * Keep them aligned with the repositories; do not add features or results that are not documented there.
+ * Descriptions are summarized from each repository's README (checked on 2026-11-12; Prometeu and Esperança re-read on
+ * 2026-12-13). Keep them aligned with the repositories; do not add features or results that are not documented there.
+ * Contributions not stated in a README come from the owner (Esperança: architecture and pitch, 2026-12-13).
+ * The case study describes method only, following the confidentiality rule in experience.ts.
  */
 export const projects: Project[] = [
+  {
+    id: 'qa-case-study',
+    name: { en: 'Case study: legal data QA method', 'pt-BR': 'Estudo de caso: método de QA de dados jurídicos' },
+    description: {
+      en: 'Problem: a large legal collection (legislation, case law, legal publications) that changes every day, where collection, conversion and indexing errors reach the end user unless someone measures them.',
+      'pt-BR': 'Problema: um acervo jurídico grande (legislação, jurisprudência, publicações jurídicas) que muda todos os dias, em que erros de coleta, de conversão e de indexação chegam ao usuário final se ninguém medir.',
+    },
+    technologies: ['SQL', 'Python', 'Claude Code', 'MCP'],
+    status: 'professional',
+    pillars: ['legalData', 'aiEvaluation'],
+    caseStudy: {
+      method: [
+        { en: 'Reproducible sampling', 'pt-BR': 'Amostragem reprodutível' },
+        { en: 'Verification against the official source', 'pt-BR': 'Conferência contra a fonte oficial' },
+        { en: 'Defect categorization', 'pt-BR': 'Categorização de defeitos' },
+        { en: 'Root cause: collection, indexing or source', 'pt-BR': 'Causa-raiz: coleta, indexação ou fonte' },
+        { en: 'Report with evidence to the responsible teams', 'pt-BR': 'Relatório com evidência para os times responsáveis' },
+      ],
+      automated: {
+        en: 'Triage of anomalies with AI and SQL to prioritize human review, with documented coverage limits.',
+        'pt-BR': 'Triagem de anomalias com IA e SQL para priorizar a revisão humana, com limites de cobertura documentados.',
+      },
+      skills: [
+        { en: 'Quality metrics design', 'pt-BR': 'Desenho de métricas de qualidade' },
+        { en: 'Evaluation against a source of truth', 'pt-BR': 'Avaliação contra fonte de verdade' },
+        { en: 'Root-cause analysis and prioritization', 'pt-BR': 'Causa-raiz e priorização' },
+        { en: 'Auditable documentation', 'pt-BR': 'Documentação auditável' },
+        { en: 'Automation with human review', 'pt-BR': 'Automação com revisão humana' },
+      ],
+    },
+  },
+  {
+    id: 'esperanca',
+    name: 'Esperança',
+    description: {
+      en: 'Prototype of an AI chatbot for Hackathon+ TJBA 2025 (Challenge 1: citizens’ access to every form of justice). It asks “What is your problem?” in plain language and points the citizen to the right channel: conciliation and mediation, administrative bodies, digital channels or a lawsuit. Accessibility by audio and Libras (Brazilian Sign Language) is part of the design.',
+      'pt-BR': 'Protótipo de chatbot de IA do Hackathon+ TJBA 2025 (Desafio 1: acesso do cidadão a todas as formas de justiça). Pergunta “Qual é o seu problema?” em linguagem simples e indica a via adequada: conciliação e mediação, órgãos administrativos, canais digitais ou ação judicial. Acessibilidade por áudio e Libras faz parte do desenho.',
+    },
+    technologies: ['Google Gemini API', 'Next.js', 'TypeScript', 'Supabase', 'Lovable'],
+    status: 'prototype',
+    pillars: ['aiEvaluation', 'securityIam'],
+    contribution: {
+      en: 'Team project. I designed the project’s architecture and presented the pitch to the TJBA judges.',
+      'pt-BR': 'Projeto em equipe. Formulei a arquitetura do projeto e apresentei o pitch aos jurados do TJBA.',
+    },
+    connection: {
+      en: 'AI applied to access to justice, with LGPD, the Access to Information Act and ISO/IEC 27001/27002 secure-development controls written into the architecture from the start.',
+      'pt-BR': 'IA aplicada ao acesso à Justiça, com LGPD, Lei de Acesso à Informação e controles de desenvolvimento seguro da ISO/IEC 27001/27002 previstos na arquitetura desde o início.',
+    },
+    repositoryUrl: 'https://github.com/resende-g/Hackthon-TjBa',
+  },
   {
     id: 'carb',
     name: 'CARB Portal',
@@ -44,6 +117,11 @@ export const projects: Project[] = [
     icon: 'projects/carb.png',
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'pgTAP', 'Cloudflare Workers'],
     status: 'firstRelease',
+    pillars: ['securityIam'],
+    connection: {
+      en: 'Access control in practice: mandatory TOTP, RBAC, deny-by-default Row Level Security and audit logs. It is the base of my path into IAM, applied to a student association’s data, with its processing mapped to the LGPD.',
+      'pt-BR': 'Controle de acesso na prática: TOTP obrigatório, RBAC, Row Level Security deny-by-default e logs de auditoria. É a base do meu caminho em IAM, aplicada a dados de uma entidade estudantil, com o tratamento mapeado para a LGPD.',
+    },
     contribution: {
       en: 'Developed alongside the technology directorship at CARB, where I maintain the association’s IT infrastructure and website.',
       'pt-BR': 'Desenvolvido em paralelo à diretoria de inovação tecnológica do CARB, onde mantenho a infraestrutura de TI e o site da entidade.',
@@ -61,6 +139,11 @@ export const projects: Project[] = [
     icon: 'projects/d-bmo.jpg',
     technologies: ['ESP32-S3', 'C++17', 'PlatformIO', 'Ollama', 'RAG', 'QLoRA', 'Hermes (experimental)'],
     status: 'experimental',
+    pillars: ['aiEvaluation', 'securityIam'],
+    connection: {
+      en: 'AI governance applied: personal memory with provenance and deletion, scoped permissions with human approval for sensitive actions, and reproducible model evaluation.',
+      'pt-BR': 'Governança de IA aplicada: memória pessoal com proveniência e exclusão, permissões com escopo e aprovação humana para ações sensíveis, e avaliação reproduzível de modelos.',
+    },
     modules: [
       {
         name: 'd-BMO Body',
@@ -130,13 +213,18 @@ export const projects: Project[] = [
     id: 'prometeu',
     name: 'Prometeu',
     description: {
-      en: 'Local converter from text-based PDF to reflowable EPUB 3, with no account, remote service or telemetry. The CLI MVP is verified on macOS and Linux in CI; a desktop app is in alpha.',
-      'pt-BR': 'Conversor local de PDF textual para EPUB 3 reflowable, sem conta, serviço remoto ou telemetria. O MVP da CLI é verificado em macOS e Linux na CI; o aplicativo desktop está em alpha.',
+      en: 'Local converter from text-based PDF to reflowable EPUB 3, with no account, remote service or telemetry. Version 0.2.0 also ingests PDF, EPUB and DOCX as Markdown notes in an Obsidian vault, with provenance (hash, origin and per-paragraph anchors). The CLI MVP is verified on macOS and Linux in CI; a desktop app is in alpha.',
+      'pt-BR': 'Conversor local de PDF textual para EPUB 3 reflowable, sem conta, serviço remoto ou telemetria. A versão 0.2.0 também ingere PDF, EPUB e DOCX como notas Markdown num vault do Obsidian, com proveniência (hash, origem e âncoras por parágrafo). O MVP da CLI é verificado em macOS e Linux na CI; o aplicativo desktop está em alpha.',
     },
     icon: 'projects/prometeu.png',
     iconTone: 'dark',
-    technologies: ['Python', 'EPUB 3', 'pytest', 'Ruff', 'mypy', 'EPUBCheck'],
+    technologies: ['Python', 'EPUB 3', 'Markdown', 'pytest', 'Ruff', 'mypy', 'EPUBCheck'],
     status: 'mvp',
+    pillars: ['legalData'],
+    connection: {
+      en: 'The same problem I handled in QA of legal treatises: turning PDF into structured text without losing notes, tables and hierarchy. Conversion to Markdown already works; exposing that content to AI through MCP is in planning.',
+      'pt-BR': 'Mesmo problema que tratei no QA de doutrina: transformar PDF em texto estruturado sem perder notas, tabelas e hierarquia. A conversão para Markdown já funciona; expor esse conteúdo a IAs via MCP está em planejamento.',
+    },
     repositoryUrl: 'https://github.com/resende-g/prometeu',
   },
   {
@@ -150,6 +238,11 @@ export const projects: Project[] = [
     iconTone: 'dark',
     technologies: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages', 'Google Calendar'],
     status: 'firstRelease',
+    pillars: [],
+    connection: {
+      en: 'Website of the study group where I research data protection, the LGPD and the political economy of digital platforms.',
+      'pt-BR': 'Site do grupo de estudos em que pesquiso proteção de dados, LGPD e economia política das plataformas digitais.',
+    },
     repositoryUrl: 'https://github.com/gedep-marx/gedep-marx.github.io',
     demoUrl: 'https://gedep-marx.github.io/',
   },

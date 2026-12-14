@@ -797,3 +797,79 @@
   flex-wrap: wrap;
   gap: var(--space-2);
 }
+
+/* Projects: pillars under the title, the connection box after the description, the case study spanning the grid. */
+.project-card__pillars {
+  margin-top: var(--space-3);
+}
+
+.project-connection {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--glass-bg);
+}
+
+.project-connection__title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.project-connection p {
+  margin-top: var(--space-1);
+  color: var(--text);
+  font-size: 0.93rem;
+}
+
+.item--case-study {
+  grid-column: 1 / -1;
+}
+
+.case-study {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.case-study .item__label {
+  margin: var(--space-2) 0 0;
+}
+
+.case-study__text {
+  margin-top: 0;
+}
+
+/* Method as a numbered sequence that reads left to right on wide screens. */
+.case-study__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.case-study__steps li {
+  counter-increment: step;
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg);
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.case-study__steps li::before {
+  content: counter(step);
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

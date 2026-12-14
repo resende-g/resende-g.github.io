@@ -29,7 +29,7 @@ export const ptBR: Dictionary = {
   },
   panels: {
     services: { title: 'Serviços', lead: 'O que posso fazer pela sua equipe ou projeto, com base na experiência e nos projetos apresentados nesta página.' },
-    projects: { title: 'Projetos', lead: 'Repositórios públicos. As descrições seguem o README de cada projeto; a situação reflete o que está documentado ali.' },
+    projects: { title: 'Projetos', lead: 'Um estudo de caso da minha atuação profissional e, depois, repositórios públicos. As descrições seguem o README de cada projeto; a situação reflete o que está documentado ali.' },
     curriculum: { title: 'Currículo', lead: 'Experiência profissional, formação acadêmica e competências.' },
     research: { title: 'Pesquisa', lead: 'Atividades acadêmicas, interesses de pesquisa e identificadores.' },
   },
@@ -58,12 +58,20 @@ export const ptBR: Dictionary = {
     role: 'Contribuição',
     architecture: 'Arquitetura',
     architectureToggle: 'Arquitetura ({n} módulos)',
+    pillars: 'Pilares',
+    connection: 'Conexão com minha atuação',
+    caseStudy: {
+      method: 'Método',
+      automated: 'O que automatizei',
+      skills: 'Competências transferíveis',
+    },
     statusValues: {
       planning: 'Em planejamento',
       experimental: 'Experimental',
       prototype: 'Protótipo',
       mvp: 'MVP',
       firstRelease: 'Primeira versão pública',
+      professional: 'Experiência profissional',
     },
   },
   education: {
