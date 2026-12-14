@@ -7,6 +7,8 @@ export interface ResearchGroup {
   role: Localized;
   period: Localized;
   description: Localized;
+  /** Optional second line under the description, e.g. the theoretical framework. */
+  framework?: Localized;
   /** Public page of the group, when it has one. */
   url?: string;
 }
@@ -45,8 +47,12 @@ export const researchGroups: ResearchGroup[] = [
     role: { en: 'Member', 'pt-BR': 'Integrante' },
     period: { en: '2025 – Present', 'pt-BR': '2025 – presente' },
     description: {
-      en: 'Reading of Marx’s Capital in light of Pashukanis’s theory of the legal form, coordinated by Prof. Mario Soares Neto.',
-      'pt-BR': 'Leitura de O capital, de Marx, à luz da teoria da forma jurídica de Pachukanis, sob coordenação do Prof. Mario Soares Neto.',
+      en: 'Research on the LGPD, data protection and the political economy of platforms.',
+      'pt-BR': 'Pesquisa em LGPD, proteção de dados e economia política das plataformas.',
+    },
+    framework: {
+      en: 'Theoretical framework: reading of Marx’s Capital in light of Pashukanis’s theory of the legal form, coordinated by Prof. Mario Soares Neto.',
+      'pt-BR': 'Referencial teórico: leitura de O capital, de Marx, à luz da teoria da forma jurídica de Pachukanis, sob coordenação do Prof. Mario Soares Neto.',
     },
     url: 'https://gedep-marx.github.io',
   },
