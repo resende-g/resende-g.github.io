@@ -624,6 +624,14 @@
   gap: var(--space-3);
 }
 
+/* Skill chips are short phrases, not tool names: Space Mono is too wide for them, so they use the text face and a
+   smaller radius that still reads well when a phrase wraps to two lines. */
+.skills-grid .chip {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  border-radius: var(--radius-sm);
+}
+
 /* Research: groups beside interests and identifiers on wide screens */
 .research__grid {
   display: grid;
@@ -816,6 +824,7 @@
   content: '';
   width: 0.5rem;
   height: 0.5rem;
+  flex-shrink: 0;
   border-radius: 50%;
   background: #2f8f4e;
 }

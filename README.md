@@ -1,6 +1,6 @@
 # Gabriel Almeida Resende — Portfolio
 
-Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. The page sustains one pitch: *Brazilian justice has become a data system; I audit legal data and systems against official sources and security controls, with evidence and traceability*, organized in three pillars, always in this order: legal data quality → legal AI evaluation → security, GRC and privacy (LGPD). Frosted glass over a grainy gray photograph, with the owner's photo, cut in a circle, inside the hero frame; graphite text and blood-red accents.
+Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. The page sustains one pitch: *Brazilian justice has become a data system; I audit legal data and systems against official sources and security controls, with evidence and traceability*, organized in three pillars, always in this order: legal data quality → legal AI evaluation → security, GRC and privacy (LGPD). Black, white and silver (#B4BAC5) with red #DF0202 as the accent, Archivo Black for headings, Space Mono for labels and Poppins for body text; frosted glass over a grainy gray photograph is kept, with the owner's photo, cut in a circle, inside the hero frame.
 
 Static site, hosted for free on GitHub Pages, designed for incremental evolution.
 
@@ -14,7 +14,7 @@ Static site, hosted for free on GitHub Pages, designed for incremental evolution
 | Tests | Vitest | Checks translation parity, non-empty strings, and link hygiene. |
 | Deploy | GitHub Actions → GitHub Pages | Free static hosting; no backend, database, tracking, or external runtime services. |
 
-No analytics, telemetry, fonts, or scripts are loaded from third parties. The site uses the system font stack.
+No analytics, telemetry, fonts, or scripts are loaded from third parties. Fonts (Archivo Black, Space Mono, Poppins) are self-hosted through the `@fontsource` packages, imported in `src/main.tsx`.
 
 ## Directory structure
 
@@ -103,7 +103,7 @@ Append an entry to `src/content/projects.ts`:
   description: { en: '…', 'pt-BR': '…' },
   technologies: ['TypeScript'],
   status: 'prototype',          // 'planning' | 'experimental' | 'prototype' | 'mvp' | 'firstRelease' | 'professional'
-  pillars: ['aiEvaluation'],     // 'legalData' | 'aiEvaluation' | 'securityIam', in that order; may be empty
+  pillars: ['aiEvaluation'],     // 'legalData' | 'aiEvaluation' | 'securityGrc', in that order; may be empty
   connection: { en: '…', 'pt-BR': '…' },    // optional "Connection with my work", shown highlighted
   contribution: { en: '…', 'pt-BR': '…' },  // optional
   repositoryUrl: 'https://github.com/…',     // optional only for professional work (status 'professional')
@@ -113,7 +113,7 @@ Append an entry to `src/content/projects.ts`:
 }
 ```
 
-The first entry is an anonymized case study (`caseStudy`: method, what was automated, transferable skills) with status `professional` and no repository; it follows the same confidentiality rule as `experience.ts`. Project icons live in `public/projects/` so the portfolio does not depend on expiring external image URLs. A `modules` array renders component responsibilities and statuses inside the parent project card, keeping one system as one portfolio project.
+The first entry is an anonymized case study (`caseStudy`: method, what was automated, transferable skills) with status `professional` and no repository; it follows the same confidentiality rule as `experience.ts`. Project icons live in `public/projects/` so the portfolio does not depend on expiring external image URLs. A `modules` array renders component responsibilities and statuses inside the parent project card, keeping one system as one portfolio project. Modules with a planned status are collapsed in a `<details>` ("Planned modules", `projects.plannedModulesToggle`).
 
 To add a status value, extend `ProjectStatus` and add its label under `projects.statusValues` in both dictionaries.
 
@@ -151,7 +151,7 @@ A "Download CV" action appears in the hero, next to the other actions, for each 
 
 ## Layout
 
-Page order (all widths): hero → proof strip → context → curriculum → projects → services → research. The header navigation follows the same order (`NAV_IDS` in `src/config/site.ts`), from Context on. Recruiters meet the problem and the experience before the services offered to clients.
+Page order (all widths): hero → proof strip → curriculum → projects → services → research → context. The header navigation follows `NAV_IDS` in `src/config/site.ts` (curriculum, projects, services, research, context). Recruiters reach the experience and the projects first; the Context section, condensed, closes the page.
 
 Header: one floating glass capsule on the right with the section links (small uppercase) and the language switch; there is no brand block. Below 768px it becomes a menu behind a toggle button (`aria-expanded`, `aria-controls`); a link, Escape (focus returns to the toggle) or a press outside the header closes it.
 
@@ -163,11 +163,6 @@ Hero: one large glass frame, after the reference design, that starts behind the 
 ├──────────────────────────┴───────────────────────┤
 │ Proof strip (four short items)                   │
 ├──────────────────────────────────────────────────┤
-│ Context header (title, lead, statue)             │
-├────────────────────────┬─────────────────────────┤
-│ Block 1: legal data    │ Block 2: legal data     │
-│ Block 3: AI evaluation │ Block 4: security, GRC   │
-├────────────────────────┴─────────────────────────┤
 │ Curriculum: experience (role | text from 1024px), │
 │ education, certifications, skills                │
 ├──────────────────────────────────────────────────┤
@@ -177,6 +172,8 @@ Hero: one large glass frame, after the reference design, that starts behind the 
 │ Services: three cards, one per pillar (≥900px)   │
 ├──────────────────────────────────────────────────┤
 │ Research: groups | interests, identifiers        │
+├──────────────────────────────────────────────────┤
+│ Context: strip with four numbers + "See more"    │
 └──────────────────────────────────────────────────┘
 ```
 
@@ -184,7 +181,7 @@ Grids are defined in `src/styles/layout.css` and `src/styles/context.css`. Ancho
 
 ## Context section (`src/components/impact`)
 
-Right after the hero, the Context section bridges the problem and the profile. Its four blocks come from `src/content/impact/context.ts` (`ContextBlock`: pillar, figure, what the figure counts, problem, "where I come in", in-page proof links, optional note, sources) and follow the pattern figure → problem → where I come in → proof on this site. Blocks are ordered by pillar, and `tests/impact.test.ts` checks that order, the localized fields, https sources and the headline figures; `tests/i18n.test.ts` checks that every proof link points at an anchor that exists (`#exp-<id>`, `#service-<id>`, `#project-<id>`).
+At the end of the page, the Context section bridges the problem and the profile. It shows a strip with the four numbers (`value` plus `valueNote`) and a `<details>` "See more" that holds the statue and the full blocks. The four blocks come from `src/content/impact/context.ts` (`ContextBlock`: pillar, figure, what the figure counts, problem, "where I come in", in-page proof links, optional note, sources) and follow the pattern figure → problem → where I come in → proof on this site. Blocks are ordered by pillar, and `tests/impact.test.ts` checks that order, the localized fields, https sources and the headline figures; `tests/i18n.test.ts` checks that every proof link points at an anchor that exists (`#exp-<id>`, `#service-<id>`, `#project-<id>`).
 
 The comment at the top of `context.ts` records, for each figure, the date it was checked, what was read and where, what did not open, and what was discarded. In short (2026-12-13): CNJ *Justiça em Números 2026* figures were checked in two secondary sources because cnj.jus.br refused automated reading; the IBPT count was read on ibpt.org.br; each of the four court fines was read on its own page; Resolution CNJ 615/2025 was confirmed through a TJDFT analysis; "157 AI projects in 43 courts" and "13 attacks in 18 months" were discarded because their sources could not be read.
 
@@ -206,11 +203,11 @@ The packages are used only by the script and are not project dependencies. Data:
 
 - `public/favicon.png` is the black mark centered on a transparent square (256 px); `apple-touch-icon.png` keeps the white mark on a dark tile, because iOS fills transparent icons with black.
 - Profile links are icon pills in the hero's identity card (`src/components/Icons.tsx`). GitHub and ORCID paths come from simple-icons (CC0, inline SVG); the Lattes button uses the supplied mark (`src/assets/lattes-mask.png`) as a CSS mask so it takes the current color; the LinkedIn, e-mail, pause and play glyphs are simplified in-house drawings. Swap any of them by editing its small component.
-- The theme is light-first (frosted glass over a grainy gray photograph, graphite text, blood-red accent, the photo in the hero frame). A dark token set is kept under `:root[data-theme="dark"]` in `src/styles/tokens.css` for a future toggle; it is not active.
+- The theme is light-first (frosted glass over a grainy gray photograph, black text, red #DF0202 accent, silver #B4BAC5, the photo in the hero frame). A dark token set is kept under `:root[data-theme="dark"]` in `src/styles/tokens.css` for a future toggle; it is not active.
 
 ## Language behavior
 
-- English is always the initial render. A previously chosen language is restored right after mount from `localStorage` (`portfolio.locale`). No geolocation is used.
+- The language is chosen by `pickLocale` (`src/i18n/locales.ts`): the saved preference (`localStorage`, `portfolio.locale`) first, then the browser language (`en*` → English, `pt*` → Português-BR), otherwise the fallback, Português-BR. The static HTML (`index.html`, meta tags, `<noscript>`) stays in English. No geolocation is used.
 - Switching updates `<html lang>`, the document title, the meta description, and Open Graph tags without reloading. The reading position is preserved.
 - The switch is a button group with `aria-pressed` and accessible names, operable by keyboard.
 
@@ -246,7 +243,7 @@ npm run build && npm run preview
 - Every block of text sits on glass: the photograph runs from dark gray to near white and is never read on directly. Glass opacities in `tokens.css` are set against the darkest blurred pixel of the photograph that each surface can pass over.
 - `prefers-reduced-motion` disables transitions, smooth scrolling and the map animation.
 - Colors are defined as tokens in `src/styles/tokens.css`.
-- System font stack (SF Pro on Apple devices, Segoe UI / Inter / Roboto elsewhere).
+- Fonts: Archivo Black (headings), Space Mono (labels), Poppins (text), self-hosted via `@fontsource`; the system font stack is the fallback in `--font-sans`, `--font-display` and `--font-mono`.
 
 ## Verification performed
 
