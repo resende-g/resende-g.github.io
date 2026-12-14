@@ -1,6 +1,6 @@
 # Gabriel Almeida Resende — Portfolio
 
-Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. Frosted glass over a grainy gray photograph, with the owner's photo, cut in a circle, inside the hero frame; graphite text and blood-red accents.
+Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. The page sustains one pitch: *Brazilian justice has become a data system; I make sure that data, and the AI that reads it, is correct, complete and protected*, organized in three pillars, always in this order: legal data quality → legal AI evaluation → security and access (IAM/LGPD). Frosted glass over a grainy gray photograph, with the owner's photo, cut in a circle, inside the hero frame; graphite text and blood-red accents.
 
 Static site, hosted for free on GitHub Pages, designed for incremental evolution.
 
@@ -45,11 +45,12 @@ No analytics, telemetry, fonts, or scripts are loaded from third parties. The si
 │   │   ├── research.ts            # Interests, groups, publications, identifiers
 │   │   ├── skills.ts
 │   │   ├── contact.ts
-│   │   ├── services.ts            # Services offered to clients and recruiters (Services panel)
-│   │   └── impact/                # Data modules: justice.ts, cyber.ts (figures + sources), brazilOutline.ts (generated)
+│   │   ├── services.ts            # Services, one per pillar (Services panel)
+│   │   ├── pillars.ts             # The three pillars, in canonical order
+│   │   └── impact/                # Context section: context.ts (four blocks + sources), justice.ts (2024 comparison), sources.ts, brazilOutline.ts (generated)
 │   ├── hooks/                     # useReducedMotion, useInView
-│   ├── components/                # Header, Hero, Panel, impact/*, sections/*
-│   └── styles/                    # tokens.css, base.css, glass.css, layout.css, impact.css
+│   ├── components/                # Header, Hero, ProofStrip, PillarChip, Panel, impact/*, sections/*
+│   └── styles/                    # tokens.css, base.css, glass.css, layout.css, context.css
 ├── scripts/build-brazil-outline.mjs # Regenerates src/content/impact/brazilOutline.ts from Natural Earth polygons
 └── tests/                         # i18n.test.ts, impact.test.ts
 ```
@@ -101,22 +102,24 @@ Append an entry to `src/content/projects.ts`:
   name: 'My Project',
   description: { en: '…', 'pt-BR': '…' },
   technologies: ['TypeScript'],
-  status: 'prototype',          // 'experimental' | 'prototype' | 'mvp' | 'firstRelease'
+  status: 'prototype',          // 'planning' | 'experimental' | 'prototype' | 'mvp' | 'firstRelease' | 'professional'
+  pillars: ['aiEvaluation'],     // 'legalData' | 'aiEvaluation' | 'securityIam', in that order; may be empty
+  connection: { en: '…', 'pt-BR': '…' },    // optional "Connection with my work", shown highlighted
   contribution: { en: '…', 'pt-BR': '…' },  // optional
-  repositoryUrl: 'https://github.com/…',
+  repositoryUrl: 'https://github.com/…',     // optional only for professional work (status 'professional')
   demoUrl: 'https://…',         // optional; only if documented in the project's README
   icon: 'projects/my-project.png', // local image copied to public/projects/
   modules: [],                   // optional architecture displayed within the parent card
 }
 ```
 
-Project icons live in `public/projects/` so the portfolio does not depend on expiring external image URLs. A `modules` array renders component responsibilities and statuses inside the parent project card, keeping one system as one portfolio project.
+The first entry is an anonymized case study (`caseStudy`: method, what was automated, transferable skills) with status `professional` and no repository; it follows the same confidentiality rule as `experience.ts`. Project icons live in `public/projects/` so the portfolio does not depend on expiring external image URLs. A `modules` array renders component responsibilities and statuses inside the parent project card, keeping one system as one portfolio project.
 
 To add a status value, extend `ProjectStatus` and add its label under `projects.statusValues` in both dictionaries.
 
 ### Services and availability
 
-`src/content/services.ts` lists what clients and recruiters can hire for (title, description, deliverables, optional evidence note). Only offer what the curriculum or projects on the site support. The Services panel ends with an e-mail/LinkedIn call to action. The availability badge above the name in the hero comes from `profile.availability` in `src/content/profile.ts`; set it to `null` to hide it.
+`src/content/services.ts` lists what clients and recruiters can hire for, one card per pillar (title, description, deliverables, optional evidence note); each card has the anchor `#service-<id>`. Only offer what the curriculum or projects on the site support. The Services panel ends with an e-mail/LinkedIn call to action. The availability badge above the name in the hero comes from `profile.availability` in `src/content/profile.ts`; set it to `null` to hide it.
 
 ### Adding a publication
 
@@ -124,7 +127,7 @@ Append to `publications` in `src/content/research.ts` (title, venue, year, optio
 
 ### Photograph in the hero
 
-`src/assets/profile.webp` (800×800) and `profile-small.webp` (400×400) are a square head-and-shoulders crop of the owner's photo, without metadata. `Hero.tsx` serves them with `srcset`, and CSS cuts them in a circle with a white rim (`.hero__photo`): beside the identity text from 860px, a smaller circle above it on narrower screens. The alt text is `hero.photoAlt` in the dictionaries. To change the photo, replace both files with square crops.
+`src/assets/profile.webp` (800×800) and `profile-small.webp` (400×400) are a square head-and-shoulders crop of the owner's photo, without metadata. `Hero.tsx` serves them with `srcset`, and CSS cuts them in a circle with a white rim (`.hero__photo`): beside the identity text from 860px, a smaller circle above it on narrower screens. The alt text is `hero.photoAlt` in the dictionaries (glasses, white shirt, black tie, brick wall). Under the pitch, `profile.credentials` renders one line of credentials, and `profile.proofs` feeds the proof strip right below the hero. To change the photo, replace both files with square crops.
 
 ### Search and link previews
 
@@ -148,7 +151,7 @@ A "Download CV" action appears in the hero, next to the other actions, for each 
 
 ## Layout
 
-Page order (all widths): hero → curriculum → projects → research → impact section (data modules). The header navigation follows the same order (`NAV_IDS` in `src/config/site.ts`).
+Page order (all widths): hero → proof strip → context → curriculum → projects → services → research. The header navigation follows the same order (`NAV_IDS` in `src/config/site.ts`), from Context on. Recruiters meet the problem and the experience before the services offered to clients.
 
 Header: one floating glass capsule on the right with the section links (small uppercase) and the language switch; there is no brand block. Below 768px it becomes a menu behind a toggle button (`aria-expanded`, `aria-controls`); a link, Escape (focus returns to the toggle) or a press outside the header closes it.
 
@@ -158,35 +161,37 @@ Hero: one large glass frame, after the reference design, that starts behind the 
 ┌──────────────────────────┬───────────────────────┐
 │ Hero frame: identity     │ Photo (circle)        │
 ├──────────────────────────┴───────────────────────┤
+│ Proof strip (four short items)                   │
+├──────────────────────────────────────────────────┤
+│ Context header (title, lead, statue)             │
+├────────────────────────┬─────────────────────────┤
+│ Block 1: legal data    │ Block 2: legal data     │
+│ Block 3: AI evaluation │ Block 4: security & IAM │
+├────────────────────────┴─────────────────────────┤
 │ Curriculum: experience (role | text from 1024px), │
 │ education, certifications, skills                │
 ├──────────────────────────────────────────────────┤
-│ Projects (cards in two columns from ~1000px)     │
+│ Projects: case study (full width), then cards    │
+│ in two columns from ~1000px                      │
+├──────────────────────────────────────────────────┤
+│ Services: three cards, one per pillar (≥900px)   │
 ├──────────────────────────────────────────────────┤
 │ Research: groups | interests, identifiers        │
-├────────────────────────┬─────────────────────────┤
-│ Justice (BR vs. EU)    │ Cybersecurity in Brazil │
-└────────────────────────┴─────────────────────────┘
+└──────────────────────────────────────────────────┘
 ```
 
-Grids are defined in `src/styles/layout.css` and `src/styles/impact.css`. Anchors land below the sticky header through `scroll-padding-top`, using the header height that `Header.tsx` measures into `--header-offset`; the hero frame uses the same value to start behind the header.
+Grids are defined in `src/styles/layout.css` and `src/styles/context.css`. Anchors land below the sticky header through `scroll-padding-top`, using the header height that `Header.tsx` measures into `--header-offset`; the hero frame uses the same value to start behind the header.
 
-## Impact modules (`src/components/impact`)
+## Context section (`src/components/impact`)
 
-Two short modules close the page, after Research. They give context for the CV; they are not a dashboard. Their figures live in `src/content/impact/*.ts`, each with unit, period, scope and source, and are covered by `tests/impact.test.ts`. The comments at the top of those files record how each number was verified and what could not be verified.
+Right after the hero, the Context section bridges the problem and the profile. Its four blocks come from `src/content/impact/context.ts` (`ContextBlock`: pillar, figure, what the figure counts, problem, "where I come in", in-page proof links, optional note, sources) and follow the pattern figure → problem → where I come in → proof on this site. Blocks are ordered by pillar, and `tests/impact.test.ts` checks that order, the localized fields, https sources and the headline figures; `tests/i18n.test.ts` checks that every proof link points at an anchor that exists (`#exp-<id>`, `#service-<id>`, `#project-<id>`).
 
-### Justice: Brazil and the European Union (`justice.ts`)
+The comment at the top of `context.ts` records, for each figure, the date it was checked, what was read and where, what did not open, and what was discarded. In short (2026-12-13): CNJ *Justiça em Números 2026* figures were checked in two secondary sources because cnj.jus.br refused automated reading; the IBPT count was read on ibpt.org.br; each of the four court fines was read on its own page; Resolution CNJ 615/2025 was confirmed through a TJDFT analysis; "157 AI projects in 43 courts" and "13 attacks in 18 months" were discarded because their sources could not be read.
 
-- Reference year **2024**, from CNJ's *Justiça em Números 2025* and its international comparison built on CEPEJ data; starting point was the ConJur report of 25 Sep 2025. Rates are **per 100 inhabitants** (the report prints "per 100 thousand", which the arithmetic rules out: 39.4 M new cases over ~212 M inhabitants ≈ 18.5 per 100).
-- Two indicators are charted: new cases per 100 inhabitants and new cases per judge. The statue (`JusticeStatue.tsx`) is a geometric SVG illustration of Ceschiatti's *A Justiça* in front of the STF: its silhouette and shade planes are traced from a cut-out photograph with `scripts/trace-statue.py` (numpy + Pillow; the photograph is not in the repository), and the blindfold and sword are drawn on top.
-- Bars grow when the chart enters the viewport (complete from the start with `prefers-reduced-motion`). The values are always the real figures in the DOM, so screen readers and reader modes never read a placeholder.
-- A newer edition exists (*Justiça em Números 2026*, base year 2025). The module keeps 2024 on purpose; migrate figures and sources together.
-
-### Cybersecurity in Brazil (`cyber.ts`, `BrazilMap.tsx`)
-
-- **The map is a simulation.** `BrazilMap.tsx` draws Brazil's outline (`brazilOutline.ts`, Natural Earth 1:50m, simplified) as a glass slab on a 2D canvas and animates synthetic silver streaks "falling" onto random points inside it, generated by a seeded PRNG in `brazilMap.ts`. Nothing is fetched; no telemetry, no real-time data. The note under the map says so in the interface; keep it. Do not present it as monitoring.
-- The animation is always running by default while the map is on screen and the tab is visible. A small icon-only control (28px, named "Pause animation"/"Resume animation") keeps it pausable, as WCAG 2.2.2 requires for automatic motion longer than five seconds; frames are capped at ~30/s and the pixel ratio at 2. With `prefers-reduced-motion`, or when a 2D context is unavailable, a static SVG version with a few fixed streaks is rendered with a one-line explanation.
-- **Figures** come from the executive summary of Brasscom's *Relatório de Cibersegurança 2025: Panorama e Insights* (July 2025): attack attempts against Brazil in 2023, average data-breach cost in Brazil in 2024 (US dollars), projected investment 2025–2028 and the most common attack. Each tile states its period; the report compiles third-party data, and its underlying sources could not be read from the build environment.
+- **Statue.** `JusticeStatue.tsx` is a geometric SVG illustration of Ceschiatti's *A Justiça* in front of the STF, in the section header: its silhouette and shade planes are traced from a cut-out photograph with `scripts/trace-statue.py` (numpy + Pillow; the photograph is not in the repository), and the blindfold and sword are drawn on top.
+- **International comparison, 2024.** A collapsible detail of the first block (`JusticeComparison.tsx`, data in `justice.ts`): new cases per 100 inhabitants and per judge, Brazil vs. EU, from *Justiça em Números 2025* (base year 2024) with CEPEJ data. Rates are **per 100 inhabitants** (the ConJur report prints "per 100 thousand", which the arithmetic rules out: 39.4 M new cases over ~212 M inhabitants ≈ 18.5 per 100). The 2026 coverage gives no matching EU figures, so the comparison stays on 2024 and says so. Bars grow when the opened chart enters the viewport (complete from the start with `prefers-reduced-motion`); the real values are always in the DOM.
+- **Brazil outline.** The security block shows Brazil's outline (`brazilOutline.ts`, Natural Earth 1:50m, simplified) as a small static glass slab (`BrazilOutline.tsx`). It is decorative and hidden from assistive technology; it carries no data and no simulated events. The former animated map of synthetic events was removed on 2026-12-13.
+- **Brasscom.** The headline figure of the security block and its secondary note come from the executive summary of Brasscom's *Relatório de Cibersegurança 2025: Panorama e Insights* (July 2025), verified through search excerpts on 2026-10-27.
 
 ### Regenerating the Brazil outline
 
@@ -248,12 +253,12 @@ npm run build && npm run preview
 - `npm run check` (typecheck, 22 unit tests, production build) passes.
 - Text contrast measured per pixel on rendered frames (text made transparent, same WebGL frame) at 320, 390 and 1440px, top to bottom, and with reduced motion: no line below 4.5:1 (3:1 for large text). Re-measured after the glass redesign at 1440×900 with the hero at the top and with the Cybersecurity module over the darkest corner of the background: lowest line 4.86:1 (hero lowest 6.2:1); the worst case for every surface is also computed from the darkest blurred pixel of the background (comments in `tokens.css`).
 - Header after the glass redesign: capsules align (40 px wide screens, 44 px narrow); the menu opens and closes by its toggle, a link, Escape (focus back on the toggle) and a press outside the header, and anchors land below the header; no horizontal overflow at 320, 390, 768, 1024 and 1440px in both languages.
-- Headless Chromium checks (desktop 1440px and 1280px, iPhone-sized 390px, in both languages): no horizontal overflow; single `h1`; every `<img>` has `alt`; no reference to a profile photo; `rel="noopener noreferrer"` on every new-tab link; the five profile links point to the expected URLs; the Brazil map canvas has an accessible name and the simulation notice is present; the pause button works by keyboard and announces its state; the map loop issues no frames while it is off screen; with `prefers-reduced-motion` and when the 2D context is unavailable the static SVG map is rendered with its explanation.
+- Headless Chromium checks (desktop 1440px and 1280px, iPhone-sized 390px, in both languages): no horizontal overflow; single `h1`; every `<img>` has `alt`; no reference to a profile photo; `rel="noopener noreferrer"` on every new-tab link; the five profile links point to the expected URLs.
+- 2026-12-13, after the repositioning (Context after the hero, pillars, case study, services by pillar): headless Chrome at 1440×900 and 390×844 in both languages: no horizontal overflow, single `h1`, every `<img>` has `alt`, every in-page anchor resolves. Contrast was not re-measured; new text uses the existing tokens (`--text`, `--text-muted`, `--text-subtle`, `--accent`) on the same glass surfaces.
 
 ## Known limitations and pending tasks
 
-- **Impact figures were verified through search-engine excerpts** of the primary pages (CNJ, Brasscom) and the ConJur report, because those hosts were not reachable from the build environment; the reference year of the European (CEPEJ) figures inside the CNJ comparison is not stated in the module, and the third-party studies behind Brasscom's summary could not be read. Open the CNJ executive summary and the Brasscom report once and confirm the values in `src/content/impact/*.ts`.
-- **The Brazil map has no data source by design.** Connecting it to a real feed would require a public, licensed, documented API (Kaspersky's map does not offer one) and a static-site-compatible way to fetch it; keep the simulation labelling until then.
+- **Context figures from CNJ were checked in secondary sources** (Projuris, Judit, TJDFT), because cnj.jus.br and atos.cnj.jus.br refused automated reading (HTTP 403). Open the *Justiça em Números 2026* report and Resolution 615/2025 once in a browser and confirm the values in `src/content/impact/context.ts`; the CNJ AI mapping (Nov 2025) could then bring back a figure on AI projects in the courts. The Brasscom figures still rest on search excerpts.
 - **Dark theme:** not active; tokens are kept for a future toggle.
 - **CV downloads:** no PDF is included. The bilingual CV used as the content source was not added because publication was not explicitly authorized; add approved files under `public/cv/` and reference them in `src/config/site.ts`.
 - **External links:** GitHub repository links were verified. LinkedIn, ORCID, Lattes, and the CARB demo URL are taken from the CV and the project READMEs; they could not be opened from the build environment and should be checked once in a browser.

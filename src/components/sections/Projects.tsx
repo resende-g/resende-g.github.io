@@ -19,6 +19,13 @@ function CaseStudyBody({ project }: { project: Project }) {
       </ol>
       <h4 className="item__label">{t.projects.caseStudy.automated}</h4>
       <p className="item__text case-study__text">{tr(study.automated)}</p>
+      <ul className="chips" aria-label={t.projects.technologies}>
+        {project.technologies.map((tech) => (
+          <li key={tech} className="chip">
+            {tech}
+          </li>
+        ))}
+      </ul>
       <h4 className="item__label">{t.projects.caseStudy.skills}</h4>
       <ul className="chips">
         {study.skills.map((skill, index) => (
@@ -107,13 +114,15 @@ export function Projects() {
                   </ul>
                 </details>
               )}
-              <ul className="chips" aria-label={t.projects.technologies}>
-                {project.technologies.map((tech) => (
-                  <li key={tech} className="chip">
-                    {tech}
-                  </li>
-                ))}
-              </ul>
+              {!project.caseStudy && (
+                <ul className="chips" aria-label={t.projects.technologies}>
+                  {project.technologies.map((tech) => (
+                    <li key={tech} className="chip">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              )}
               {(project.repositoryUrl || project.demoUrl) && (
                 <div className="item__actions">
                   {project.repositoryUrl && (
