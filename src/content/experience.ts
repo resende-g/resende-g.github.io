@@ -91,12 +91,30 @@ export const experience: ExperienceEntry[] = [
     period: { en: 'Sep 2022 – Oct 2025', 'pt-BR': 'set. 2022 – out. 2025' },
     highlights: [
       {
-        en: 'End-user technical support and IT infrastructure management at a large healthcare institution, including system deployment and monitoring of performance, storage and network.',
-        'pt-BR': 'Suporte técnico a usuários e gestão da infraestrutura de TI de instituição de saúde de grande porte, incluindo implantação de sistemas e monitoramento de desempenho, armazenamento e rede.',
+        en: 'Vulnerability management and remediation with Microsoft Defender.',
+        'pt-BR': 'Gestão e tratamento de vulnerabilidades com Microsoft Defender.',
+      },
+      // TODO(Resende): informar quantos dispositivos eram geridos pelo Intune (nao confirmado; nao afirmar cobertura do parque inteiro).
+      {
+        en: 'Device management and policy enforcement with Microsoft Intune.',
+        'pt-BR': 'Gerenciamento de dispositivos e aplicação de políticas com Microsoft Intune.',
       },
       {
-        en: 'Vulnerability management, phishing incident handling and security awareness training for employees.',
-        'pt-BR': 'Gestão de vulnerabilidades, tratamento de incidentes de phishing e treinamentos de conscientização em segurança da informação.',
+        en: 'Operation and monitoring of a Cloudflare WAF to protect web applications.',
+        'pt-BR': 'Operação e monitoramento de WAF com Cloudflare para proteção de aplicações web.',
+      },
+      // TODO(Resende): informar quantas pessoas foram treinadas (nao confirmado).
+      {
+        en: 'Phishing incident handling and security awareness training for employees.',
+        'pt-BR': 'Tratamento de incidentes de phishing e treinamentos de conscientização em segurança para colaboradores.',
+      },
+      {
+        en: 'Support in aligning controls with ISO/IEC 27001 and in meeting compliance demands together with the legal department.',
+        'pt-BR': 'Apoio à adequação de controles à ISO/IEC 27001 e às demandas de compliance junto ao setor jurídico.',
+      },
+      {
+        en: 'Administration of the OS image deployment server, monitoring of performance, storage and network, and user support for a fleet of 3,000 desktops and more than 400 notebooks.',
+        'pt-BR': 'Administração de servidor de deploy de imagens de SO, monitoramento de desempenho, armazenamento e rede, e suporte a usuários num parque de 3.000 desktops e mais de 400 notebooks.',
       },
     ],
   },
