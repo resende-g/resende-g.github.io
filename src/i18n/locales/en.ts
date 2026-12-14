@@ -31,7 +31,7 @@ export const en = {
     profilesLabel: 'Professional and academic profiles',
   },
   panels: {
-    services: { title: 'Services', lead: 'What I can do for your team or project, based on the experience and projects shown on this page.' },
+    services: { title: 'Services', lead: 'Evidence, traceability and control run through the three pillars. This is what I can do for your team or project, based on the experience and projects shown on this page.' },
     projects: { title: 'Projects', lead: 'A case study from my professional work, then public repositories. Descriptions follow each project’s README; status reflects what is documented there.' },
     curriculum: { title: 'Curriculum', lead: 'Professional experience, academic background, and skills.' },
     research: { title: 'Research', lead: 'Academic activities, research interests, and identifiers.' },

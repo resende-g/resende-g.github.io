@@ -119,8 +119,8 @@ export const projects: Project[] = [
     status: 'firstRelease',
     pillars: ['securityGrc'],
     connection: {
-      en: 'Access control in practice: mandatory TOTP, RBAC, deny-by-default Row Level Security and audit logs. Applied to a student association’s data, with its processing mapped to the LGPD.',
-      'pt-BR': 'Controle de acesso na prática: TOTP obrigatório, RBAC, Row Level Security deny-by-default e logs de auditoria. Aplicado a dados de uma entidade estudantil, com o tratamento mapeado para a LGPD.',
+      en: 'Access control in practice: mandatory TOTP, RBAC, deny-by-default Row Level Security and audit logs for traceability. Applied to a student association’s data, with its processing mapped to the LGPD.',
+      'pt-BR': 'Controle de acesso na prática: TOTP obrigatório, RBAC, Row Level Security deny-by-default e logs de auditoria para rastreabilidade. Aplicado a dados de uma entidade estudantil, com o tratamento mapeado para a LGPD.',
     },
     contribution: {
       en: 'Developed alongside the technology directorship at CARB (Dec 2024 – Nov 2026), where I maintained the association’s IT infrastructure and website.',
@@ -141,8 +141,8 @@ export const projects: Project[] = [
     status: 'experimental',
     pillars: ['aiEvaluation', 'securityGrc'],
     connection: {
-      en: 'AI governance applied: personal memory with provenance and deletion, scoped permissions with human approval for sensitive actions, and reproducible model evaluation.',
-      'pt-BR': 'Governança de IA aplicada: memória pessoal com proveniência e exclusão, permissões com escopo e aprovação humana para ações sensíveis, e avaliação reproduzível de modelos.',
+      en: 'AI governance applied, with traceability and control: personal memory with provenance and deletion, scoped permissions with human approval for sensitive actions, and reproducible model evaluation.',
+      'pt-BR': 'Governança de IA aplicada, com rastreabilidade e controle: memória pessoal com proveniência e exclusão, permissões com escopo e aprovação humana para ações sensíveis, e avaliação reproduzível de modelos.',
     },
     modules: [
       {

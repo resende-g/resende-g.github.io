@@ -29,7 +29,7 @@ export const ptBR: Dictionary = {
     profilesLabel: 'Perfis profissionais e acadêmicos',
   },
   panels: {
-    services: { title: 'Serviços', lead: 'O que posso fazer pela sua equipe ou projeto, com base na experiência e nos projetos apresentados nesta página.' },
+    services: { title: 'Serviços', lead: 'Evidência, rastreabilidade e controle ligam os três pilares. Isto é o que posso fazer pela sua equipe ou projeto, com base na experiência e nos projetos apresentados nesta página.' },
     projects: { title: 'Projetos', lead: 'Um estudo de caso da minha atuação profissional e, depois, repositórios públicos. As descrições seguem o README de cada projeto; a situação reflete o que está documentado ali.' },
     curriculum: { title: 'Currículo', lead: 'Experiência profissional, formação acadêmica e competências.' },
     research: { title: 'Pesquisa', lead: 'Atividades acadêmicas, interesses de pesquisa e identificadores.' },
