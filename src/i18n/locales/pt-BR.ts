@@ -100,6 +100,7 @@ export const ptBR: Dictionary = {
     title: 'Contexto: a Justiça brasileira é um sistema de dados',
     lead: 'Quatro números públicos mostram onde os dados da Justiça, e as IAs que os leem, podem falhar, e onde o meu trabalho entra.',
     statueAlt: 'Ilustração estilizada da estátua “A Justiça”, de Alfredo Ceschiatti, em frente ao Supremo Tribunal Federal, em Brasília: figura sentada, com os olhos vendados e uma espada sobre o colo.',
+    seeMore: 'Ver mais',
     myRole: 'Onde eu entro',
     evidence: 'Prova nesta página',
     sources: 'Fontes',

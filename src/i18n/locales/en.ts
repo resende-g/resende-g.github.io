@@ -102,6 +102,7 @@ export const en = {
     title: 'Context: Brazilian justice runs on data',
     lead: 'Four public figures show where court data, and the AI that reads it, can fail, and where my work comes in.',
     statueAlt: 'Stylized illustration of the statue “A Justiça” by Alfredo Ceschiatti, in front of the Supreme Federal Court in Brasília: a seated, blindfolded figure with a sword across her lap.',
+    seeMore: 'See more',
     myRole: 'Where I come in',
     evidence: 'Proof on this page',
     sources: 'Sources',

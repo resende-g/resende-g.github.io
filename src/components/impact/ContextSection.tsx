@@ -28,7 +28,6 @@ function Block({ block }: { block: ContextBlock }) {
           <h3 id={headingId} className="ctx-block__value">
             {tr(block.value)}
           </h3>
-          <p className="ctx-block__value-note">{tr(block.valueNote)}</p>
         </div>
         {figure && <div className="ctx-block__figure">{figure}</div>}
       </div>
@@ -54,29 +53,39 @@ function Block({ block }: { block: ContextBlock }) {
 }
 
 /**
- * Context, right after the hero: the bridge from the problem to the profile. Four blocks in the pattern
- * figure → problem → where I come in → proof on this site, ordered by pillar.
+ * Context, at the end of the page: the bridge from the problem to the profile. A strip with the four figures and what
+ * each counts; the full blocks (problem → where I come in → proof → sources), the statue and the verified notes sit
+ * behind "See more". Blocks are ordered by pillar.
  */
 export function ContextSection() {
-  const { t } = useI18n();
+  const { t, tr } = useI18n();
   return (
     <section className="context" id="context" aria-labelledby="context-title">
       <header className="context__header glass">
-        <div className="context__intro">
-          <h2 id="context-title" className="context__title">
-            {t.context.title}
-          </h2>
-          <p className="context__lead">{t.context.lead}</p>
-        </div>
-        <div className="context__statue">
-          <JusticeStatue title={t.context.statueAlt} />
-        </div>
+        <h2 id="context-title" className="context__title">
+          {t.context.title}
+        </h2>
+        <p className="context__lead">{t.context.lead}</p>
+        <ul className="ctx-strip">
+          {contextBlocks.map((block) => (
+            <li key={block.id} className="ctx-strip__item">
+              <strong className="ctx-strip__value">{tr(block.value)}</strong>
+              <span className="ctx-strip__label">{tr(block.valueNote)}</span>
+            </li>
+          ))}
+        </ul>
+        <details className="ctx-more">
+          <summary className="ctx-more__summary">{t.context.seeMore}</summary>
+          <div className="context__statue">
+            <JusticeStatue title={t.context.statueAlt} />
+          </div>
+          <div className="context__grid">
+            {contextBlocks.map((block) => (
+              <Block key={block.id} block={block} />
+            ))}
+          </div>
+        </details>
       </header>
-      <div className="context__grid">
-        {contextBlocks.map((block) => (
-          <Block key={block.id} block={block} />
-        ))}
-      </div>
     </section>
   );
 }
