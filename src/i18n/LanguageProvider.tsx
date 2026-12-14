@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { dictionaries, type Dictionary } from './index';
-import { DEFAULT_LOCALE, isLocale, type Locale, type Localized } from './locales';
+import { pickLocale, type Locale, type Localized } from './locales';
 
 const STORAGE_KEY = 'portfolio.locale';
 
@@ -15,13 +15,15 @@ interface I18nContextValue {
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 
-function readStoredLocale(): Locale {
+function readInitialLocale(): Locale {
+  let stored: string | null = null;
   try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    return isLocale(stored) ? stored : DEFAULT_LOCALE;
+    stored = window.localStorage.getItem(STORAGE_KEY);
   } catch {
-    return DEFAULT_LOCALE;
+    // Storage may be unavailable; fall through to the browser language.
   }
+  const languages = window.navigator.languages?.length ? window.navigator.languages : [window.navigator.language];
+  return pickLocale(stored, languages);
 }
 
 function writeStoredLocale(locale: Locale): void {
@@ -38,13 +40,8 @@ function setMeta(name: string, content: string, attribute: 'name' | 'property' =
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  // English is always the initial render; a stored preference is applied immediately after mount.
-  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
-
-  useEffect(() => {
-    const stored = readStoredLocale();
-    if (stored !== DEFAULT_LOCALE) setLocaleState(stored);
-  }, []);
+  // The app renders only on the client, so the first render already uses the saved preference or the browser language.
+  const [locale, setLocaleState] = useState<Locale>(readInitialLocale);
 
   useEffect(() => {
     const dictionary = dictionaries[locale];

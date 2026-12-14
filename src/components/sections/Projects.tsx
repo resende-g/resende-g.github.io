@@ -1,5 +1,5 @@
 import { publicPath } from '../../config/site';
-import { projects, type Project } from '../../content/projects';
+import { projects, type Project, type ProjectModule } from '../../content/projects';
 import { format, useI18n } from '../../i18n';
 import { ExternalLink } from '../ExternalLink';
 import { Panel } from '../Panel';
@@ -34,6 +34,54 @@ function CaseStudyBody({ project }: { project: Project }) {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+function ModuleItem({ module }: { module: ProjectModule }) {
+  const { t, tr } = useI18n();
+  return (
+    <li className="project-architecture__module">
+      <div className="project-architecture__head">
+        <strong>{module.name}</strong>
+        <span className="status">{t.projects.statusValues[module.status]}</span>
+      </div>
+      <p>{tr(module.description)}</p>
+      {module.repositoryUrl && module.repositoryLabel && (
+        <div className="project-architecture__actions">
+          <ExternalLink className="link-pill" href={module.repositoryUrl}>
+            {tr(module.repositoryLabel)}
+          </ExternalLink>
+        </div>
+      )}
+    </li>
+  );
+}
+
+/** Modules that already exist are listed; those still in planning stay collapsed. */
+function Modules({ modules }: { modules: ProjectModule[] }) {
+  const { t } = useI18n();
+  const built = modules.filter((module) => module.status !== 'planning');
+  const planned = modules.filter((module) => module.status === 'planning');
+  return (
+    <div className="project-architecture">
+      {built.length > 0 && (
+        <ul className="project-architecture__list">
+          {built.map((module) => (
+            <ModuleItem key={module.name} module={module} />
+          ))}
+        </ul>
+      )}
+      {planned.length > 0 && (
+        <details className="project-architecture__planned">
+          <summary className="item__label">{format(t.projects.plannedModulesToggle, { n: String(planned.length) })}</summary>
+          <ul className="project-architecture__list">
+            {planned.map((module) => (
+              <ModuleItem key={module.name} module={module} />
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   );
 }
@@ -89,31 +137,7 @@ export function Projects() {
                   <dd>{tr(project.contribution)}</dd>
                 </dl>
               )}
-              {project.modules && project.modules.length > 0 && (
-                <details className="project-architecture">
-                  <summary className="item__label">
-                    {format(t.projects.architectureToggle, { n: String(project.modules.length) })}
-                  </summary>
-                  <ul className="project-architecture__list">
-                    {project.modules.map((module) => (
-                      <li key={module.name} className="project-architecture__module">
-                        <div className="project-architecture__head">
-                          <strong>{module.name}</strong>
-                          <span className="status">{t.projects.statusValues[module.status]}</span>
-                        </div>
-                        <p>{tr(module.description)}</p>
-                        {module.repositoryUrl && module.repositoryLabel && (
-                          <div className="project-architecture__actions">
-                            <ExternalLink className="link-pill" href={module.repositoryUrl}>
-                              {tr(module.repositoryLabel)}
-                            </ExternalLink>
-                          </div>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
+              {project.modules && project.modules.length > 0 && <Modules modules={project.modules} />}
               {!project.caseStudy && (
                 <ul className="chips" aria-label={t.projects.technologies}>
                   {project.technologies.map((tech) => (

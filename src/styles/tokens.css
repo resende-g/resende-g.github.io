@@ -1,13 +1,17 @@
 /*
- * Design tokens. Light-first: frosted glass over a grainy gray photograph, graphite text and blood-red accents, with
- * the owner's photo inside the hero frame.
+ * Design tokens. Light-first: frosted glass over a grainy gray photograph, black text and the owner's brand colors
+ * (black #000000, red #DF0202, white #FFFFFF, silver #B4BAC5), with the owner's photo inside the hero frame.
+ * Black, white and gray dominate; red is an accent (fills, borders, dots, bars). Red used as TEXT on glass is the
+ * darker --accent-text, because #DF0202 on the glass is only 2.6:1.
  * A dark set is kept under [data-theme="dark"] for a future toggle; it is not active.
  */
 :root {
   color-scheme: light;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Self-hosted through @fontsource (imported in main.tsx); the system stacks are the fallback while they load. */
+  --font-sans: Poppins, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Archivo Black", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -36,16 +40,22 @@
 
   /*
    * Text always sits on glass. Over the darkest part of the photograph (74/255 once blurred) a --glass-bg surface
-   * keeps --text at 7.6:1, --text-muted at 5.2:1 and --text-subtle at 4.7:1.
+   * is effectively #bababa and keeps --text at 10.9:1, --text-muted at 7.1:1 and --text-subtle at 6.2:1; on the
+   * clearer hero frame (--glass-bg-clear over 115/255, effectively #b2b2b2) they keep 9.9:1, 6.5:1 and 5.6:1.
    */
-  --text: #26282c;
-  --text-muted: #3f4248;
-  --text-subtle: #45484f;
+  --text: #000000;
+  --text-muted: #2b2d31;
+  --text-subtle: #34373c;
 
-  /* Blood red accent, dark enough for white text and for text on the glass. */
-  --accent: #8f0f1c;
+  /*
+   * Brand red #DF0202: fills, borders, dots and bars. White on it is 5.1:1 (buttons). It is NOT used for text on the
+   * glass (2.6:1 on the worst glass). Text in red uses --accent-text, 5.1:1 on the worst glass and 4.7:1 on the hero
+   * frame, so it passes AA at any size.
+   */
+  --accent: #df0202;
+  --accent-text: #8c0000;
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(143, 15, 28, 0.1);
+  --accent-soft: rgba(223, 2, 2, 0.1);
 
   --glass-bg: rgba(255, 255, 255, 0.62);
   /* Hero frame on wide screens: its text column never passes over photograph darker than 115/255 (4.8:1 for
@@ -61,13 +71,14 @@
 
   --surface: rgba(255, 255, 255, 0.55);
   --divider: rgba(30, 32, 36, 0.12);
-  --focus: #b3101f;
+  /* Black ring: 10.9:1 on the worst glass, 21:1 on white (needs 3:1). */
+  --focus: #000000;
   --chip-bg: rgba(30, 32, 36, 0.06);
-  --control-border: rgba(30, 32, 36, 0.42);
+  --control-border: rgba(0, 0, 0, 0.5);
 
   /* Graphite silver used by the Brazil map and the statue */
   --silver: #8d9199;
-  --silver-light: #d9dbdf;
+  --silver-light: #b4bac5;
 }
 
 :root[data-theme="dark"] {
@@ -76,9 +87,10 @@
   --text: #eef0f4;
   --text-muted: #b9bec8;
   --text-subtle: #8f95a1;
-  --accent: #e06b76;
+  --accent: #ff4a4a;
+  --accent-text: #ff7b7b;
   --accent-contrast: #1a0a0c;
-  --accent-soft: rgba(224, 107, 118, 0.16);
+  --accent-soft: rgba(255, 74, 74, 0.16);
   --glass-bg: rgba(38, 41, 48, 0.78);
   --glass-bg-clear: rgba(38, 41, 48, 0.7);
   --glass-bg-strong: rgba(38, 41, 48, 0.88);

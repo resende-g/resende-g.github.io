@@ -29,7 +29,7 @@ describe('context blocks', () => {
     expect(new Set(contextBlocks.map((block) => block.id)).size).toBe(contextBlocks.length);
   });
 
-  it('follows the pillar order (legal data → AI evaluation → security and IAM) and covers all three', () => {
+  it('follows the pillar order (legal data → AI evaluation → security, GRC and privacy) and covers all three', () => {
     const order = contextBlocks.map((block) => PILLAR_IDS.indexOf(block.pillar));
     expect(order.every((value, index) => index === 0 || value >= order[index - 1]!)).toBe(true);
     expect(new Set(contextBlocks.map((block) => block.pillar))).toEqual(new Set(PILLAR_IDS));
