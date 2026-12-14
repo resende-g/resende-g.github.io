@@ -26,7 +26,7 @@ export const profile: Profile = {
   name: 'Gabriel Almeida Resende',
   tagline: [
     { en: 'Legal data & AI', 'pt-BR': 'Dados jurídicos e IA' },
-    { en: 'Security & IAM', 'pt-BR': 'Segurança e IAM' },
+    { en: 'Security, GRC & Privacy', 'pt-BR': 'Segurança, GRC e Privacidade' },
     { en: 'Law & Technology', 'pt-BR': 'Direito e Tecnologia' },
   ],
   summary: {

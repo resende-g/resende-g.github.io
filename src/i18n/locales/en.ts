@@ -4,9 +4,9 @@
  */
 export const en = {
   meta: {
-    title: 'Gabriel Almeida Resende — Legal Data & AI | Security & IAM | Law & Technology',
+    title: 'Gabriel Almeida Resende — Legal Data & AI | Security, GRC & Privacy | Law & Technology',
     description:
-      'Portfolio of Gabriel Almeida Resende: legal data quality, legal AI evaluation and information security with a focus on IAM and LGPD. Open to new opportunities and project-based work.',
+      'Portfolio of Gabriel Almeida Resende: information security with a focus on compliance, GRC and privacy (LGPD), at the intersection of law and technology, with legal data quality and legal AI evaluation as differentiators. Open to new opportunities and project-based work.',
   },
   nav: {
     label: 'Main navigation',

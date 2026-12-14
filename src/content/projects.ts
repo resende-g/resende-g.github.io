@@ -119,8 +119,8 @@ export const projects: Project[] = [
     status: 'firstRelease',
     pillars: ['securityGrc'],
     connection: {
-      en: 'Access control in practice: mandatory TOTP, RBAC, deny-by-default Row Level Security and audit logs. It is the base of my path into IAM, applied to a student association’s data, with its processing mapped to the LGPD.',
-      'pt-BR': 'Controle de acesso na prática: TOTP obrigatório, RBAC, Row Level Security deny-by-default e logs de auditoria. É a base do meu caminho em IAM, aplicada a dados de uma entidade estudantil, com o tratamento mapeado para a LGPD.',
+      en: 'Access control in practice: mandatory TOTP, RBAC, deny-by-default Row Level Security and audit logs. Applied to a student association’s data, with its processing mapped to the LGPD.',
+      'pt-BR': 'Controle de acesso na prática: TOTP obrigatório, RBAC, Row Level Security deny-by-default e logs de auditoria. Aplicado a dados de uma entidade estudantil, com o tratamento mapeado para a LGPD.',
     },
     contribution: {
       en: 'Developed alongside the technology directorship at CARB (Dec 2024 – Nov 2026), where I maintained the association’s IT infrastructure and website.',

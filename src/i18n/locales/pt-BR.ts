@@ -2,9 +2,9 @@ import type { Dictionary } from './en';
 
 export const ptBR: Dictionary = {
   meta: {
-    title: 'Gabriel Almeida Resende — Dados jurídicos e IA | Segurança e IAM | Direito e Tecnologia',
+    title: 'Gabriel Almeida Resende — Dados jurídicos e IA | Segurança, GRC e Privacidade | Direito e Tecnologia',
     description:
-      'Portfólio de Gabriel Almeida Resende: qualidade de dados jurídicos, avaliação de IA jurídica e segurança da informação com foco em IAM e LGPD. Disponível para novas oportunidades e projetos sob demanda.',
+      'Portfólio de Gabriel Almeida Resende: segurança da informação com foco em compliance, GRC e privacidade (LGPD), na interseção entre Direito e tecnologia, com qualidade de dados jurídicos e avaliação de IA jurídica como diferencial. Disponível para novas oportunidades e projetos sob demanda.',
   },
   nav: {
     label: 'Navegação principal',
