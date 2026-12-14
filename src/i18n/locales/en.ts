@@ -60,7 +60,7 @@ export const en = {
     status: 'Status',
     role: 'Contribution',
     architecture: 'Architecture',
-    architectureToggle: 'Architecture ({n} modules)',
+    plannedModulesToggle: 'Planned modules ({n})',
     pillars: 'Pillars',
     connection: 'Connection with my work',
     caseStudy: {

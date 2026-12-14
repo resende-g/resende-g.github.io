@@ -825,12 +825,16 @@
   border-color: #1e2024;
 }
 
-.project-architecture > summary {
+.project-architecture__planned {
+  margin-top: var(--space-3);
+}
+
+.project-architecture__planned > summary {
   cursor: pointer;
   margin-bottom: 0;
 }
 
-.project-architecture[open] > summary {
+.project-architecture__planned[open] > summary {
   margin-bottom: var(--space-3);
 }
 

@@ -58,7 +58,7 @@ export const ptBR: Dictionary = {
     status: 'Situação',
     role: 'Contribuição',
     architecture: 'Arquitetura',
-    architectureToggle: 'Arquitetura ({n} módulos)',
+    plannedModulesToggle: 'Módulos em planejamento ({n})',
     pillars: 'Pilares',
     connection: 'Conexão com minha atuação',
     caseStudy: {
