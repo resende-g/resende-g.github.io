@@ -43,7 +43,10 @@ export const profile: Profile = {
       en: 'Legislation, case law and legal treatises audited against official sources',
       'pt-BR': 'Legislação, jurisprudência e doutrina auditadas contra fontes oficiais',
     },
-    { en: '5 years in IT and information security', 'pt-BR': '5 anos em TI e segurança da informação' },
+    {
+      en: 'Defender, Intune and Cloudflare WAF at a large healthcare institution',
+      'pt-BR': 'Defender, Intune e Cloudflare WAF em instituição de saúde de grande porte',
+    },
     { en: 'Portal with mandatory TOTP, RBAC and RLS', 'pt-BR': 'Portal com TOTP obrigatório, RBAC e RLS' },
     { en: 'LGPD and platforms research (GEDEP/UFBA)', 'pt-BR': 'Pesquisa em LGPD e plataformas (GEDEP/UFBA)' },
   ],
