@@ -30,8 +30,8 @@ CV = {
  ],
  proj=[
   ('Portal CARB (v1.0.0)','Portal full-stack do Centro Acadêmico da Faculdade de Direito da UFBA: React, TypeScript, Supabase/PostgreSQL, autenticação com TOTP, RBAC/RLS e logs de auditoria.'),
-  ('Prometeu','Conversor local de PDF para EPUB 3 em Python, sem telemetria, com CI em macOS e Linux.'),
-  ('d-BMO','Projeto pessoal de IA local-first e segurança: firmware para ESP32-S3 (C++17) com 538 testes automatizados, RAG e avaliação de modelos.'),
+  ('Prometeu','Conversor local de PDF para EPUB 3 que também ingere PDF, EPUB e DOCX como notas Markdown com proveniência; Python, sem telemetria, CI em Linux, macOS e Windows.'),
+  ('d-BMO','Projeto pessoal de IA local-first e segurança: firmware para ESP32-S3 (C++17) com 538 testes automatizados e periféricos validados na bancada, RAG e avaliação de modelos.'),
  ],
  edu=[
   ('Bacharelado em Direito','UFBA – Universidade Federal da Bahia • Em andamento','2022 – previsão 2028'),
@@ -78,8 +78,8 @@ CV = {
  ],
  proj=[
   ('CARB Portal (v1.0.0)','Full-stack portal for the UFBA School of Law student association: React, TypeScript, Supabase/PostgreSQL, TOTP authentication, RBAC/RLS and audit logs.'),
-  ('Prometeu','Local PDF-to-EPUB 3 converter in Python, no telemetry, CI on macOS and Linux.'),
-  ('d-BMO','Personal local-first AI and security project: ESP32-S3 firmware (C++17) with 538 automated tests, RAG and model evaluation.'),
+  ('Prometeu','Local PDF-to-EPUB 3 converter that also ingests PDF, EPUB and DOCX as Markdown notes with provenance; Python, no telemetry, CI on Linux, macOS and Windows.'),
+  ('d-BMO','Personal local-first AI and security project: ESP32-S3 firmware (C++17) with 538 automated tests and peripherals validated on the bench, RAG and model evaluation.'),
  ],
  edu=[
   ('Bachelor of Laws (LL.B.)','UFBA – Federal University of Bahia • In progress','2022 – expected 2028'),
