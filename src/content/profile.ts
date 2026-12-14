@@ -30,8 +30,8 @@ export const profile: Profile = {
     { en: 'Law & Technology', 'pt-BR': 'Direito e Tecnologia' },
   ],
   summary: {
-    en: 'Brazilian justice has become a data system. I make sure that data, and the AI that reads it, is correct, complete and protected.',
-    'pt-BR': 'A Justiça brasileira virou um sistema de dados. Eu garanto que esses dados, e as IAs que os leem, estejam corretos, completos e protegidos.',
+    en: 'Brazilian justice has become a data system. I audit legal data and systems against official sources and security controls, with evidence and traceability.',
+    'pt-BR': 'A Justiça brasileira virou um sistema de dados. Audito dados e sistemas jurídicos contra fontes oficiais e controles de segurança, com evidência e rastreabilidade.',
   },
   credentials: [
     { en: 'Legal Quality Analyst (Jusbrasil, 2026)', 'pt-BR': 'Analista de Qualidade Jurídica (Jusbrasil, 2026)' },

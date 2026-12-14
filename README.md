@@ -1,6 +1,6 @@
 # Gabriel Almeida Resende — Portfolio
 
-Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. The page sustains one pitch: *Brazilian justice has become a data system; I make sure that data, and the AI that reads it, is correct, complete and protected*, organized in three pillars, always in this order: legal data quality → legal AI evaluation → security, GRC and privacy (LGPD). Frosted glass over a grainy gray photograph, with the owner's photo, cut in a circle, inside the hero frame; graphite text and blood-red accents.
+Bilingual (English / Português-BR) professional portfolio: digital CV, technical projects, and academic presentation at the intersection of law, information security, AI evaluation, data quality, and research. The page sustains one pitch: *Brazilian justice has become a data system; I audit legal data and systems against official sources and security controls, with evidence and traceability*, organized in three pillars, always in this order: legal data quality → legal AI evaluation → security, GRC and privacy (LGPD). Frosted glass over a grainy gray photograph, with the owner's photo, cut in a circle, inside the hero frame; graphite text and blood-red accents.
 
 Static site, hosted for free on GitHub Pages, designed for incremental evolution.
 
