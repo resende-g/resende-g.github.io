@@ -96,7 +96,7 @@ export const projects: Project[] = [
     },
     technologies: ['Google Gemini API', 'Next.js', 'TypeScript', 'Supabase', 'Lovable'],
     status: 'prototype',
-    pillars: ['aiEvaluation', 'securityIam'],
+    pillars: ['aiEvaluation', 'securityGrc'],
     contribution: {
       en: 'Team project. I designed the project’s architecture and presented the pitch to the TJBA judges.',
       'pt-BR': 'Projeto em equipe. Formulei a arquitetura do projeto e apresentei o pitch aos jurados do TJBA.',
@@ -117,7 +117,7 @@ export const projects: Project[] = [
     icon: 'projects/carb.png',
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'pgTAP', 'Cloudflare Workers'],
     status: 'firstRelease',
-    pillars: ['securityIam'],
+    pillars: ['securityGrc'],
     connection: {
       en: 'Access control in practice: mandatory TOTP, RBAC, deny-by-default Row Level Security and audit logs. It is the base of my path into IAM, applied to a student association’s data, with its processing mapped to the LGPD.',
       'pt-BR': 'Controle de acesso na prática: TOTP obrigatório, RBAC, Row Level Security deny-by-default e logs de auditoria. É a base do meu caminho em IAM, aplicada a dados de uma entidade estudantil, com o tratamento mapeado para a LGPD.',
@@ -139,7 +139,7 @@ export const projects: Project[] = [
     icon: 'projects/d-bmo.jpg',
     technologies: ['ESP32-S3', 'C++17', 'PlatformIO', 'Ollama', 'RAG', 'QLoRA', 'Hermes (experimental)'],
     status: 'experimental',
-    pillars: ['aiEvaluation', 'securityIam'],
+    pillars: ['aiEvaluation', 'securityGrc'],
     connection: {
       en: 'AI governance applied: personal memory with provenance and deletion, scoped permissions with human approval for sensitive actions, and reproducible model evaluation.',
       'pt-BR': 'Governança de IA aplicada: memória pessoal com proveniência e exclusão, permissões com escopo e aprovação humana para ações sensíveis, e avaliação reproduzível de modelos.',

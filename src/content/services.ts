@@ -58,7 +58,7 @@ export const services: Service[] = [
   },
   {
     id: 'security',
-    pillar: 'securityIam',
+    pillar: 'securityGrc',
     title: { en: 'Information security, IAM and LGPD (technical)', 'pt-BR': 'Segurança da informação, IAM e LGPD (técnico)' },
     description: {
       en: 'Basic security assessment for law firms and small organizations, guided by CIS Controls and ISO/IEC 27001/27002: access control (MFA, role-based profiles, least privilege), phishing awareness and technical support for LGPD compliance. Websites and web systems with authentication, access control and audit trails. Technical work only: it does not replace legal advice.',

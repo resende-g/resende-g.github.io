@@ -821,7 +821,7 @@
 }
 
 /*
- * Pillar chips (legal data, AI evaluation, security & IAM): outlined in the accent, text in the accent, no fill, so
+ * Pillar chips (legal data, AI evaluation, security, GRC & privacy): outlined in the accent, text in the accent, no fill, so
  * red stays in typography and outlines. Distinct from the gray technology chips.
  */
 .pillar {

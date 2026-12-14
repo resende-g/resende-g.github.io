@@ -94,7 +94,7 @@ export const ptBR: Dictionary = {
   pillars: {
     legalData: 'Dados jurídicos',
     aiEvaluation: 'Avaliação de IA',
-    securityIam: 'Segurança e IAM',
+    securityGrc: 'Segurança, GRC e Privacidade',
   },
   context: {
     title: 'Contexto: a Justiça brasileira é um sistema de dados',

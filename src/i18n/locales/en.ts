@@ -96,7 +96,7 @@ export const en = {
   pillars: {
     legalData: 'Legal data',
     aiEvaluation: 'AI evaluation',
-    securityIam: 'Security & IAM',
+    securityGrc: 'Security, GRC & Privacy',
   },
   context: {
     title: 'Context: Brazilian justice runs on data',
