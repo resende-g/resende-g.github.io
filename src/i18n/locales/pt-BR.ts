@@ -49,6 +49,7 @@ export const ptBR: Dictionary = {
   },
   experience: {
     highlightsLabel: 'Destaques',
+    showDetails: 'Ver detalhes',
     present: 'presente',
   },
   projects: {
