@@ -36,7 +36,7 @@ export interface Project {
   /** Proper names stay plain strings; descriptive titles are localized. */
   name: string | Localized;
   description: Localized;
-  /** Local mark under public/; omitted for entries without one (the case study, Esperança). */
+  /** Local mark under public/; omitted for entries without one (the case study). */
   icon?: string;
   /** Background behind the icon: 'dark' for light marks on a transparent background. Default is light. */
   iconTone?: 'light' | 'dark';
@@ -108,6 +108,8 @@ export const projects: Project[] = [
       en: 'Prototype of an AI chatbot for Hackathon+ TJBA 2025 (Challenge 1: citizens’ access to every form of justice). It asks “What is your problem?” in plain language and points the citizen to the right channel: conciliation and mediation, administrative bodies, digital channels or a lawsuit. Accessibility by audio and Libras (Brazilian Sign Language) is part of the design.',
       'pt-BR': 'Protótipo de chatbot de IA do Hackathon+ TJBA 2025 (Desafio 1: acesso do cidadão a todas as formas de justiça). Pergunta “Qual é o seu problema?” em linguagem simples e indica a via adequada: conciliação e mediação, órgãos administrativos, canais digitais ou ação judicial. Acessibilidade por áudio e Libras faz parte do desenho.',
     },
+    icon: 'projects/esperanca.webp',
+    iconTone: 'dark',
     technologies: ['Google Gemini API', 'Next.js', 'TypeScript', 'Supabase', 'Lovable'],
     status: 'prototype',
     pillars: ['aiEvaluation', 'securityGrc'],
