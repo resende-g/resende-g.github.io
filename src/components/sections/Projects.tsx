@@ -147,11 +147,17 @@ export function Projects() {
                   ))}
                 </ul>
               )}
-              {(project.repositoryUrl || project.demoUrl) && (
+              {(project.repositoryUrl || project.demoUrl || project.siteUrl || project.closedSource) && (
                 <div className="item__actions">
                   {project.repositoryUrl && (
                     <ExternalLink className="link-pill" href={project.repositoryUrl}>
                       {t.projects.repository}
+                    </ExternalLink>
+                  )}
+                  {project.closedSource && <span className="item__label">{t.projects.closedSource}</span>}
+                  {project.siteUrl && (
+                    <ExternalLink className="link-pill" href={project.siteUrl}>
+                      {t.projects.site}
                     </ExternalLink>
                   )}
                   {project.demoUrl && (

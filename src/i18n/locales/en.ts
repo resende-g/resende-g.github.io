@@ -32,7 +32,7 @@ export const en = {
   },
   panels: {
     services: { title: 'Services', lead: 'Evidence, traceability and control run through the three pillars. This is what I can do for your team or project, based on the experience and projects shown on this page.' },
-    projects: { title: 'Projects', lead: 'A case study from my professional work, then public repositories. Descriptions follow each project’s README; status reflects what is documented there.' },
+    projects: { title: 'Projects', lead: 'A case study from my professional work, then personal and team projects. Descriptions follow each project’s README; status reflects what is documented there.' },
     curriculum: { title: 'Curriculum', lead: 'Professional experience, academic background, and skills.' },
     research: { title: 'Research', lead: 'Academic activities, research interests, and identifiers.' },
   },
@@ -57,6 +57,8 @@ export const en = {
   projects: {
     repository: 'Source code',
     demo: 'Live prototype',
+    site: 'Project website',
+    closedSource: 'Closed source',
     technologies: 'Technologies',
     status: 'Status',
     role: 'Contribution',
@@ -73,8 +75,10 @@ export const en = {
       planning: 'Planning',
       experimental: 'Experimental',
       prototype: 'Prototype',
+      preMvp: 'Pre-MVP',
       mvp: 'MVP',
       firstRelease: 'First public release',
+      released: 'Released',
       professional: 'Professional experience',
     },
   },

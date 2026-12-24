@@ -2,7 +2,15 @@ import type { Localized } from '../i18n/locales';
 import type { PillarId } from './pillars';
 
 /** `professional` marks work done for an employer, described as method only (no repository). */
-export type ProjectStatus = 'planning' | 'experimental' | 'prototype' | 'mvp' | 'firstRelease' | 'professional';
+export type ProjectStatus =
+  | 'planning'
+  | 'experimental'
+  | 'prototype'
+  | 'preMvp'
+  | 'mvp'
+  | 'firstRelease'
+  | 'released'
+  | 'professional';
 
 export interface ProjectModule {
   name: string;
@@ -43,16 +51,22 @@ export interface Project {
   caseStudy?: CaseStudy;
   /** Internal architecture, rendered inside the same project card. */
   modules?: ProjectModule[];
-  /** Omitted only for professional work, which has no public repository. */
+  /** Omitted only for professional work and closed-source projects, which have no public repository. */
   repositoryUrl?: string;
+  /** Proprietary project with a private repository: the card says so instead of linking to it. */
+  closedSource?: boolean;
+  /** The project's own website, when it is not a running prototype (see demoUrl). */
+  siteUrl?: string;
   /** Only link deployments that the project's own README documents. */
   demoUrl?: string;
 }
 
 /**
- * Descriptions are summarized from each repository's README (checked on 2026-11-12; Prometeu and Esperança re-read on
- * 2026-12-13). Keep them aligned with the repositories; do not add features or results that are not documented there.
+ * Descriptions are summarized from each repository's README (checked on 2026-11-12; Esperança re-read on
+ * 2026-12-13; Prometeu, Acetes, d-BMO, d-BMO Body and CARB on 2026-12-24). Keep them aligned with the repositories; do not add features or results that are not documented there.
  * Contributions not stated in a README come from the owner (Esperança: architecture and pitch, 2026-12-13).
+ * Acetes is proprietary and its repository is private: the owner approved this short public summary on 2026-12-24;
+ * do not add a repository link, screenshots or further detail without asking.
  * The case study describes method only, following the confidentiality rule in experience.ts.
  */
 export const projects: Project[] = [
@@ -134,19 +148,32 @@ export const projects: Project[] = [
     id: 'prometeu',
     name: 'Prometeu',
     description: {
-      en: 'Local converter from text-based PDF to reflowable EPUB 3, with no account, remote service or telemetry. Since version 0.2 it also ingests PDF, EPUB and DOCX as Markdown notes in an Obsidian vault, with provenance (hash, origin and per-paragraph anchors); a hand-edited note is never overwritten, and --force keeps a backup first. In version 0.2.1 the test suite runs in CI on Linux, macOS and Windows; a desktop app is in alpha.',
-      'pt-BR': 'Conversor local de PDF textual para EPUB 3 reflowable, sem conta, serviço remoto ou telemetria. Desde a versão 0.2, também ingere PDF, EPUB e DOCX como notas Markdown num vault do Obsidian, com proveniência (hash, origem e âncoras por parágrafo); nota editada à mão não é sobrescrita, e o --force guarda backup antes. Na versão 0.2.1, a suíte de testes roda na CI em Linux, macOS e Windows; o aplicativo desktop está em alpha.',
+      en: 'Local knowledge engine (version 0.3.5). It turns PDF, EPUB and DOCX into Markdown notes with provenance (hash, origin and per-paragraph anchors) and builds from them a deterministic graph of the statutes, court decisions, public bodies, works and people they cite, with no language model in the core. The graph can be browsed in a local web interface and queried by external AIs through a read-only MCP server. It has a Windows installer; the iPhone app is still being tested. It also converts text-based PDF to EPUB 3. No account and no telemetry: reading, conversion and indexing happen on the user’s machine.',
+      'pt-BR': 'Motor local de conhecimento (versão 0.3.5). Transforma PDF, EPUB e DOCX em notas Markdown com proveniência (hash, origem e âncoras por parágrafo) e monta a partir delas um grafo determinístico das normas, julgados, órgãos, obras e pessoas citados, sem modelo de linguagem no núcleo. O grafo se navega numa interface web local e pode ser consultado por IAs externas por um servidor MCP somente leitura. Tem instalador para Windows; o aplicativo para iPhone ainda está em teste. Também converte PDF textual em EPUB 3. Sem conta e sem telemetria: leitura, conversão e indexação acontecem na máquina do usuário.',
     },
     icon: 'projects/prometeu.png',
     iconTone: 'dark',
-    technologies: ['Python', 'EPUB 3', 'Markdown', 'Obsidian', 'pytest', 'Ruff', 'mypy', 'EPUBCheck'],
-    status: 'mvp',
+    technologies: ['Python', 'SQLite FTS5', 'MCP', 'TypeScript', 'React', 'Markdown', 'EPUB 3', 'pytest', 'GitHub Actions'],
+    status: 'released',
     pillars: ['legalData'],
     connection: {
-      en: 'The same problem I handled in QA of legal treatises: turning PDF into structured text without losing notes, tables and hierarchy. Conversion to Markdown already works; the next step, with an approved design, is a graph extracted by rules, with no language model, that external AIs query through MCP. The AI stays outside.',
-      'pt-BR': 'Mesmo problema que tratei no QA de doutrina: transformar PDF em texto estruturado sem perder notas, tabelas e hierarquia. A conversão para Markdown já funciona; o próximo passo, com design aprovado, é um grafo extraído por regras, sem modelo de linguagem, que IAs externas consultam via MCP. A IA fica do lado de fora.',
+      en: 'The same problem I handled in QA of legal treatises: turning documents into structured text without losing where each passage came from. Every link in the graph points to the file and the excerpt that support it, so what an AI answers from it can be checked at the source.',
+      'pt-BR': 'Mesmo problema que tratei no QA de doutrina: transformar documentos em texto estruturado sem perder de onde veio cada trecho. Cada ligação do grafo aponta para o arquivo e o trecho que a sustentam, e o que uma IA responde a partir dele pode ser conferido na fonte.',
     },
     repositoryUrl: 'https://github.com/resende-g/prometeu',
+    siteUrl: 'https://resende-g.github.io/prometeu/',
+  },
+  {
+    id: 'acetes',
+    name: 'Acetes',
+    description: {
+      en: 'Web crawler that is taught instead of programmed: you show it once, in Chrome, the way to a site’s documents and data, and it repeats the path in bulk, with everything stored on your own machine. Before the MVP (version 0.0.7): tested on Linux and Windows against a local test site, not yet proven on real sites.',
+      'pt-BR': 'Crawler que se ensina em vez de se programar: você mostra uma vez, no Chrome, o caminho até os documentos e dados de um site, e ele repete tudo em massa, com os dados guardados na sua máquina. Antes do MVP (versão 0.0.7): testado no Linux e no Windows contra um site de teste local, ainda não provado em sites reais.',
+    },
+    technologies: ['Python', 'Google Chrome', 'PostgreSQL', 'pytest', 'GitHub Actions'],
+    status: 'preMvp',
+    pillars: ['legalData'],
+    closedSource: true,
   },
   {
     id: 'gedep',
@@ -171,8 +198,8 @@ export const projects: Project[] = [
     id: 'd-bmo',
     name: 'd-BMO (BE MORE DARK)',
     description: {
-      en: 'Personal local-first AI and information-security project: a handheld device plus interface, orchestration, personal memory, document knowledge and model evaluation, with explicit privacy and permission rules. The ESP32-S3 firmware has 538 simulator tests and compiles in CI; on the bench, display, buttons, radio reception, infrared, microphone and SD card already work on the board. The full assistant is not runnable yet.',
-      'pt-BR': 'Projeto pessoal de IA local-first e segurança da informação: dispositivo portátil com interface, orquestração, memória pessoal, conhecimento documental e avaliação de modelos, com regras explícitas de privacidade e permissões. O firmware para ESP32-S3 tem 538 testes em simulador e compila na CI; na bancada, tela, botões, recepção de rádio, infravermelho, microfone e cartão SD já funcionam na placa. O assistente completo ainda não é executável.',
+      en: 'Personal local-first AI and information-security project: a handheld device plus interface, orchestration, personal memory, document knowledge and model evaluation, with explicit privacy and permission rules. The ESP32-S3 firmware has 538 simulator tests and compiles in CI; on the bench, display, buttons, radio reception, infrared, microphone and SD card already work on the board. Since December 2026 the project is organized in four parts (Stomach, Heart, Brain and Body), with Prometeu as the base of the knowledge layer. The full assistant is not runnable yet.',
+      'pt-BR': 'Projeto pessoal de IA local-first e segurança da informação: dispositivo portátil com interface, orquestração, memória pessoal, conhecimento documental e avaliação de modelos, com regras explícitas de privacidade e permissões. O firmware para ESP32-S3 tem 538 testes em simulador e compila na CI; na bancada, tela, botões, recepção de rádio, infravermelho, microfone e cartão SD já funcionam na placa. Desde dezembro de 2026, o projeto se organiza em quatro partes (Stomach, Heart, Brain e Body), com o Prometeu como base da camada de conhecimento. O assistente completo ainda não é executável.',
     },
     icon: 'projects/d-bmo.jpg',
     technologies: ['ESP32-S3', 'C++17', 'PlatformIO', 'Ollama', 'RAG', 'QLoRA', 'Hermes (experimental)'],
@@ -186,8 +213,8 @@ export const projects: Project[] = [
       {
         name: 'd-BMO Body',
         description: {
-          en: 'ESP32-S3 handheld with display, controls, audio and modular firmware; peripherals validated on the bench and a Game Boy Color game running under Retro-Go; the device itself is still being assembled.',
-          'pt-BR': 'Portátil com ESP32-S3, tela, controles, áudio e firmware modular; periféricos validados na bancada e um jogo de Game Boy Color rodando no Retro-Go; a montagem do aparelho segue em andamento.',
+          en: 'ESP32-S3 handheld with display, controls, audio and modular firmware; peripherals validated on the bench and a Game Boy Color game running under Retro-Go; main board schematic drawn; the device itself is still being assembled.',
+          'pt-BR': 'Portátil com ESP32-S3, tela, controles, áudio e firmware modular; periféricos validados na bancada e um jogo de Game Boy Color rodando no Retro-Go; esquema da placa principal desenhado; a montagem do aparelho segue em andamento.',
         },
         status: 'experimental',
         repositoryUrl: 'https://github.com/resende-g/d-BMO-body',
@@ -223,8 +250,8 @@ export const projects: Project[] = [
       {
         name: 'BMO Knowledge',
         description: {
-          en: 'Local document knowledge layer with RAG and verifiable source references.',
-          'pt-BR': 'Camada local de conhecimento documental com RAG e referências verificáveis.',
+          en: 'Local document knowledge layer with verifiable source references, on top of the Prometeu graph; the integration is not implemented yet.',
+          'pt-BR': 'Camada local de conhecimento documental com referências verificáveis, sobre o grafo do Prometeu; a integração ainda não foi implementada.',
         },
         status: 'planning',
       },

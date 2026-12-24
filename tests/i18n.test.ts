@@ -125,9 +125,10 @@ describe('localized content', () => {
     expect(first?.caseStudy?.method.length).toBeGreaterThanOrEqual(4);
   });
 
-  it('gives every public project a repository and valid pillars in canonical order', () => {
+  it('gives every open project a repository, none to closed-source ones, and valid pillars in canonical order', () => {
     for (const project of projects) {
-      if (project.status !== 'professional') expect(project.repositoryUrl).toBeTruthy();
+      if (project.closedSource) expect(project.repositoryUrl).toBeUndefined();
+      else if (project.status !== 'professional') expect(project.repositoryUrl).toBeTruthy();
       const order = project.pillars.map((pillar) => PILLAR_IDS.indexOf(pillar));
       expect(order.every((value) => value >= 0)).toBe(true);
       expect(order.every((value, index) => index === 0 || value > order[index - 1]!)).toBe(true);
@@ -157,6 +158,7 @@ describe('localized content', () => {
     const urls = [...profile.links.map((link) => link.url), ...projects.flatMap((project) => [
       project.repositoryUrl ?? '',
       project.demoUrl ?? '',
+      project.siteUrl ?? '',
       ...(project.modules?.map((module) => module.repositoryUrl ?? '') ?? []),
     ]), ...researchGroups.map((g) => g.url ?? '')];
     for (const url of urls.filter(Boolean)) {
