@@ -26,7 +26,7 @@ export const en = {
     servicesCta: 'Services',
     projectsCta: 'Projects',
     downloadCv: 'Download CV',
-    photoAlt: 'Photo of Gabriel Almeida Resende, wearing glasses, a white shirt and a black tie, in front of a brick wall',
+    photoAlt: 'Photo of Gabriel Almeida Resende, wearing glasses, a white shirt and a red tie, on a gray background',
     proofLabel: 'Highlights',
     profilesLabel: 'Professional and academic profiles',
   },

@@ -24,7 +24,7 @@ export const ptBR: Dictionary = {
     servicesCta: 'Serviços',
     projectsCta: 'Projetos',
     downloadCv: 'Baixar currículo',
-    photoAlt: 'Foto de Gabriel Almeida Resende, de óculos, camisa branca e gravata preta, diante de uma parede de tijolos',
+    photoAlt: 'Foto de Gabriel Almeida Resende, de óculos, camisa branca e gravata vermelha, em fundo cinza',
     proofLabel: 'Destaques',
     profilesLabel: 'Perfis profissionais e acadêmicos',
   },

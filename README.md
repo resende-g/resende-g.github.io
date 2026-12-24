@@ -133,7 +133,7 @@ Append to `publications` in `src/content/research.ts` (title, venue, year, optio
 
 ### Photograph in the hero
 
-`src/assets/profile.webp` (800×800) and `profile-small.webp` (400×400) are a square head-and-shoulders crop of the owner's photo, without metadata. `Hero.tsx` serves them with `srcset`, and CSS cuts them in a circle with a white rim (`.hero__photo`): beside the identity text from 860px, a smaller circle above it on narrower screens. The alt text is `hero.photoAlt` in the dictionaries (glasses, white shirt, black tie, brick wall). Under the pitch, `profile.credentials` renders one line of credentials, and `profile.proofs` feeds the proof strip right below the hero. To change the photo, replace both files with square crops.
+`src/assets/profile.webp` (800×800) and `profile-small.webp` (400×400) are a square head-and-shoulders crop of the owner's photo (sent as a cutout on 2026-12-24 and placed on a neutral gray background), without metadata. `Hero.tsx` serves them with `srcset`, and CSS cuts them in a circle with a white rim (`.hero__photo`): beside the identity text from 860px, a smaller circle above it on narrower screens. The alt text is `hero.photoAlt` in the dictionaries (glasses, white shirt, red tie, gray background). Under the pitch, `profile.credentials` renders one line of credentials, and `profile.proofs` feeds the proof strip right below the hero. To change the photo, replace both files with square crops.
 
 ### Search and link previews
 
