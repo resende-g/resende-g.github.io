@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_LOCALE, FALLBACK_LOCALE, SUPPORTED_LOCALES, dictionaries, format, isLocale, pickLocale } from '../src/i18n';
 import { experience } from '../src/content/experience';
@@ -144,6 +145,17 @@ describe('localized content', () => {
   it('includes the published GEDEP site', () => {
     const gedep = projects.find((project) => project.id === 'gedep');
     expect(gedep?.siteUrl).toBe('https://gedep-marx.github.io/');
+  });
+
+  it('has every project image in public/, with alt text for the screenshots in each locale', () => {
+    for (const project of projects) {
+      for (const file of [project.icon, project.screenshot?.src]) {
+        if (file) expect(existsSync(`public/${file}`), file).toBe(true);
+      }
+      if (project.screenshot) {
+        for (const locale of SUPPORTED_LOCALES) expect(project.screenshot.alt[locale].trim()).not.toBe('');
+      }
+    }
   });
 
   it('links Acetes to its public page, never to the private repository', () => {

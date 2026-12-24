@@ -111,7 +111,8 @@ Append an entry to `src/content/projects.ts`:
   siteUrl: 'https://…',         // optional; the project's own website, already online
   closedSource: true,           // optional; proprietary project, shown with a "Closed source" note and no repository link
   icon: 'projects/my-project.png', // local image copied to public/projects/; add iconTone: 'dark' for light marks
-  wide: true,                    // optional; for long entries: the card takes the whole row, with a second column
+  screenshot: { src: 'projects/screens/my-project.webp', alt: { en: '…', 'pt-BR': '…' } }, // optional; 1280×800 WebP of the opening screen
+  wide: true,                    // optional; for long entries: the card takes the whole row, with a second column for the modules or the screenshot (one or the other)
   modules: [],                   // optional architecture displayed within the parent card
 }
 ```

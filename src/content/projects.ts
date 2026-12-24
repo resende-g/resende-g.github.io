@@ -40,11 +40,13 @@ export interface Project {
   icon?: string;
   /** Background behind the icon: 'dark' for light marks on a transparent background. Default is light. */
   iconTone?: 'light' | 'dark';
+  /** Opening screen of the project's site or app, 1280×800 (16:10), under public/projects/screens/. */
+  screenshot?: { src: string; alt: Localized };
   technologies: string[];
   status: ProjectStatus;
   /** Individual contribution, when it can be stated from the available record. */
   contribution?: Localized;
-  /** Spans both columns of the grid, with the text beside the modules (or the connection box). For the longer cards. */
+  /** Spans both columns of the grid, with the text beside the modules or the screenshot (one or the other). For the longer cards. */
   wide?: boolean;
   /** Pillars this project shows, in canonical order (see pillars.ts). */
   pillars: PillarId[];
@@ -69,8 +71,10 @@ export interface Project {
  * results that are not documented there. Prometeu and Acetes are released often: name the series (0.3, 0.0.x), not the
  * patch version, so the card does not go stale at every release.
  * Contributions not stated in a README come from the owner (Esperança: architecture and pitch, 2026-12-13).
- * Acetes is proprietary and its repository is private: the owner approved this short public summary, the icon and the link to
- * its public page on 2026-12-24; do not add a repository link, screenshots or further detail without asking.
+ * Acetes is proprietary and its repository is private: the owner approved this short public summary, the icon, the link to
+ * its public page and a screenshot of that page on 2026-12-24; do not add a repository link, screenshots of the program itself or
+ * further detail without asking.
+ * Screenshots were taken on 2026-12-24 (CARB and Esperança run locally, CARB with its demo data); retake them when a site changes.
  * The case study describes method only, following the confidentiality rule in experience.ts.
  */
 export const projects: Project[] = [
@@ -114,6 +118,13 @@ export const projects: Project[] = [
     },
     icon: 'projects/esperanca.webp',
     iconTone: 'dark',
+    screenshot: {
+      src: 'projects/screens/esperanca.webp',
+      alt: {
+        en: 'Esperança home screen: the character beside the question “What is your problem?” and the Speak and Write buttons.',
+        'pt-BR': 'Tela inicial da Esperança: a personagem ao lado da pergunta “Qual é o seu problema?” e dos botões Falar e Escrever.',
+      },
+    },
     technologies: ['Google Gemini API', 'Node.js', 'Express', 'JavaScript', 'VLibras'],
     status: 'prototype',
     pillars: ['aiEvaluation', 'securityGrc'],
@@ -136,6 +147,13 @@ export const projects: Project[] = [
     },
     icon: 'projects/carb.png',
     iconTone: 'dark',
+    screenshot: {
+      src: 'projects/screens/carb.webp',
+      alt: {
+        en: 'CARB Portal notice feed with demo data: a welcome-week notice, the profiles that publish and the most used hashtags.',
+        'pt-BR': 'Mural de avisos do Portal CARB com dados de demonstração: aviso da semana de acolhimento, perfis que publicam e hashtags mais usadas.',
+      },
+    },
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'pgTAP', 'Cloudflare Workers'],
     status: 'firstRelease',
     pillars: ['securityGrc'],
@@ -159,6 +177,13 @@ export const projects: Project[] = [
     },
     icon: 'projects/prometeu-busto.webp',
     iconTone: 'dark',
+    screenshot: {
+      src: 'projects/screens/prometeu.webp',
+      alt: {
+        en: 'Prometeu website: the headline “Knowledge is fire. Keep yours.” beside a glowing sphere on a black background.',
+        'pt-BR': 'Site do Prometeu: o título “Conhecimento é fogo. Guarde o seu.” ao lado de uma esfera acesa em fundo preto.',
+      },
+    },
     technologies: ['Python', 'SQLite FTS5', 'MCP', 'TypeScript', 'React', 'Markdown', 'EPUB 3', 'pytest', 'GitHub Actions'],
     status: 'released',
     wide: true,
@@ -179,6 +204,13 @@ export const projects: Project[] = [
     },
     icon: 'projects/acetes-busto.webp',
     iconTone: 'dark',
+    screenshot: {
+      src: 'projects/screens/acetes.webp',
+      alt: {
+        en: 'Acetes website: the headline “The internet is a sea. Acetes knows how to navigate.” beside the bust of a helmsman with an eye patch, over the sea.',
+        'pt-BR': 'Site do Acetes: o título “A internet é um mar. O Acetes sabe navegar.” ao lado do busto de um timoneiro de tapa-olho, sobre o mar.',
+      },
+    },
     technologies: ['Python', 'Google Chrome', 'PostgreSQL', 'pytest', 'GitHub Actions'],
     status: 'preMvp',
     pillars: ['legalData'],
@@ -194,6 +226,13 @@ export const projects: Project[] = [
     },
     icon: 'projects/gedep.png',
     iconTone: 'dark',
+    screenshot: {
+      src: 'projects/screens/gedep.webp',
+      alt: {
+        en: 'GEDEP website: the “Who are we?” and “How do we work?” sections, with collages in red, black and white.',
+        'pt-BR': 'Site do GEDEP: as seções “Quem somos?” e “Como atuamos?”, com colagens em vermelho, preto e branco.',
+      },
+    },
     technologies: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages', 'Google Calendar'],
     status: 'firstRelease',
     pillars: [],

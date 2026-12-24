@@ -97,6 +97,22 @@ function ConnectionBox({ project }: { project: Project }) {
   );
 }
 
+function Screenshot({ project }: { project: Project }) {
+  const { tr } = useI18n();
+  if (!project.screenshot) return null;
+  return (
+    <img
+      className="project-card__screenshot"
+      src={publicPath(project.screenshot.src)}
+      alt={tr(project.screenshot.alt)}
+      width="1280"
+      height="800"
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
+
 function ProjectLinks({ project }: { project: Project }) {
   const { t } = useI18n();
   const links = [
@@ -124,9 +140,14 @@ function ProjectCard({ project }: { project: Project }) {
   const { t, tr } = useI18n();
   const name = typeof project.name === 'string' ? project.name : tr(project.name);
   const modules = project.modules ?? [];
-  // On a wide card the second column holds the modules or, without them, the connection box.
-  const connectionAside = project.wide && modules.length === 0;
-  const className = ['item', 'project-card', project.caseStudy && 'item--case-study', project.wide && 'project-card--wide']
+  const className = [
+    'item',
+    'project-card',
+    project.caseStudy && 'item--case-study',
+    // On a wide card the second column holds the modules or the screenshot.
+    project.wide && 'project-card--wide',
+    project.wide && project.screenshot && 'project-card--beside-screenshot',
+  ]
     .filter(Boolean)
     .join(' ');
 
@@ -157,10 +178,11 @@ function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
       )}
+      <Screenshot project={project} />
       <div className="project-card__body">
         <div className="project-card__main">
           <p className="item__text">{tr(project.description)}</p>
-          {!connectionAside && <ConnectionBox project={project} />}
+          <ConnectionBox project={project} />
           <CaseStudyBody project={project} />
           {project.contribution && (
             <dl className="kv">
@@ -169,9 +191,9 @@ function ProjectCard({ project }: { project: Project }) {
             </dl>
           )}
         </div>
-        {(connectionAside || modules.length > 0) && (
+        {modules.length > 0 && (
           <div className="project-card__aside">
-            {connectionAside ? <ConnectionBox project={project} /> : <Modules modules={modules} />}
+            <Modules modules={modules} />
           </div>
         )}
         {!project.caseStudy && (
