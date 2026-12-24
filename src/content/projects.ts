@@ -36,7 +36,7 @@ export interface Project {
   /** Proper names stay plain strings; descriptive titles are localized. */
   name: string | Localized;
   description: Localized;
-  /** Local mark under public/; omitted for entries without one (the case study, Esperança). */
+  /** Local mark under public/; omitted for entries without one (the case study). */
   icon?: string;
   /** Background behind the icon: 'dark' for light marks on a transparent background. Default is light. */
   iconTone?: 'light' | 'dark';
@@ -65,7 +65,7 @@ export interface Project {
  * Descriptions are summarized from each repository's README (checked on 2026-11-12; Esperança re-read on
  * 2026-12-13; Prometeu, Acetes, d-BMO, d-BMO Body and CARB on 2026-12-24). Keep them aligned with the repositories; do not add features or results that are not documented there.
  * Contributions not stated in a README come from the owner (Esperança: architecture and pitch, 2026-12-13).
- * Acetes is proprietary and its repository is private: the owner approved this short public summary on 2026-12-24;
+ * Acetes is proprietary and its repository is private: the owner approved this short public summary and the icon on 2026-12-24;
  * do not add a repository link, screenshots or further detail without asking.
  * The case study describes method only, following the confidentiality rule in experience.ts.
  */
@@ -108,6 +108,8 @@ export const projects: Project[] = [
       en: 'Prototype of an AI chatbot for Hackathon+ TJBA 2025 (Challenge 1: citizens’ access to every form of justice). It asks “What is your problem?” in plain language and points the citizen to the right channel: conciliation and mediation, administrative bodies, digital channels or a lawsuit. Accessibility by audio and Libras (Brazilian Sign Language) is part of the design.',
       'pt-BR': 'Protótipo de chatbot de IA do Hackathon+ TJBA 2025 (Desafio 1: acesso do cidadão a todas as formas de justiça). Pergunta “Qual é o seu problema?” em linguagem simples e indica a via adequada: conciliação e mediação, órgãos administrativos, canais digitais ou ação judicial. Acessibilidade por áudio e Libras faz parte do desenho.',
     },
+    icon: 'projects/esperanca.webp',
+    iconTone: 'dark',
     technologies: ['Google Gemini API', 'Next.js', 'TypeScript', 'Supabase', 'Lovable'],
     status: 'prototype',
     pillars: ['aiEvaluation', 'securityGrc'],
@@ -151,7 +153,7 @@ export const projects: Project[] = [
       en: 'Local knowledge engine (version 0.3.5). It turns PDF, EPUB and DOCX into Markdown notes with provenance (hash, origin and per-paragraph anchors) and builds from them a deterministic graph of the statutes, court decisions, public bodies, works and people they cite, with no language model in the core. The graph can be browsed in a local web interface and queried by external AIs through a read-only MCP server. It has a Windows installer; the iPhone app is still being tested. It also converts text-based PDF to EPUB 3. No account and no telemetry: reading, conversion and indexing happen on the user’s machine.',
       'pt-BR': 'Motor local de conhecimento (versão 0.3.5). Transforma PDF, EPUB e DOCX em notas Markdown com proveniência (hash, origem e âncoras por parágrafo) e monta a partir delas um grafo determinístico das normas, julgados, órgãos, obras e pessoas citados, sem modelo de linguagem no núcleo. O grafo se navega numa interface web local e pode ser consultado por IAs externas por um servidor MCP somente leitura. Tem instalador para Windows; o aplicativo para iPhone ainda está em teste. Também converte PDF textual em EPUB 3. Sem conta e sem telemetria: leitura, conversão e indexação acontecem na máquina do usuário.',
     },
-    icon: 'projects/prometeu.png',
+    icon: 'projects/prometeu-busto.webp',
     iconTone: 'dark',
     technologies: ['Python', 'SQLite FTS5', 'MCP', 'TypeScript', 'React', 'Markdown', 'EPUB 3', 'pytest', 'GitHub Actions'],
     status: 'released',
@@ -170,6 +172,8 @@ export const projects: Project[] = [
       en: 'Web crawler that is taught instead of programmed: you show it once, in Chrome, the way to a site’s documents and data, and it repeats the path in bulk, with everything stored on your own machine. Before the MVP (version 0.0.7): tested on Linux and Windows against a local test site, not yet proven on real sites.',
       'pt-BR': 'Crawler que se ensina em vez de se programar: você mostra uma vez, no Chrome, o caminho até os documentos e dados de um site, e ele repete tudo em massa, com os dados guardados na sua máquina. Antes do MVP (versão 0.0.7): testado no Linux e no Windows contra um site de teste local, ainda não provado em sites reais.',
     },
+    icon: 'projects/acetes-busto.webp',
+    iconTone: 'dark',
     technologies: ['Python', 'Google Chrome', 'PostgreSQL', 'pytest', 'GitHub Actions'],
     status: 'preMvp',
     pillars: ['legalData'],
