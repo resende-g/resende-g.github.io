@@ -102,12 +102,14 @@ Append an entry to `src/content/projects.ts`:
   name: 'My Project',
   description: { en: '…', 'pt-BR': '…' },
   technologies: ['TypeScript'],
-  status: 'prototype',          // 'planning' | 'experimental' | 'prototype' | 'mvp' | 'firstRelease' | 'professional'
+  status: 'prototype',          // 'planning' | 'experimental' | 'prototype' | 'preMvp' | 'mvp' | 'firstRelease' | 'released' | 'professional'
   pillars: ['aiEvaluation'],     // 'legalData' | 'aiEvaluation' | 'securityGrc', in that order; may be empty
   connection: { en: '…', 'pt-BR': '…' },    // optional "Connection with my work", shown highlighted
   contribution: { en: '…', 'pt-BR': '…' },  // optional
-  repositoryUrl: 'https://github.com/…',     // optional only for professional work (status 'professional')
+  repositoryUrl: 'https://github.com/…',     // optional only for professional work (status 'professional') and closed-source projects
   demoUrl: 'https://…',         // optional; only if documented in the project's README
+  siteUrl: 'https://…',         // optional; the project's own website
+  closedSource: true,           // optional; proprietary project, shown with a "Closed source" note and no repository link
   icon: 'projects/my-project.png', // local image copied to public/projects/
   modules: [],                   // optional architecture displayed within the parent card
 }

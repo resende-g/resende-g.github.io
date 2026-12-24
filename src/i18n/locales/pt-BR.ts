@@ -30,7 +30,7 @@ export const ptBR: Dictionary = {
   },
   panels: {
     services: { title: 'Serviços', lead: 'Evidência, rastreabilidade e controle ligam os três pilares. Isto é o que posso fazer pela sua equipe ou projeto, com base na experiência e nos projetos apresentados nesta página.' },
-    projects: { title: 'Projetos', lead: 'Um estudo de caso da minha atuação profissional e, depois, repositórios públicos. As descrições seguem o README de cada projeto; a situação reflete o que está documentado ali.' },
+    projects: { title: 'Projetos', lead: 'Um estudo de caso da minha atuação profissional e, depois, projetos pessoais e em equipe. As descrições seguem o README de cada projeto; a situação reflete o que está documentado ali.' },
     curriculum: { title: 'Currículo', lead: 'Experiência profissional, formação acadêmica e competências.' },
     research: { title: 'Pesquisa', lead: 'Atividades acadêmicas, interesses de pesquisa e identificadores.' },
   },
@@ -55,6 +55,8 @@ export const ptBR: Dictionary = {
   projects: {
     repository: 'Código-fonte',
     demo: 'Protótipo online',
+    site: 'Site do projeto',
+    closedSource: 'Código fechado',
     technologies: 'Tecnologias',
     status: 'Situação',
     role: 'Contribuição',
@@ -71,8 +73,10 @@ export const ptBR: Dictionary = {
       planning: 'Em planejamento',
       experimental: 'Experimental',
       prototype: 'Protótipo',
+      preMvp: 'Antes do MVP',
       mvp: 'MVP',
       firstRelease: 'Primeira versão pública',
+      released: 'Versão publicada',
       professional: 'Experiência profissional',
     },
   },
