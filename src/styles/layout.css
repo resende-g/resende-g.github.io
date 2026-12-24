@@ -80,7 +80,7 @@
   border-radius: var(--radius-pill);
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -302,11 +302,17 @@
   text-wrap: balance;
 }
 
-/* Roles: one item each, never split inside an item; accent dots between them on wider screens. */
+/*
+ * Roles: one item each, never split inside an item; accent dots between them on wider screens. Each dot sits before its
+ * item, in a gutter that is clipped at the start of a line, so no dot is left hanging when the list wraps.
+ */
 .hero__roles {
+  --gutter: 1.5em;
   display: flex;
   flex-wrap: wrap;
   margin-top: calc(-1 * var(--space-2));
+  margin-left: calc(-1 * var(--gutter));
+  clip-path: inset(0 0 0 var(--gutter));
   font-size: clamp(1.0625rem, 0.4vw + 0.95rem, 1.25rem);
   font-weight: 500;
   line-height: 1.45;
@@ -314,18 +320,20 @@
 }
 
 .hero__roles li {
+  position: relative;
+  padding-left: var(--gutter);
   white-space: nowrap;
 }
 
-.hero__roles li:not(:last-child)::after {
+.hero__roles li::before {
   content: '';
-  display: inline-block;
+  position: absolute;
+  left: 0.6em;
+  top: 0.6em;
   width: 0.3em;
   height: 0.3em;
-  margin: 0 0.6em;
   border-radius: 50%;
   background: var(--accent);
-  vertical-align: middle;
 }
 
 @media (max-width: 419.98px) {
@@ -335,10 +343,6 @@
 
   .hero__roles li {
     white-space: normal;
-  }
-
-  .hero__roles li:not(:last-child)::after {
-    display: none;
   }
 }
 
@@ -353,6 +357,23 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+}
+
+/* Phones: the main actions take the full width and the two section links share a row. */
+@media (max-width: 479.98px) {
+  .hero__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .hero__actions .button {
+    justify-content: center;
+  }
+
+  .hero__actions .button:nth-child(-n + 2) {
+    grid-column: 1 / -1;
+  }
 }
 
 .hero__credentials {
@@ -433,14 +454,6 @@
   border: 1px solid var(--divider);
 }
 
-.item__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-3);
-}
-
 .item__org {
   margin-top: var(--space-1);
   color: var(--text-muted);
@@ -464,6 +477,7 @@
 .item__actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
   margin-top: var(--space-3);
 }
@@ -503,6 +517,18 @@
   min-height: 2.75rem;
   display: flex;
   align-items: center;
+  gap: var(--space-2);
+}
+
+/* display: flex drops the native marker; this one matches the other folded blocks. */
+.exp__toggle::before {
+  content: '';
+  border-block: 0.3em solid transparent;
+  border-left: 0.5em solid currentColor;
+}
+
+.exp__details[open] > .exp__toggle::before {
+  transform: rotate(90deg);
 }
 
 .exp__toggle:focus-visible {
@@ -571,10 +597,9 @@
   display: grid;
   grid-template-columns: max-content 1fr;
   gap: var(--space-1) var(--space-3);
-  margin-top: var(--space-3);
+  margin: var(--space-3) 0 0;
   font-size: 0.9rem;
 }
-
 
 .kv dt {
   color: var(--text-subtle);
@@ -587,7 +612,7 @@
 
 .subheading {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -640,10 +665,37 @@
   gap: var(--space-5);
 }
 
+/*
+ * Seven groups, no gap in the grid: the three pillars side by side and the four supporting groups below them; on tablets
+ * the first group takes the row. Adding or removing a group means revisiting these spans.
+ */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills-grid .item:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .skills-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .skills-grid .item {
+    grid-column: span 3;
+  }
+
+  .skills-grid .item:nth-child(-n + 3) {
+    grid-column: span 4;
+  }
 }
 
 /* Skill chips are short phrases, not tool names: Space Mono is too wide for them, so they use the text face and a
@@ -656,18 +708,7 @@
 
 @media (max-width: 575.98px) {
   .skills-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-2);
-  }
-
-  .skills-grid .item {
-    padding: var(--space-3);
-    min-width: 0;
-  }
-
-  .skills-grid .chip {
-    font-size: 0.74rem;
-    overflow-wrap: anywhere;
   }
 }
 
@@ -715,8 +756,59 @@
   gap: var(--space-3);
 }
 
-.project-card__heading h3 {
+/* The status always sits under the name, whatever the length of either. */
+.project-card__title {
+  display: grid;
+  gap: 0.15rem;
   min-width: 0;
+}
+
+/* Cards in a row are stretched to the same height: technologies and links stay at the bottom of each. */
+.project-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.project-card__foot {
+  margin-top: auto;
+}
+
+.project-card__foot > .chips {
+  margin-top: var(--space-3);
+}
+
+/* The longer projects take the whole row, so a short card is never stretched beside them. */
+.project-card--wide {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  .project-card--wide .project-card__body {
+    display: grid;
+    grid-template: 'main aside' auto 'foot aside' 1fr / minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: var(--space-6);
+  }
+
+  .project-card--wide .project-card__main { grid-area: main; }
+  .project-card--wide .project-card__aside { grid-area: aside; }
+
+  .project-card--wide .project-card__foot {
+    grid-area: foot;
+    margin-top: 0;
+  }
+
+  .project-card--wide .project-architecture {
+    margin-top: var(--space-2);
+    padding: 0 0 0 var(--space-6);
+    border-top: 0;
+    border-left: 1px solid var(--divider);
+  }
 }
 
 .project-card__icon {
@@ -880,10 +972,11 @@
 .project-architecture__planned > summary {
   cursor: pointer;
   margin-bottom: 0;
+  padding-block: var(--space-2);
 }
 
 .project-architecture__planned[open] > summary {
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
 }
 
 /*
@@ -899,11 +992,10 @@
   border-radius: var(--radius-pill);
   color: var(--accent-text);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .pillars {
@@ -927,7 +1019,7 @@
 
 .project-connection__title {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;

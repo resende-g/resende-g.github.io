@@ -86,90 +86,118 @@ function Modules({ modules }: { modules: ProjectModule[] }) {
   );
 }
 
-export function Projects() {
+function ConnectionBox({ project }: { project: Project }) {
   const { t, tr } = useI18n();
+  if (!project.connection) return null;
+  return (
+    <div className="project-connection">
+      <h4 className="project-connection__title">{t.projects.connection}</h4>
+      <p>{tr(project.connection)}</p>
+    </div>
+  );
+}
+
+function ProjectLinks({ project }: { project: Project }) {
+  const { t } = useI18n();
+  const links = [
+    { url: project.repositoryUrl, label: t.projects.repository },
+    { url: project.siteUrl, label: t.projects.site },
+    { url: project.demoUrl, label: t.projects.demo },
+  ];
+  if (!project.closedSource && links.every((link) => !link.url)) return null;
+  return (
+    <div className="item__actions">
+      {project.closedSource && <span className="meta">{t.projects.closedSource}</span>}
+      {links.map(
+        ({ url, label }) =>
+          url && (
+            <ExternalLink key={url} className="link-pill" href={url}>
+              {label}
+            </ExternalLink>
+          ),
+      )}
+    </div>
+  );
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  const { t, tr } = useI18n();
+  const name = typeof project.name === 'string' ? project.name : tr(project.name);
+  const modules = project.modules ?? [];
+  // On a wide card the second column holds the modules or, without them, the connection box.
+  const connectionAside = project.wide && modules.length === 0;
+  const className = ['item', 'project-card', project.caseStudy && 'item--case-study', project.wide && 'project-card--wide']
+    .filter(Boolean)
+    .join(' ');
+
+  return (
+    <article className={className} aria-labelledby={`project-${project.id}`}>
+      <div className="project-card__heading">
+        {project.icon && (
+          // Decorative: the project's name is the heading right beside it.
+          <img
+            className={`project-card__icon${project.iconTone === 'dark' ? ' project-card__icon--dark' : ''}`}
+            src={publicPath(project.icon)}
+            alt=""
+            width="64"
+            height="64"
+            loading="lazy"
+            decoding="async"
+          />
+        )}
+        <div className="project-card__title">
+          <h3 id={`project-${project.id}`}>{name}</h3>
+          <span className="status">{t.projects.statusValues[project.status]}</span>
+        </div>
+      </div>
+      {project.pillars.length > 0 && (
+        <div className="pillars project-card__pillars" role="group" aria-label={t.projects.pillars}>
+          {project.pillars.map((pillar) => (
+            <PillarChip key={pillar} pillar={pillar} />
+          ))}
+        </div>
+      )}
+      <div className="project-card__body">
+        <div className="project-card__main">
+          <p className="item__text">{tr(project.description)}</p>
+          {!connectionAside && <ConnectionBox project={project} />}
+          <CaseStudyBody project={project} />
+          {project.contribution && (
+            <dl className="kv">
+              <dt>{t.projects.role}</dt>
+              <dd>{tr(project.contribution)}</dd>
+            </dl>
+          )}
+        </div>
+        {(connectionAside || modules.length > 0) && (
+          <div className="project-card__aside">
+            {connectionAside ? <ConnectionBox project={project} /> : <Modules modules={modules} />}
+          </div>
+        )}
+        {!project.caseStudy && (
+          <div className="project-card__foot">
+            <ul className="chips" aria-label={t.projects.technologies}>
+              {project.technologies.map((tech) => (
+                <li key={tech} className="chip">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+            <ProjectLinks project={project} />
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
+export function Projects() {
   return (
     <Panel id="projects">
       <div className="stack stack--grid">
-        {projects.map((project) => {
-          const name = typeof project.name === 'string' ? project.name : tr(project.name);
-          return (
-            <article
-              key={project.id}
-              className={`item${project.caseStudy ? ' item--case-study' : ''}`}
-              aria-labelledby={`project-${project.id}`}
-            >
-              <div className="item__head">
-                <div className="project-card__heading">
-                  {project.icon && (
-                    <img
-                      className={`project-card__icon${project.iconTone === 'dark' ? ' project-card__icon--dark' : ''}`}
-                      src={publicPath(project.icon)}
-                      alt={`${name} icon`}
-                      width="64"
-                      height="64"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  )}
-                  <h3 id={`project-${project.id}`}>{name}</h3>
-                </div>
-                <span className="status">{t.projects.statusValues[project.status]}</span>
-              </div>
-              {project.pillars.length > 0 && (
-                <div className="pillars project-card__pillars" aria-label={t.projects.pillars}>
-                  {project.pillars.map((pillar) => (
-                    <PillarChip key={pillar} pillar={pillar} />
-                  ))}
-                </div>
-              )}
-              <p className="item__text">{tr(project.description)}</p>
-              {project.connection && (
-                <div className="project-connection">
-                  <h4 className="project-connection__title">{t.projects.connection}</h4>
-                  <p>{tr(project.connection)}</p>
-                </div>
-              )}
-              <CaseStudyBody project={project} />
-              {project.contribution && (
-                <dl className="kv">
-                  <dt>{t.projects.role}</dt>
-                  <dd>{tr(project.contribution)}</dd>
-                </dl>
-              )}
-              {project.modules && project.modules.length > 0 && <Modules modules={project.modules} />}
-              {!project.caseStudy && (
-                <ul className="chips" aria-label={t.projects.technologies}>
-                  {project.technologies.map((tech) => (
-                    <li key={tech} className="chip">
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {(project.repositoryUrl || project.demoUrl || project.siteUrl || project.closedSource) && (
-                <div className="item__actions">
-                  {project.repositoryUrl && (
-                    <ExternalLink className="link-pill" href={project.repositoryUrl}>
-                      {t.projects.repository}
-                    </ExternalLink>
-                  )}
-                  {project.closedSource && <span className="item__label">{t.projects.closedSource}</span>}
-                  {project.siteUrl && (
-                    <ExternalLink className="link-pill" href={project.siteUrl}>
-                      {t.projects.site}
-                    </ExternalLink>
-                  )}
-                  {project.demoUrl && (
-                    <ExternalLink className="link-pill" href={project.demoUrl}>
-                      {t.projects.demo}
-                    </ExternalLink>
-                  )}
-                </div>
-              )}
-            </article>
-          );
-        })}
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
       </div>
     </Panel>
   );

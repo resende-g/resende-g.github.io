@@ -143,7 +143,7 @@ describe('localized content', () => {
 
   it('includes the published GEDEP site', () => {
     const gedep = projects.find((project) => project.id === 'gedep');
-    expect(gedep?.demoUrl).toBe('https://gedep-marx.github.io/');
+    expect(gedep?.siteUrl).toBe('https://gedep-marx.github.io/');
   });
 
   it('provides non-empty text for every supported locale', () => {
