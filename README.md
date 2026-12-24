@@ -107,15 +107,18 @@ Append an entry to `src/content/projects.ts`:
   connection: { en: '…', 'pt-BR': '…' },    // optional "Connection with my work", shown highlighted
   contribution: { en: '…', 'pt-BR': '…' },  // optional
   repositoryUrl: 'https://github.com/…',     // optional only for professional work (status 'professional') and closed-source projects
-  demoUrl: 'https://…',         // optional; only if documented in the project's README
-  siteUrl: 'https://…',         // optional; the project's own website
+  demoUrl: 'https://…',         // optional; a running prototype, only if documented in the project's README
+  siteUrl: 'https://…',         // optional; the project's own website, already online
   closedSource: true,           // optional; proprietary project, shown with a "Closed source" note and no repository link
-  icon: 'projects/my-project.png', // local image copied to public/projects/
+  icon: 'projects/my-project.png', // local image copied to public/projects/; add iconTone: 'dark' for light marks
+  wide: true,                    // optional; for long entries: the card takes the whole row, with a second column
   modules: [],                   // optional architecture displayed within the parent card
 }
 ```
 
 The first entry is an anonymized case study (`caseStudy`: method, what was automated, transferable skills) with status `professional` and no repository; it follows the same confidentiality rule as `experience.ts`. Project icons live in `public/projects/` so the portfolio does not depend on expiring external image URLs. A `modules` array renders component responsibilities and statuses inside the parent project card, keeping one system as one portfolio project. Modules with a planned status are collapsed in a `<details>` ("Planned modules", `projects.plannedModulesToggle`).
+
+Order matters for the grid: a `wide` card (and the case study) takes a whole row, and the others are shown in pairs, so keep an even number of regular cards between two wide ones. The skills grid in the Curriculum is laid out for exactly seven groups (three pillars, then four supporting groups); see `.skills-grid` in `src/styles/layout.css` before adding or removing one.
 
 To add a status value, extend `ProjectStatus` and add its label under `projects.statusValues` in both dictionaries.
 

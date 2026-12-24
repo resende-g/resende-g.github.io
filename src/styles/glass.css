@@ -112,6 +112,7 @@
   border: 1px solid var(--divider);
   color: var(--text);
   font-size: 0.9rem;
+  overflow-wrap: anywhere;
   transition:
     background-color var(--motion-fast) var(--ease),
     border-color var(--motion-fast) var(--ease);

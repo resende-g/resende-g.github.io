@@ -44,6 +44,8 @@ export interface Project {
   status: ProjectStatus;
   /** Individual contribution, when it can be stated from the available record. */
   contribution?: Localized;
+  /** Spans both columns of the grid, with the text beside the modules (or the connection box). For the longer cards. */
+  wide?: boolean;
   /** Pillars this project shows, in canonical order (see pillars.ts). */
   pillars: PillarId[];
   /** "Connection with my work": how the project ties to the professional profile, shown in a highlighted box. */
@@ -62,11 +64,13 @@ export interface Project {
 }
 
 /**
- * Descriptions are summarized from each repository's README (checked on 2026-11-12; Esperança re-read on
- * 2026-12-13; Prometeu, Acetes, d-BMO, d-BMO Body and CARB on 2026-12-24). Keep them aligned with the repositories; do not add features or results that are not documented there.
+ * Descriptions are summarized from each repository's README (Esperança v2, Prometeu, Acetes, d-BMO, d-BMO Body and
+ * CARB checked on 2026-12-24; GEDEP on 2026-11-12). Keep them aligned with the repositories; do not add features or
+ * results that are not documented there. Prometeu and Acetes are released often: name the series (0.3, 0.0.x), not the
+ * patch version, so the card does not go stale at every release.
  * Contributions not stated in a README come from the owner (Esperança: architecture and pitch, 2026-12-13).
- * Acetes is proprietary and its repository is private: the owner approved this short public summary and the icon on 2026-12-24;
- * do not add a repository link, screenshots or further detail without asking.
+ * Acetes is proprietary and its repository is private: the owner approved this short public summary, the icon and the link to
+ * its public page on 2026-12-24; do not add a repository link, screenshots or further detail without asking.
  * The case study describes method only, following the confidentiality rule in experience.ts.
  */
 export const projects: Project[] = [
@@ -105,21 +109,21 @@ export const projects: Project[] = [
     id: 'esperanca',
     name: 'Esperança',
     description: {
-      en: 'Prototype of an AI chatbot for Hackathon+ TJBA 2025 (Challenge 1: citizens’ access to every form of justice). It asks “What is your problem?” in plain language and points the citizen to the right channel: conciliation and mediation, administrative bodies, digital channels or a lawsuit. Accessibility by audio and Libras (Brazilian Sign Language) is part of the design.',
-      'pt-BR': 'Protótipo de chatbot de IA do Hackathon+ TJBA 2025 (Desafio 1: acesso do cidadão a todas as formas de justiça). Pergunta “Qual é o seu problema?” em linguagem simples e indica a via adequada: conciliação e mediação, órgãos administrativos, canais digitais ou ação judicial. Acessibilidade por áudio e Libras faz parte do desenho.',
+      en: 'Prototype of an AI chatbot born at Hackathon+ TJBA 2025 (Challenge 1: citizens’ access to every form of justice) and rebuilt in December 2026 (v2). People describe the problem in their own words, by text or voice, and it points to the public service in Bahia that can solve it, from the simplest route (consumer agency, ombudsman, conciliation) to a lawsuit. It reads answers aloud, includes VLibras for Brazilian Sign Language and keeps a contact list with source and date checked. Not an official TJBA service.',
+      'pt-BR': 'Protótipo de chatbot de IA nascido no Hackathon+ TJBA 2025 (Desafio 1: acesso do cidadão a todas as formas de justiça) e refeito em dezembro de 2026 (v2). A pessoa conta o problema com as próprias palavras, por texto ou voz, e ele indica o serviço público da Bahia que pode resolver, do caminho mais simples (Procon, ouvidoria, conciliação) à ação judicial. Lê as respostas em voz alta, traz o VLibras para Libras e mantém uma lista de contatos com fonte e data de conferência. Não é um serviço oficial do TJBA.',
     },
     icon: 'projects/esperanca.webp',
     iconTone: 'dark',
-    technologies: ['Google Gemini API', 'Next.js', 'TypeScript', 'Supabase', 'Lovable'],
+    technologies: ['Google Gemini API', 'Node.js', 'Express', 'JavaScript', 'VLibras'],
     status: 'prototype',
     pillars: ['aiEvaluation', 'securityGrc'],
     contribution: {
-      en: 'Team project. I designed the project’s architecture and presented the pitch to the TJBA judges.',
-      'pt-BR': 'Projeto em equipe. Formulei a arquitetura do projeto e apresentei o pitch aos jurados do TJBA.',
+      en: 'Team project at the hackathon (v1, October 2025): I designed the architecture and presented the pitch to the TJBA judges.',
+      'pt-BR': 'Projeto em equipe no hackathon (v1, outubro de 2025): formulei a arquitetura e apresentei o pitch aos jurados do TJBA.',
     },
     connection: {
-      en: 'AI applied to access to justice, with LGPD, the Access to Information Act and ISO/IEC 27001/27002 secure-development controls written into the architecture from the start.',
-      'pt-BR': 'IA aplicada ao acesso à Justiça, com LGPD, Lei de Acesso à Informação e controles de desenvolvimento seguro da ISO/IEC 27001/27002 previstos na arquitetura desde o início.',
+      en: 'AI applied to access to justice, with privacy in the design: the server stores no conversations, location is optional and rounded, and the model’s instructions stay on the server. LGPD and ISO/IEC 27001/27002 were already among the requirements of the first version.',
+      'pt-BR': 'IA aplicada ao acesso à Justiça, com privacidade no desenho: o servidor não grava conversas, a localização é opcional e arredondada, e as instruções do modelo ficam só no servidor. LGPD e ISO/IEC 27001/27002 já estavam nos requisitos da primeira versão.',
     },
     repositoryUrl: 'https://github.com/resende-g/Hackthon-TjBa',
   },
@@ -150,13 +154,14 @@ export const projects: Project[] = [
     id: 'prometeu',
     name: 'Prometeu',
     description: {
-      en: 'Local knowledge engine (version 0.3.5). It turns PDF, EPUB and DOCX into Markdown notes with provenance (hash, origin and per-paragraph anchors) and builds from them a deterministic graph of the statutes, court decisions, public bodies, works and people they cite, with no language model in the core. The graph can be browsed in a local web interface and queried by external AIs through a read-only MCP server. It has a Windows installer; the iPhone app is still being tested. It also converts text-based PDF to EPUB 3. No account and no telemetry: reading, conversion and indexing happen on the user’s machine.',
-      'pt-BR': 'Motor local de conhecimento (versão 0.3.5). Transforma PDF, EPUB e DOCX em notas Markdown com proveniência (hash, origem e âncoras por parágrafo) e monta a partir delas um grafo determinístico das normas, julgados, órgãos, obras e pessoas citados, sem modelo de linguagem no núcleo. O grafo se navega numa interface web local e pode ser consultado por IAs externas por um servidor MCP somente leitura. Tem instalador para Windows; o aplicativo para iPhone ainda está em teste. Também converte PDF textual em EPUB 3. Sem conta e sem telemetria: leitura, conversão e indexação acontecem na máquina do usuário.',
+      en: 'Local knowledge engine (version 0.3). It turns PDF, EPUB and DOCX into Markdown notes with provenance (hash, origin and per-paragraph anchors) and builds from them a deterministic graph of the statutes, court decisions, public bodies, works and people they cite, with no language model in the core. The graph can be browsed in a local web interface and queried by external AIs through a read-only MCP server. It has a Windows installer; the iPhone app is still being tested. It also converts text-based PDF to EPUB 3. No account and no telemetry: reading, conversion and indexing happen on the user’s machine.',
+      'pt-BR': 'Motor local de conhecimento (versão 0.3). Transforma PDF, EPUB e DOCX em notas Markdown com proveniência (hash, origem e âncoras por parágrafo) e monta a partir delas um grafo determinístico das normas, julgados, órgãos, obras e pessoas citados, sem modelo de linguagem no núcleo. O grafo se navega numa interface web local e pode ser consultado por IAs externas por um servidor MCP somente leitura. Tem instalador para Windows; o aplicativo para iPhone ainda está em teste. Também converte PDF textual em EPUB 3. Sem conta e sem telemetria: leitura, conversão e indexação acontecem na máquina do usuário.',
     },
     icon: 'projects/prometeu-busto.webp',
     iconTone: 'dark',
     technologies: ['Python', 'SQLite FTS5', 'MCP', 'TypeScript', 'React', 'Markdown', 'EPUB 3', 'pytest', 'GitHub Actions'],
     status: 'released',
+    wide: true,
     pillars: ['legalData'],
     connection: {
       en: 'The same problem I handled in QA of legal treatises: turning documents into structured text without losing where each passage came from. Every link in the graph points to the file and the excerpt that support it, so what an AI answers from it can be checked at the source.',
@@ -169,8 +174,8 @@ export const projects: Project[] = [
     id: 'acetes',
     name: 'Acetes',
     description: {
-      en: 'Web crawler that is taught instead of programmed: you show it once, in Chrome, the way to a site’s documents and data, and it repeats the path in bulk, with everything stored on your own machine. Before the MVP (version 0.0.7): tested on Linux and Windows against a local test site, not yet proven on real sites.',
-      'pt-BR': 'Crawler que se ensina em vez de se programar: você mostra uma vez, no Chrome, o caminho até os documentos e dados de um site, e ele repete tudo em massa, com os dados guardados na sua máquina. Antes do MVP (versão 0.0.7): testado no Linux e no Windows contra um site de teste local, ainda não provado em sites reais.',
+      en: 'Web crawler that is taught instead of programmed: you show it once, in Chrome, the way to a site’s documents and data, and it repeats the path in bulk, with everything stored on your own machine. Before the MVP (versions 0.0.x): tested on Linux and Windows against a local test site, not yet proven on real sites.',
+      'pt-BR': 'Crawler que se ensina em vez de se programar: você mostra uma vez, no Chrome, o caminho até os documentos e dados de um site, e ele repete tudo em massa, com os dados guardados na sua máquina. Antes do MVP (versões 0.0.x): testado no Linux e no Windows contra um site de teste local, ainda não provado em sites reais.',
     },
     icon: 'projects/acetes-busto.webp',
     iconTone: 'dark',
@@ -178,6 +183,7 @@ export const projects: Project[] = [
     status: 'preMvp',
     pillars: ['legalData'],
     closedSource: true,
+    siteUrl: 'https://resende-g.github.io/acetes-install/',
   },
   {
     id: 'gedep',
@@ -196,18 +202,20 @@ export const projects: Project[] = [
       'pt-BR': 'Site do grupo de estudos em que pesquiso proteção de dados, LGPD e economia política das plataformas digitais.',
     },
     repositoryUrl: 'https://github.com/gedep-marx/gedep-marx.github.io',
-    demoUrl: 'https://gedep-marx.github.io/',
+    siteUrl: 'https://gedep-marx.github.io/',
   },
   {
     id: 'd-bmo',
     name: 'd-BMO (BE MORE DARK)',
     description: {
-      en: 'Personal local-first AI and information-security project: a handheld device plus interface, orchestration, personal memory, document knowledge and model evaluation, with explicit privacy and permission rules. The ESP32-S3 firmware has 538 simulator tests and compiles in CI; on the bench, display, buttons, radio reception, infrared, microphone and SD card already work on the board. Since December 2026 the project is organized in four parts (Stomach, Heart, Brain and Body), with Prometeu as the base of the knowledge layer. The full assistant is not runnable yet.',
-      'pt-BR': 'Projeto pessoal de IA local-first e segurança da informação: dispositivo portátil com interface, orquestração, memória pessoal, conhecimento documental e avaliação de modelos, com regras explícitas de privacidade e permissões. O firmware para ESP32-S3 tem 538 testes em simulador e compila na CI; na bancada, tela, botões, recepção de rádio, infravermelho, microfone e cartão SD já funcionam na placa. Desde dezembro de 2026, o projeto se organiza em quatro partes (Stomach, Heart, Brain e Body), com o Prometeu como base da camada de conhecimento. O assistente completo ainda não é executável.',
+      en: 'Personal local-first AI and information-security project: a handheld device plus interface, orchestration, personal memory, document knowledge and model evaluation, with explicit privacy and permission rules. The ESP32-S3 firmware has 571 simulator tests and compiles in CI; on the bench, display, buttons, radio reception, microphone and SD card already work on the board. Since December 2026 the project is organized in four parts (Stomach, Heart, Brain and Body), with Prometeu as the base of the knowledge layer. The full assistant is not runnable yet.',
+      'pt-BR': 'Projeto pessoal de IA local-first e segurança da informação: dispositivo portátil com interface, orquestração, memória pessoal, conhecimento documental e avaliação de modelos, com regras explícitas de privacidade e permissões. O firmware para ESP32-S3 tem 571 testes em simulador e compila na CI; na bancada, tela, botões, recepção de rádio, microfone e cartão SD já funcionam na placa. Desde dezembro de 2026, o projeto se organiza em quatro partes (Stomach, Heart, Brain e Body), com o Prometeu como base da camada de conhecimento. O assistente completo ainda não é executável.',
     },
-    icon: 'projects/d-bmo.jpg',
+    icon: 'projects/d-bmo.webp',
+    iconTone: 'dark',
     technologies: ['ESP32-S3', 'C++17', 'PlatformIO', 'Ollama', 'RAG', 'QLoRA', 'Hermes (experimental)'],
     status: 'experimental',
+    wide: true,
     pillars: ['aiEvaluation', 'securityGrc'],
     connection: {
       en: 'AI governance applied, with traceability and control: personal memory with provenance and deletion, scoped permissions with human approval for sensitive actions, and reproducible model evaluation.',
