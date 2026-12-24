@@ -783,6 +783,17 @@
   margin-top: var(--space-3);
 }
 
+/* Above the name, so the images of two cards in a row line up; the heading still comes first in the reading order. */
+.project-card__screenshot {
+  display: block;
+  order: -1;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-sm);
+}
+
 /* The longer projects take the whole row, so a short card is never stretched beside them. */
 .project-card--wide {
   grid-column: 1 / -1;
@@ -801,6 +812,20 @@
   .project-card--wide .project-card__foot {
     grid-area: foot;
     margin-top: 0;
+  }
+
+  .project-card--beside-screenshot {
+    display: grid;
+    grid-template: auto auto 1fr / minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: var(--space-6);
+  }
+
+  .project-card--beside-screenshot > * { grid-column: 1; }
+  .project-card--beside-screenshot .project-card__body { display: flex; }
+
+  .project-card--beside-screenshot .project-card__screenshot {
+    grid-area: 1 / 2 / span 3;
+    margin-bottom: 0;
   }
 
   .project-card--wide .project-architecture {

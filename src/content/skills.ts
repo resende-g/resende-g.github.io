@@ -57,7 +57,7 @@ export const skillGroups: SkillGroup[] = [
     title: { en: 'Software development', 'pt-BR': 'Desenvolvimento de software' },
     items: [
       { en: 'Python', 'pt-BR': 'Python' },
-      { en: 'TypeScript, React, Next.js, Vite', 'pt-BR': 'TypeScript, React, Next.js, Vite' },
+      { en: 'TypeScript, React, Vite', 'pt-BR': 'TypeScript, React, Vite' },
       { en: 'PostgreSQL, Supabase', 'pt-BR': 'PostgreSQL, Supabase' },
     ],
   },

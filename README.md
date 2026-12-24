@@ -111,7 +111,8 @@ Append an entry to `src/content/projects.ts`:
   siteUrl: 'https://…',         // optional; the project's own website, already online
   closedSource: true,           // optional; proprietary project, shown with a "Closed source" note and no repository link
   icon: 'projects/my-project.png', // local image copied to public/projects/; add iconTone: 'dark' for light marks
-  wide: true,                    // optional; for long entries: the card takes the whole row, with a second column
+  screenshot: { src: 'projects/screens/my-project.webp', alt: { en: '…', 'pt-BR': '…' } }, // optional; 1280×800 WebP of the opening screen
+  wide: true,                    // optional; for long entries: the card takes the whole row, with a second column for the modules or the screenshot (one or the other)
   modules: [],                   // optional architecture displayed within the parent card
 }
 ```
@@ -132,7 +133,7 @@ Append to `publications` in `src/content/research.ts` (title, venue, year, optio
 
 ### Photograph in the hero
 
-`src/assets/profile.webp` (800×800) and `profile-small.webp` (400×400) are a square head-and-shoulders crop of the owner's photo, without metadata. `Hero.tsx` serves them with `srcset`, and CSS cuts them in a circle with a white rim (`.hero__photo`): beside the identity text from 860px, a smaller circle above it on narrower screens. The alt text is `hero.photoAlt` in the dictionaries (glasses, white shirt, black tie, brick wall). Under the pitch, `profile.credentials` renders one line of credentials, and `profile.proofs` feeds the proof strip right below the hero. To change the photo, replace both files with square crops.
+`src/assets/profile.webp` (800×800) and `profile-small.webp` (400×400) are a square head-and-shoulders crop of the owner's photo (sent as a cutout on 2026-12-24 and placed on a neutral gray background), without metadata. `Hero.tsx` serves them with `srcset`, and CSS cuts them in a circle with a white rim (`.hero__photo`): beside the identity text from 860px, a smaller circle above it on narrower screens. The alt text is `hero.photoAlt` in the dictionaries (glasses, white shirt, red tie, gray background). Under the pitch, `profile.credentials` renders one line of credentials, and `profile.proofs` feeds the proof strip right below the hero. To change the photo, replace both files with square crops.
 
 ### Search and link previews
 
