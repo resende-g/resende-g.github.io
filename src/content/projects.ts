@@ -69,8 +69,8 @@ export interface Project {
  * results that are not documented there. Prometeu and Acetes are released often: name the series (0.3, 0.0.x), not the
  * patch version, so the card does not go stale at every release.
  * Contributions not stated in a README come from the owner (Esperança: architecture and pitch, 2026-12-13).
- * Acetes is proprietary and its repository is private: the owner approved this short public summary and the icon on 2026-12-24;
- * do not add a repository link, screenshots or further detail without asking.
+ * Acetes is proprietary and its repository is private: the owner approved this short public summary, the icon and the link to
+ * its public page on 2026-12-24; do not add a repository link, screenshots or further detail without asking.
  * The case study describes method only, following the confidentiality rule in experience.ts.
  */
 export const projects: Project[] = [
@@ -183,6 +183,7 @@ export const projects: Project[] = [
     status: 'preMvp',
     pillars: ['legalData'],
     closedSource: true,
+    siteUrl: 'https://resende-g.github.io/acetes-install/',
   },
   {
     id: 'gedep',
@@ -207,8 +208,8 @@ export const projects: Project[] = [
     id: 'd-bmo',
     name: 'd-BMO (BE MORE DARK)',
     description: {
-      en: 'Personal local-first AI and information-security project: a handheld device plus interface, orchestration, personal memory, document knowledge and model evaluation, with explicit privacy and permission rules. The ESP32-S3 firmware has 571 simulator tests and compiles in CI; on the bench, display, buttons, radio reception, infrared, microphone and SD card already work on the board. Since December 2026 the project is organized in four parts (Stomach, Heart, Brain and Body), with Prometeu as the base of the knowledge layer. The full assistant is not runnable yet.',
-      'pt-BR': 'Projeto pessoal de IA local-first e segurança da informação: dispositivo portátil com interface, orquestração, memória pessoal, conhecimento documental e avaliação de modelos, com regras explícitas de privacidade e permissões. O firmware para ESP32-S3 tem 571 testes em simulador e compila na CI; na bancada, tela, botões, recepção de rádio, infravermelho, microfone e cartão SD já funcionam na placa. Desde dezembro de 2026, o projeto se organiza em quatro partes (Stomach, Heart, Brain e Body), com o Prometeu como base da camada de conhecimento. O assistente completo ainda não é executável.',
+      en: 'Personal local-first AI and information-security project: a handheld device plus interface, orchestration, personal memory, document knowledge and model evaluation, with explicit privacy and permission rules. The ESP32-S3 firmware has 571 simulator tests and compiles in CI; on the bench, display, buttons, radio reception, microphone and SD card already work on the board. Since December 2026 the project is organized in four parts (Stomach, Heart, Brain and Body), with Prometeu as the base of the knowledge layer. The full assistant is not runnable yet.',
+      'pt-BR': 'Projeto pessoal de IA local-first e segurança da informação: dispositivo portátil com interface, orquestração, memória pessoal, conhecimento documental e avaliação de modelos, com regras explícitas de privacidade e permissões. O firmware para ESP32-S3 tem 571 testes em simulador e compila na CI; na bancada, tela, botões, recepção de rádio, microfone e cartão SD já funcionam na placa. Desde dezembro de 2026, o projeto se organiza em quatro partes (Stomach, Heart, Brain e Body), com o Prometeu como base da camada de conhecimento. O assistente completo ainda não é executável.',
     },
     icon: 'projects/d-bmo.webp',
     iconTone: 'dark',

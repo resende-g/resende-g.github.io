@@ -146,6 +146,12 @@ describe('localized content', () => {
     expect(gedep?.siteUrl).toBe('https://gedep-marx.github.io/');
   });
 
+  it('links Acetes to its public page, never to the private repository', () => {
+    const acetes = projects.find((project) => project.id === 'acetes');
+    expect(acetes?.siteUrl).toBe('https://resende-g.github.io/acetes-install/');
+    expect(acetes?.repositoryUrl).toBeUndefined();
+  });
+
   it('provides non-empty text for every supported locale', () => {
     for (const sample of samples) {
       for (const locale of SUPPORTED_LOCALES) {
